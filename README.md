@@ -11,7 +11,10 @@
 [![ONNX](https://img.shields.io/badge/Inference-ONNX_1.19-005CED?logo=onnx&logoColor=white)](https://onnx.ai/)
 [![Sim2Real](https://img.shields.io/badge/closed--loop-15%2F16_capture-16a34a)](#closed-loop-results)
 [![Tests](https://img.shields.io/badge/tests-305_checks_passed-brightgreen)](#tests--reproducibility)
+[![CI](https://github.com/lionblaze-debug/microros-ppo-sim2real/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lionblaze-debug/microros-ppo-sim2real/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Project page](https://img.shields.io/badge/project_page-live-34d399)](https://lionblaze-debug.github.io/microros-ppo-sim2real/)
+[![GitHub stars](https://img.shields.io/github/stars/lionblaze-debug/microros-ppo-sim2real?style=social)](https://github.com/lionblaze-debug/microros-ppo-sim2real/stargazers)
 
 <img src="gazebo_ros2/docs/images/overview_sequence.png" width="100%" alt="Closed-loop Gazebo pursuit: four moments of one episode"/>
 
