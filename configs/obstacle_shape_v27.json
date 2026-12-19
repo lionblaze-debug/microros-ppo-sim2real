@@ -1,0 +1,13 @@
+{
+  "policy": "square_prism_obstacles",
+  "version": "v2.7",
+  "active_from_stage": 5,
+  "base_side_m": 0.46,
+  "height_m": 0.44,
+  "mujoco_half_extents_m": [0.23, 0.23, 0.22],
+  "center_height_m": 0.22,
+  "visual_and_collision_geometry": "same MuJoCo box geom",
+  "obstacle_counts": {"L5": 1, "L6": 3, "L7": 6},
+  "hardware_parameters_changed": false,
+  "task_capture_or_collision_rules_changed": false
+}

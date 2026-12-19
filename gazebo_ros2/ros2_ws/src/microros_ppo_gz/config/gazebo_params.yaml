@@ -1,0 +1,10 @@
+# Parameters of the ROS node that gzserver creates via libgazebo_ros_init.so
+# (gazebo_ros::Node::Get() without arguments -> node name "gazebo").
+#
+# /clock publish rate. The gazebo_ros_init default is 10 Hz, which would throttle
+# every node running with use_sim_time:=true to 10 wake-ups per second; the policy
+# node needs 20 Hz control ticks and 100 Hz motor ticks, so publish every physics
+# step (1 / 0.002 s = 500 Hz).
+gazebo:
+  ros__parameters:
+    publish_rate: 500.0

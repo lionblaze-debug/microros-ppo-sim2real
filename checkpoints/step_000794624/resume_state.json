@@ -1,0 +1,49 @@
+{
+  "global_step": 794624,
+  "stage": 6,
+  "passed_stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "progression_stages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "next_worker_stages": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "block_index": 23,
+  "additional_interactions": 532480,
+  "training_seed": 2433603,
+  "current_workers": 4,
+  "gamma": 0.99,
+  "target_contact_penalty_scale": 1.0,
+  "capture_hold_potential_scale": 0.0,
+  "capture_hold_potential_gamma": 0.99,
+  "capture_valid_step_reward_rate": 0.0,
+  "gae_lambda": 0.95,
+  "l3_warmup_worker": -1,
+  "l3_warmup_speed_scale": null,
+  "l3_hard_profile": "dynamic_braking",
+  "capture_band_risk_cost_coef": 0.0,
+  "l4_ttc_risk_cost_coef": 0.0,
+  "l3_capture_terminal_reward_scale": 1.0,
+  "target_kl": null,
+  "reference_kl_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+  "reference_kl_coef": 0.2,
+  "action_mean_penalty_coef": 0.0,
+  "action_distribution": "unbounded_diagonal_gaussian_with_env_clipping",
+  "initial_action_std_scale": 1.0,
+  "exact_mujoco_state_restored": false,
+  "reset_boundary_resume": true
+}

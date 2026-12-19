@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="blue_target">
+    <pose>0 0 0 0 0 0</pose>
+    <static>true</static>
+    <self_collide>false</self_collide>
+    <link name="blue_body">
+      <pose>0 0 0 0 0 0</pose>
+      <collision name="blue_shell">
+        <pose>0 0 0.059 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.174 0.112 0.058</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>10000000</kp>
+              <kd>100</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="blue_shell">
+        <pose>0 0 0.059 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.174 0.112 0.058</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.21 0.25 1</ambient>
+          <diffuse>0.2 0.21 0.25 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="blue_marker">
+        <pose>0 0 0.117 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.1 0.07</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>10000000</kp>
+              <kd>100</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="blue_marker">
+        <pose>0 0 0.117 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.1 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03 0.4 1 1</ambient>
+          <diffuse>0.03 0.4 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

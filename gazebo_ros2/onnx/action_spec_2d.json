@@ -1,0 +1,10 @@
+{
+  "id": "hardware-v1.1-drive",
+  "shape": [2], "dtype": "float32", "normalized_range": [-1,1], "policy_hz": 20,
+  "axis0": {"name":"linear.x", "unit":"m/s", "scale":0.48},
+  "axis1": {"name":"angular.z", "unit":"rad/s", "scale":3.0},
+  "ros2": {"topic":"cmd_vel", "type":"geometry_msgs/msg/Twist"},
+  "chain": "unchanged Twist limits > v +/- 0.115 omega > paired saturation > target slew > per-wheel encoder PID > PWM ticks > provisional motor torque",
+  "actuator_delay_policy_ticks": 1,
+  "servo_control": "independent, outside the policy action"
+}

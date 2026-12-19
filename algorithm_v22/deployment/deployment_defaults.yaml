@@ -1,0 +1,36 @@
+policy:
+  observation_shape: [40]
+  action_shape: [2]
+  control_hz: 20
+  motion_enabled: false
+  actor_inputs_include_simulator_truth: false
+  actor_inputs_include_curriculum_tags: false
+  action:
+    axis0: {name: linear.x, scale: 0.48, unit: m/s}
+    axis1: {name: angular.z, scale: 3.0, unit: rad/s}
+ros2:
+  observation40_topic: /micro_ros_ppo/observation40
+  command_topic: /cmd_vel
+  scan_topic: /scan
+  odometry_topic: /odom_raw
+  imu_topic: /imu
+  emergency_stop_topic: /micro_ros_ppo/emergency_stop
+  official_micro_ros_agent:
+    transport: udp4
+    port: 8090
+    documented_command: "docker run --rm --net=host microros/micro-ros-agent:humble udp4 --port 8090 -v4"
+watchdog:
+  observation_timeout_s: 0.15
+  scan_odometry_timeout_s: 0.25
+  emergency_stop_on_node_start: true
+supervised_motion:
+  hardware_calibrated: false
+  linear_cap_mps: 0.0
+  angular_cap_radps: 0.0
+  note: "Both caps require real calibration; default output remains zero."
+pending_real:
+  - camera image topic and hardware-side detector/fusion producer for the full 40D vector
+  - installed MS200k model, scan rate and timing verification
+  - wheel speed, motor response and braking calibration
+  - real command timeout and emergency-stop verification
+  - 20Hz sensor-to-command end-to-end latency measurement

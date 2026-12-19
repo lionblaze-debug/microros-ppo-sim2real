@@ -1,0 +1,12 @@
+{
+  "checkpoint": "D:\\AI_Project\\MicroROS-PPO-L6-Windows-20261217-174816\\checkpoints\\step_000794624",
+  "global_step": 794624,
+  "artifacts": {
+    "actor40.onnx": "9d9fa4ebb34a4a3d5744627d17018aeba2e56107b05f53adbd7ca08d478f750b",
+    "normalization.json": "942b79aab7dd7e888735ea5d1bbf0a88891e530d65da12cf161a8068688d7ff7",
+    "observation_spec_40d.json": "46c61752dd30845bebab86d2d58a08fa774803909d578c550da0be303d57bf88",
+    "action_spec_2d.json": "f1b6af16cebf4d92dc09f4b6ad27e838c20d3ce23be1c115135066370a933078",
+    "parity_report.json": "7c7802e300a55baf644c42409cceb07337eec1624b9db13d49120e81eefe275b",
+    "parity_vectors.npz": "cda17adbcaa2cc97535d263947f9d169f2088762544d846ddc05ba82d07a0293"
+  }
+}

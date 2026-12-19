@@ -1,0 +1,35 @@
+<mujocoinclude>
+  <worldbody>
+    <body name="blue" pos="1 0 0.039">
+      <freejoint name="blue_root" />
+      <geom name="blue_shell" type="box" pos="0 0 0.02" size="0.087 0.056 0.029" contype="4" conaffinity="3" group="3" rgba=".05 .25 .9 1" mass=".27" />
+      <geom name="blue_marker" type="box" pos="0 0 0.078" size="0.045 0.05 0.035" contype="4" conaffinity="3" group="3" rgba=".03 .4 1 1" mass=".035" />
+      <body name="blue_w0_body" pos="0.055 0.064 -0.009">
+        <inertial pos="0 0 0" mass=".016" diaginertia=".000007 .000008 .000007" />
+        <geom name="blue_w0_contact" type="cylinder" pos="0 0 0" size="0.03 0.009" contype="4" conaffinity="3" group="3" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".13 .14 .16 1" />
+        <joint name="blue_w0" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="blue_w1_body" pos="-0.055 0.064 -0.009">
+        <inertial pos="0 0 0" mass=".016" diaginertia=".000007 .000008 .000007" />
+        <geom name="blue_w1_contact" type="cylinder" pos="0 0 0" size="0.03 0.009" contype="4" conaffinity="3" group="3" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".13 .14 .16 1" />
+        <joint name="blue_w1" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="blue_w2_body" pos="0.055 -0.064 -0.009">
+        <inertial pos="0 0 0" mass=".016" diaginertia=".000007 .000008 .000007" />
+        <geom name="blue_w2_contact" type="cylinder" pos="0 0 0" size="0.03 0.009" contype="4" conaffinity="3" group="3" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".13 .14 .16 1" />
+        <joint name="blue_w2" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="blue_w3_body" pos="-0.055 -0.064 -0.009">
+        <inertial pos="0 0 0" mass=".016" diaginertia=".000007 .000008 .000007" />
+        <geom name="blue_w3_contact" type="cylinder" pos="0 0 0" size="0.03 0.009" contype="4" conaffinity="3" group="3" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".13 .14 .16 1" />
+        <joint name="blue_w3" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="blue_w0" joint="blue_w0" kv=".020" forcerange="-.1 .1" />
+    <velocity name="blue_w1" joint="blue_w1" kv=".020" forcerange="-.1 .1" />
+    <velocity name="blue_w2" joint="blue_w2" kv=".020" forcerange="-.1 .1" />
+    <velocity name="blue_w3" joint="blue_w3" kv=".020" forcerange="-.1 .1" />
+  </actuator>
+</mujocoinclude>

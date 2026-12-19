@@ -1,0 +1,3899 @@
+{
+  "schema_version": 1,
+  "project": "MicroROS-PPO",
+  "updated_local_date": "2026-11-30",
+  "hardware_branch": "hardware_v11",
+  "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+  "algorithm": "Standard Full-Action PPO only",
+  "observation_dim": 40,
+  "action_dim": 2,
+  "control_hz": 20,
+  "final_holdout": "SEALED_UNUSED",
+  "physical_robot_motion": "DISABLED_NOT_AUTHORIZED",
+  "current_status": "training L6 with pure PPO",
+  "current_stage": 6,
+  "passed_stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stage_gates": {
+    "policy_version": "v2.7-unified-80-20",
+    "anti_parking_stopped_fraction_max_exclusive": 0.2,
+    "L0-L3": {
+      "development_64": {
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "confirmation_128": {
+        "captures_min": 103,
+        "collisions_max": 25
+      },
+      "holdout_200_reference": {
+        "captures_min": 160,
+        "collisions_max": 40
+      },
+      "capture_rate_min": 0.8,
+      "collision_rate_max": 0.2
+    },
+    "L4-L6": {
+      "development_64": {
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "confirmation_128": {
+        "captures_min": 103,
+        "collisions_max": 25
+      },
+      "capture_rate_min": 0.8,
+      "collision_rate_max": 0.2,
+      "holdout_200_reference": {
+        "captures_min": 160,
+        "collisions_max": 40
+      }
+    },
+    "L7": {
+      "development_64": {
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "confirmation_128": {
+        "captures_min": 103,
+        "collisions_max": 25
+      },
+      "holdout_200": {
+        "captures_min": 160,
+        "collisions_max": 40
+      },
+      "capture_rate_min": 0.8,
+      "collision_rate_max": 0.2
+    },
+    "promotion_requires": {
+      "formal_confirmation": true,
+      "special_skill_checks": true,
+      "previous_stage_retention": true,
+      "no_parking_substitute": true
+    },
+    "hardware_or_task_parameters_changed": false
+  },
+  "historical_evidence": {
+    "L0": [
+      {
+        "candidate": "algorithm_v19/best_model",
+        "kind": "historical confirmation",
+        "episodes": 64,
+        "captures": 63,
+        "collisions": 1,
+        "timeouts": 0
+      },
+      {
+        "candidate": "algorithm_v20/best_model",
+        "kind": "historical confirmation",
+        "episodes": 64,
+        "captures": 61,
+        "collisions": 3,
+        "timeouts": 0
+      },
+      {
+        "candidate": "algorithm_v22/best_model_step_00708608",
+        "kind": "development",
+        "episodes": 64,
+        "captures": 60,
+        "collisions": 4,
+        "timeouts": 0
+      },
+      {
+        "candidate": "v21_C",
+        "kind": "new independent stage confirmation",
+        "episodes": 128,
+        "captures": 127,
+        "collisions": 0,
+        "timeouts": 1
+      }
+    ],
+    "L1": [
+      {
+        "candidate": "algorithm_v20/best_model",
+        "kind": "historical confirmation",
+        "episodes": 64,
+        "captures": 59,
+        "collisions": 5,
+        "timeouts": 0
+      },
+      {
+        "candidate": "algorithm_v21/branches/C_25_75_1x3/step_0081920",
+        "kind": "development screen",
+        "episodes": 16,
+        "captures": 16,
+        "collisions": 0,
+        "timeouts": 0
+      },
+      {
+        "candidate": "v21_C",
+        "kind": "new independent stage confirmation",
+        "episodes": 128,
+        "captures": 127,
+        "collisions": 0,
+        "timeouts": 1
+      }
+    ],
+    "L7": [
+      {
+        "candidate": "algorithm_v22/best_model_step_00708608",
+        "kind": "development",
+        "episodes": 64,
+        "captures": 37,
+        "collisions": 25,
+        "timeouts": 2
+      },
+      {
+        "candidate": "algorithm_v23/A_original/step_00774144",
+        "kind": "matched development",
+        "episodes": 64,
+        "captures": 39,
+        "collisions": 23,
+        "timeouts": 2
+      },
+      {
+        "candidate": "algorithm_v23/B_adaptive_collision/step_00774144",
+        "kind": "matched development",
+        "episodes": 64,
+        "captures": 34,
+        "collisions": 28,
+        "timeouts": 2
+      }
+    ],
+    "L2": [
+      {
+        "candidate": "L2_step155648_purePPO",
+        "kind": "independent stage confirmation",
+        "episodes": 128,
+        "captures": 128,
+        "collisions": 0,
+        "timeouts": 0,
+        "initial_invisible_episodes": 58,
+        "initial_invisible_captures": 58,
+        "final_holdout_used": false
+      },
+      {
+        "candidate": "L2_step155648_purePPO",
+        "kind": "separate initial-invisible confirmation",
+        "episodes": 128,
+        "captures": 127,
+        "collisions": 1,
+        "timeouts": 0,
+        "final_holdout_used": false
+      }
+    ],
+    "L3": [
+      {
+        "candidate": "L3_A_standard_step253952",
+        "kind": "paired development evaluation",
+        "episodes": 64,
+        "captures": 51,
+        "collisions": 13,
+        "timeouts": 0,
+        "target_contacts": 13,
+        "final_holdout_used": false
+      },
+      {
+        "candidate": "L3_B_near_approach_step253952",
+        "kind": "paired development evaluation",
+        "episodes": 64,
+        "captures": 52,
+        "collisions": 12,
+        "timeouts": 0,
+        "target_contacts": 12,
+        "final_holdout_used": false
+      }
+    ]
+  },
+  "training": {
+    "active": false,
+    "current_seed": 2433604,
+    "current_checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_B_capture_from794624_s2433604\\checkpoints\\step_000827392",
+    "additional_interactions_under_project_autonomy": 5128788,
+    "next_action": "continue L6 PPO; evaluate all historical stages",
+    "recovered_interrupted_runs": [
+      {
+        "run_id": "L2_seed2433001_from_v21C",
+        "global_step": 90112,
+        "additional_transitions": 8192,
+        "checkpoint": "outputs/project_autonomy/training/L2/L2_seed2433001_from_v21C/checkpoints/step_000090112",
+        "recovery": "model, optimizer, VecNormalize, RNG and PPO archive verified; metadata reconstructed; rollout telemetry unavailable and explicitly marked",
+        "final_holdout_used": false
+      }
+    ],
+    "development_best_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+    "last_training_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_three_workers\\checkpoints\\step_000409600",
+    "pending_development_candidate": null,
+    "l4_development_best": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000425984",
+    "latest_completed_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v33_20261201_L6_stationary_unique_area_from843776_s2433603\\checkpoints\\step_000909312",
+    "uncheckpointed_transition_accounting": {
+      "known": true,
+      "upper_bound": 0,
+      "reason": "The ninth 32,768-transition L6 block completed and saved step811008 before the manager was stopped during its 64-episode development evaluation; no training child was running afterward."
+    },
+    "current_stage": 6,
+    "latest_v30_run": {
+      "run_id": "v27_20261130_192242_L5_L5_legal_dynamic_closing_heading_curriculum_chunk001_from000606208",
+      "stage": 5,
+      "source_global_step": 606208,
+      "last_checkpoint_global_step": 622592,
+      "additional_ppo_transitions": 16384,
+      "dev_episodes": 64,
+      "captures": 47,
+      "collisions": 16,
+      "timeouts": 1,
+      "baseline_same_seed": {
+        "episodes": 64,
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1
+      },
+      "candidate_status": "REJECTED_PAIRED_REGRESSION",
+      "formal_confirmation_started": false,
+      "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+      "scene_shape_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+      "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+      "final_holdout_used": false,
+      "report": "outputs/algorithm_v30/L5_V3_HISTORICAL_SCREEN_AND_DIAGNOSIS.md"
+    },
+    "latest_training_run": {
+      "stage": 6,
+      "run_id": "v33_20261201_L6_stationary_unique_area_from843776_s2433603",
+      "global_step": 909312,
+      "source_global_step": 843776,
+      "additional_interactions": 65536,
+      "active": false,
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v33_20261201_L6_stationary_unique_area_from843776_s2433603\\checkpoints\\step_000909312",
+      "reward_variant": "original_plus_L6_search_clearance",
+      "final_holdout_used": false
+    },
+    "latest_v31_run": {
+      "candidate": "L5_GAE_lambda099_credit_audit",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_200113_L5_L5_GAE_lambda099_credit_audit_chunk005_from000606208\\checkpoints\\step_000614400",
+      "source_step": 606208,
+      "candidate_step": 614400,
+      "new_saved_ppo_transitions": 8192,
+      "unsaved_setup_error_interactions": 6736,
+      "baseline_dev": {
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125
+      },
+      "candidate_dev": {
+        "captures": 46,
+        "collisions": 16,
+        "timeouts": 2,
+        "capture_rate": 0.71875,
+        "collision_rate": 0.25
+      },
+      "status": "REJECTED_PAIRED_REGRESSION",
+      "audit_result": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v31\\GAE_CREDIT_RESULT.json",
+      "final_holdout_used": false
+    },
+    "latest_asymmetric_candidate": {
+      "candidate": "asymmetric_actor_critic_ppo",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\asymmetric_l5_step606208\\checkpoints\\step_000622592",
+      "new_ppo_transitions": 16384,
+      "summary": {
+        "stage": 5,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "mean_min_distance_m": 0.2735530895871078,
+        "stopped_fraction": 0.0,
+        "action_clip_fraction": 0.0
+      },
+      "baseline_same_seed": {
+        "episodes": 64,
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125
+      },
+      "disposition": "REJECTED_PAIRED_DEVELOPMENT_REGRESSION",
+      "actor_network_unchanged": true,
+      "actor_privileged_state": false,
+      "final_holdout_used": false
+    },
+    "latest_action_mean_candidate": {
+      "candidate": "PPO Gaussian mean out-of-bounds regularization",
+      "candidate_episodes": 64,
+      "candidate_captures": 48,
+      "candidate_collisions": 15,
+      "candidate_timeouts": 1,
+      "baseline_checkpoint": "outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "baseline_result": "outputs\\algorithm_v24\\development\\L5\\v27_20261130_194844_step_000606208_a001\\current\\step_000606208_L5_n64.json",
+      "baseline_episodes": 64,
+      "baseline_captures": 50,
+      "baseline_collisions": 13,
+      "baseline_timeouts": 1,
+      "same_seed_set": true,
+      "paired_outcome_transitions": {
+        "capture->capture": 48,
+        "capture->target_contact": 2,
+        "target_contact->red_collision": 1,
+        "target_contact->target_contact": 12,
+        "timeout->timeout": 1
+      },
+      "gate": {
+        "episodes": 64,
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "candidate_gate_passed": false,
+      "paired_change": {
+        "captures": -2,
+        "collisions": 2,
+        "timeouts": 0
+      },
+      "decision": "REJECTED_PAIRED_REGRESSION; no continuation or promotion",
+      "final_holdout_used": false,
+      "note": "Corrects an earlier comparator that used step614400 instead of the actual source step606208.",
+      "candidate_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "target_contact": 14,
+          "capture": 48,
+          "red_collision": 1,
+          "timeout": 1
+        },
+        "captures": 48,
+        "collisions": 15,
+        "timeouts": 1,
+        "capture_rate": 0.75,
+        "collision_rate": 0.234375,
+        "timeout_rate": 0.015625,
+        "fusion_valid_fraction": 0.5524286956241791,
+        "camera_valid_fraction": 0.8766983333128384,
+        "mean_min_distance_m": 0.2822099120425978,
+        "mean_actual_speed_mps": 0.3041483981902378,
+        "mean_radial_closing_mps": 0.2413293780225061,
+        "stopped_fraction": 0.025264542186750578,
+        "action_clip_fraction": 0.0
+      },
+      "baseline_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "target_contact": 13,
+          "capture": 50,
+          "timeout": 1
+        },
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125,
+        "timeout_rate": 0.015625,
+        "fusion_valid_fraction": 0.5219276298626601,
+        "camera_valid_fraction": 0.8649388095667275,
+        "mean_min_distance_m": 0.2734407239895834,
+        "mean_actual_speed_mps": 0.31596197775260004,
+        "mean_radial_closing_mps": 0.2605294343115073,
+        "stopped_fraction": 0.024416574198282456,
+        "action_clip_fraction": 0.0
+      },
+      "action_mean_penalty_coef": 0.01
+    },
+    "latest_reverse_distance_candidate": {
+      "status": "REJECTED_NO_DEV_GATE",
+      "fingerprint": "reverse-distance-v1:capture-window->capture-approach->full-L5;one-focused-worker;L4-retention;24,576-steps",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\training\\L5\\L5_reverse_distance_curriculum_from606208_block3_full_l5_distribution\\checkpoints\\step_000630784",
+      "candidate_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "target_contact": 13,
+          "capture": 47,
+          "red_collision": 3,
+          "timeout": 1
+        },
+        "captures": 47,
+        "collisions": 16,
+        "timeouts": 1,
+        "capture_rate": 0.734375,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.015625,
+        "fusion_valid_fraction": 0.550221085246549,
+        "camera_valid_fraction": 0.8727575583037557,
+        "mean_min_distance_m": 0.3071508793425026,
+        "mean_actual_speed_mps": 0.3084825996483512,
+        "mean_radial_closing_mps": 0.24087445480829958,
+        "stopped_fraction": 0.02688864673729553,
+        "action_clip_fraction": 0.0
+      },
+      "baseline_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "baseline_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "target_contact": 13,
+          "capture": 50,
+          "timeout": 1
+        },
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125,
+        "timeout_rate": 0.015625,
+        "fusion_valid_fraction": 0.5219276298626601,
+        "camera_valid_fraction": 0.8649388095667275,
+        "mean_min_distance_m": 0.2734407239895834,
+        "mean_actual_speed_mps": 0.31596197775260004,
+        "mean_radial_closing_mps": 0.2605294343115073,
+        "stopped_fraction": 0.024416574198282456,
+        "action_clip_fraction": 0.0
+      },
+      "paired_net_change": {
+        "captures": -3,
+        "collisions": 3,
+        "timeouts": 0
+      },
+      "development_result": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\development\\L5_reverse_distance_step_630784_n64.json",
+      "blocks": [
+        {
+          "block": 1,
+          "label": "capture_window",
+          "profile": "l5_capture_window",
+          "steps": 8192,
+          "global_step": 614400,
+          "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\training\\L5\\L5_reverse_distance_curriculum_from606208_block1_capture_window\\checkpoints\\step_000614400",
+          "elapsed_wall_s": 82.79693650000263,
+          "worker_stages": [
+            5,
+            5,
+            5,
+            4
+          ],
+          "focused_worker": 2
+        },
+        {
+          "block": 2,
+          "label": "capture_approach",
+          "profile": "l5_capture_approach",
+          "steps": 8192,
+          "global_step": 622592,
+          "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\training\\L5\\L5_reverse_distance_curriculum_from606208_block2_capture_approach\\checkpoints\\step_000622592",
+          "elapsed_wall_s": 82.37831449997611,
+          "worker_stages": [
+            5,
+            5,
+            5,
+            4
+          ],
+          "focused_worker": 2
+        },
+        {
+          "block": 3,
+          "label": "full_l5_distribution",
+          "profile": "near_dynamic_approach",
+          "steps": 8192,
+          "global_step": 630784,
+          "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\training\\L5\\L5_reverse_distance_curriculum_from606208_block3_full_l5_distribution\\checkpoints\\step_000630784",
+          "elapsed_wall_s": 82.99333100009244,
+          "worker_stages": [
+            5,
+            5,
+            5,
+            4
+          ],
+          "focused_worker": null
+        }
+      ],
+      "candidate_steps": 24576,
+      "gate": {
+        "episodes": 64,
+        "captures_min": 52,
+        "collisions_max": 12,
+        "stopped_fraction_max_exclusive": 0.2
+      },
+      "formal_confirmation_started": false,
+      "final_holdout_used": false
+    },
+    "auxiliary_candidate_smoke": {
+      "status": "PASS",
+      "rollout_and_aux_loss": "PASS",
+      "actor_privileged_label_invariance": true,
+      "max_action_difference": 0.0,
+      "observation_dim": 40,
+      "action_dim": 2,
+      "actor_hidden_layers": [
+        128,
+        128
+      ],
+      "critic_uses_privileged_labels": false,
+      "auxiliary_head_training_only": true,
+      "actual_smoke_interactions": 4096,
+      "note": "SB3 completed one 512x4 rollout despite total_timesteps=32 request.",
+      "source_actor_initialization_max_abs_error": 0.0,
+      "final_actor_privileged_label_invariance": true
+    },
+    "latest_auxiliary_candidate": {
+      "candidate": "auxiliary actor representation PPO",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v40\\auxiliary_actor_representation_from606208\\checkpoints\\step_000622592",
+      "new_ppo_transitions": 16384,
+      "candidate_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 47,
+          "red_collision": 1,
+          "target_contact": 15,
+          "timeout": 1
+        },
+        "captures": 47,
+        "collisions": 16,
+        "timeouts": 1,
+        "capture_rate": 0.734375,
+        "collision_rate": 0.25,
+        "stopped_fraction": 0.02498102800161678,
+        "mean_actual_speed_mps": 0.30881393170646587,
+        "fusion_valid_fraction": 0.5350320342653652,
+        "camera_valid_fraction": 0.8625476169054317
+      },
+      "baseline_summary": {
+        "stage": 5,
+        "episodes": 64,
+        "outcomes": {
+          "target_contact": 13,
+          "capture": 50,
+          "timeout": 1
+        },
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125,
+        "timeout_rate": 0.015625,
+        "fusion_valid_fraction": 0.5219276298626601,
+        "camera_valid_fraction": 0.8649388095667275,
+        "mean_min_distance_m": 0.2734407239895834,
+        "mean_actual_speed_mps": 0.31596197775260004,
+        "mean_radial_closing_mps": 0.2605294343115073,
+        "stopped_fraction": 0.024416574198282456,
+        "action_clip_fraction": 0.0
+      },
+      "paired_net_change": {
+        "captures": -3,
+        "collisions": 3,
+        "timeouts": 0
+      },
+      "development_gate": {
+        "episodes": 64,
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "gate_passed": false,
+      "final_holdout_used": false,
+      "actor_contract": {
+        "obs": 40,
+        "action": 2,
+        "network": "40-128-128-2",
+        "deployment_auxiliary_head": false
+      }
+    },
+    "latest_v40_candidate_summary": {
+      "L5_gate": {
+        "dev64_captures_min": 52,
+        "collisions_max": 12,
+        "formal128_captures_min": 103,
+        "collisions_max_formal": 25
+      },
+      "baseline_step606208": {
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "gate_passed": false
+      },
+      "asymmetric_critic": {
+        "step": 622592,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "new_ppo_transitions": 16384,
+        "disposition": "REJECTED"
+      },
+      "action_mean_penalty_001": {
+        "step": 622592,
+        "captures": 48,
+        "collisions": 15,
+        "timeouts": 1,
+        "new_ppo_transitions": 16384,
+        "paired_delta": {
+          "captures": -2,
+          "collisions": 2,
+          "timeouts": 0
+        },
+        "disposition": "REJECTED"
+      },
+      "reverse_distance_curriculum": {
+        "step": 630784,
+        "captures": 47,
+        "collisions": 16,
+        "timeouts": 1,
+        "new_ppo_transitions": 24576,
+        "paired_delta": {
+          "captures": -3,
+          "collisions": 3,
+          "timeouts": 0
+        },
+        "disposition": "REJECTED"
+      },
+      "auxiliary_actor_prediction": {
+        "step": 622592,
+        "captures": 47,
+        "collisions": 16,
+        "timeouts": 1,
+        "new_ppo_transitions": 16384,
+        "paired_delta": {
+          "captures": -3,
+          "collisions": 3,
+          "timeouts": 0
+        },
+        "disposition": "REJECTED"
+      },
+      "cumulative_saved_or_smoke_ppo_interactions": 3760724,
+      "final_holdout_used": false
+    },
+    "hardware_lock_reverified_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "algorithm_v51_diagnosis": {
+      "candidate_step704512_dev64": {
+        "captures": 48,
+        "collisions": 15,
+        "target_contacts": 13,
+        "red_collisions": 2,
+        "timeouts": 1,
+        "gate_passed": false
+      },
+      "source_step606208_dev64": {
+        "captures": 50,
+        "collisions": 13,
+        "target_contacts": 13,
+        "red_collisions": 0,
+        "timeouts": 1,
+        "gate_passed": false
+      },
+      "reset_head_branch_step712704_screen8": {
+        "captures": 3,
+        "collisions": 5,
+        "evaluation_kind": "small_screen_only"
+      },
+      "hard_profile_really_applied": false,
+      "actor_saturation": {
+        "sampled_any_axis_clipped_step704512": 0.82495,
+        "deterministic_mean_any_axis_saturated_step704512": 0.8164,
+        "sampled_any_axis_clipped_step712704": 0.8375,
+        "deterministic_mean_any_axis_saturated_step712704": 0.8397
+      },
+      "mapping_fault_found": false,
+      "one_control_tick_command_delay_confirmed": true,
+      "probe_replays": 4,
+      "counterfactual_probe_outcomes": "all 32 tested probes ended target_contact; diagnostic only; not proof of infeasibility",
+      "holdout_used": false,
+      "report": "outputs/algorithm_v51/ROOT_CAUSE_DIAGNOSIS.md",
+      "manager_crash": "fixed-temp-file race between manager and trainer state writes; concurrency-safe atomic_json patch applied"
+    },
+    "l6_adaptive_mix_decision": {
+      "baseline_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v27_20261201_001510_L6_L6_standard_from_waived_L5_step606208_chunk003_from000647168\\checkpoints\\step_000671744",
+      "baseline_dev": {
+        "episodes": 64,
+        "captures": 40,
+        "collisions": 23,
+        "timeouts": 1,
+        "capture_rate": 0.625,
+        "collision_rate": 0.359375,
+        "seeds": "3650006000-3650006063"
+      },
+      "regressed_checkpoint": "D:/codex/MicroROS-PPO/outputs/project_autonomy/training/L6/v27_20261201_001510_L6_L6_standard_from_waived_L5_step606208_chunk009_from000778240/checkpoints/step_000811008",
+      "regressed_dev": {
+        "episodes": 64,
+        "captures": 37,
+        "collisions": 25,
+        "timeouts": 2,
+        "capture_rate": 0.578125,
+        "collision_rate": 0.390625,
+        "seeds": "3650006000-3650006063"
+      },
+      "next_candidate": "2 L6 + 1 L5 + 1 L4 fixed worker mix",
+      "formal_confirmation_started": false,
+      "final_holdout_used": false
+    }
+  },
+  "deployment": {
+    "ros2_sensor_pipeline": "40D contract assembler added and synthetic offline checks passed; raw camera-LiDAR fusion ROS2 publisher incomplete; firmware LaserScan has zero time_increment/scan_time; runtime unverified",
+    "real_calibration": "PENDING_REAL",
+    "torchscript": "locked pure PPO step262144 export verified on 512 observations; development artifact only",
+    "motion_enabled": false,
+    "observation_contract": "40D feature assembler offline verified; exact camera-lidar fusion ROS2 producer still pending calibration/interface",
+    "v40_actor_contract": {
+      "version": "v4.0-deployment-contract",
+      "status": "DIAGNOSTIC_ACTOR_EXPORT_VERIFIED_NOT_FINAL",
+      "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+      "observation_dim": 40,
+      "observation_field_order_source": "hardware_v11/configs/observation_spec.json",
+      "action_dim": 2,
+      "action_spec": "hardware_v11/configs/action_spec.json",
+      "control_hz": 20,
+      "actor_architecture": "Linear(40,128)-Tanh-Linear(128,128)-Tanh-Linear(128,2)",
+      "physical_action_mapping_unchanged": true,
+      "critic_included": false,
+      "simulator_included": false,
+      "training_augmentation_included": false,
+      "additional_hardware_or_protocol_changes": false,
+      "torchscript": "outputs\\algorithm_v40\\deployment\\diagnostic_step606208\\actor40_torchscript.pt",
+      "torchscript_sha256": "0075d254f0341e88fd4785f5b163a3a1c4e4d2a0a2c46859997e8c84be2bfca4",
+      "paired_vecnormalize": "outputs\\algorithm_v40\\deployment\\diagnostic_step606208\\vecnormalize.pkl",
+      "vecnormalize_sha256": "f35eacc154c0d8b13a1e0d865c43e6a9285e430149bc2fc1a2e3fb65d1488d73",
+      "parity_samples": 1075,
+      "parity_max_abs_error": 5.364418029785156e-07,
+      "cpu_single_sample_latency_ms": {
+        "p50": 0.0427,
+        "p95": 0.050504999999999974,
+        "p99": 0.06090299999999993,
+        "mean": 0.04189126666666667
+      },
+      "standalone_fresh_process_check": "PASS",
+      "final_model": false,
+      "final_holdout_used": false
+    }
+  },
+  "known_failed_or_unvalidated": [
+    "algorithm_v23 adaptive terminal collision cost did not improve matched L7 64-episode performance; do not continue its unfinished sensor-risk branch without independent evidence",
+    "all historical 16-episode screens are exploratory only",
+    "no stage currently has a new 128-episode confirmation under this project-wide gate",
+    "v2.3 adaptive terminal collision multiplier: 65,536 PPO transitions; matched L7 n=64 was 34 captures/28 collisions versus Standard PPO 39/23; rejected.",
+    "L3 PPO-Lagrangian terminal-cost critic: 16,384 valid PPO transitions; matched L3 n=64 was 56 captures/8 collisions versus Standard PPO 59/5; rejected.",
+    "v2.6 censored Gaussian action-likelihood L4 fork: 65,536 PPO transitions from paired step 425,984; matched L4 n=64 tied baseline at 47 captures/17 collisions and missed 55/9 developer gate; rejected."
+  ],
+  "candidate_lock": {
+    "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+    "model_sha256": "1474f451416a149c2fcc4b0ee5b7d21a3d639afba16923f5d5735535b5c6a50a",
+    "vecnormalize_sha256": "06d9a3c22f55d77a972c8d7ad6867b43c304b896157978877f3c21d8238a3ed4",
+    "optimizer_sha256": "3d491cf3568582f73ca7429617c73b7e9acc2c8bdd4587088e5b5afa86f9253b",
+    "rng_sha256": "8224bad7456680c4d588d20b4bcc14813d30c9f38e3f0205100b04ee49d2895e",
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "development_sha256": {
+      "L4": "d6cf4984c2f063c998f8725181c57859cd204343f9c40958130ba130968b4896",
+      "L0": "7a0825a25630d55db30fbb8ef41b1c87122d497ef9fd98f0048d643b0c5aa9dc",
+      "L1": "2ecf888c8b685318c6518cf6dac51ff7224667c07215b90273d4b413e1be539f",
+      "L2": "20c638757ba2b8d4eb13e1c4900f01a900d4b1b960bb7c19f6e4cdb4d7d23873",
+      "L3": "327ee9e9c7aae8ba8075a8c34533d3c398b9277d98ea8b5d7901d8bf395dd6bf",
+      "L2_invisible": "e8c8b09f34a73d2412c1db52f8200241e3b9f291cf3e3979740959d5a444fcb6"
+    },
+    "final_holdout_used": false,
+    "acceptance_policy": "v2.7-unified-80-20",
+    "captures_min": 103,
+    "collisions_max": 25,
+    "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v27\\confirmations\\L4_step_000376832_unified8020\\LOCK.json",
+    "stage_confirmation": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v27\\confirmations\\L4_step_000376832_unified8020\\RESULT.json",
+    "stage_gate_status": "PASSED_L0_L1_L2_L3_L4",
+    "global_step": 376832
+  },
+  "stage_confirmations": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v27\\confirmations\\L4_step_000376832_unified8020\\RESULT.json",
+  "next_stage_worker_map": [
+    5,
+    5,
+    4,
+    3
+  ],
+  "latest_training_run": {
+    "stage": 6,
+    "run_id": "v34_B_capture_from794624_s2433604",
+    "path": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_B_capture_from794624_s2433604",
+    "global_step": 827392,
+    "additional_interactions": 565248,
+    "worker_stages": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "current_course_workers": 4
+  },
+  "stage_history": [
+    {
+      "candidate": "L2_step155648_purePPO",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L2\\L2_seed2433001_resume002\\checkpoints\\step_000155648",
+      "stage": 2,
+      "result": "PASS",
+      "confirmations": {
+        "L0": "PASS",
+        "L1": "PASS",
+        "L2": "PASS",
+        "L2_invisible": "PASS"
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L2_STAGE_CONFIRMATION.json",
+      "final_holdout_used": false
+    },
+    {
+      "candidate": "L2_step155648_purePPO",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L2\\L2_seed2433001_resume002\\checkpoints\\step_000155648",
+      "stage": 2,
+      "result": "PASS",
+      "confirmations": {
+        "L0": "PASS",
+        "L1": "PASS",
+        "L2": "PASS",
+        "L2_initial_invisible": "PASS"
+      },
+      "path": "outputs/project_autonomy/L2_STAGE_CONFIRMATION.json",
+      "final_holdout_used": false
+    },
+    {
+      "candidate": "L3_step262144_formal_pass_candidate",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+      "stage": 3,
+      "result": "FAIL",
+      "confirmations": {
+        "L0": "PASS",
+        "L1": "PASS",
+        "L2": "PASS",
+        "L2_invisible": "PASS",
+        "L3": "FAIL"
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_STAGE_CONFIRMATION.json",
+      "final_holdout_used": false
+    },
+    {
+      "candidate": "L3_step_000344064_b863a07620c5",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_referenceKL020_continue64k_from278528\\checkpoints\\step_000344064",
+      "stage": 3,
+      "result": "FAIL",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\stage_confirmations\\L3_step344064_acceptance88_7\\RESULT.json",
+      "final_holdout_used": false
+    },
+    {
+      "candidate": "L3_step_000376832_1474f451416a",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+      "stage": 3,
+      "result": "PASS",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\stage_confirmations\\L3_step376832_acceptance88_7\\RESULT.json",
+      "final_holdout_used": false
+    },
+    {
+      "candidate": "L4_step_000376832_1474f451416a",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+      "stage": 4,
+      "result": "PASS",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v27\\confirmations\\L4_step_000376832_unified8020\\RESULT.json",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 5,
+      "result": "WAIVED_FOR_PROGRESSION",
+      "formal_pass": false,
+      "authorized_by_user": true,
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "metrics": {
+        "episodes": 64,
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125,
+        "evaluation_kind": "historical L5 development; not formal confirmation"
+      },
+      "timestamp_local": "2026-12-01T00:14:13.459845+08:00",
+      "note": "progression exception only; original L5 evaluation records unchanged"
+    }
+  ],
+  "optimization_history": [
+    {
+      "hypothesis": "L3 target contacts are associated with high capture-window relative speed and no improvement after 65,536 standard-sampling PPO steps; a reset-only near-approach subset from within the unchanged L3 distance range may improve close-range adaptation",
+      "method": "one of two L3 workers uses original-range subset 0.82-1.25m; all other task parameters and original reward remain fixed",
+      "status": "REJECTED_NO_STABLE_OUTCOME_OR_SAFETY_GAIN",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_seed2433001_from_L2_155648\\checkpoints\\step_000221184",
+      "final_holdout_used": false,
+      "comparison_report": "outputs/project_autonomy/L3_NEAR_APPROACH_ABLATION.md",
+      "decision": "continue standard L3 sampling from A checkpoint"
+    },
+    {
+      "experiment": "L3 same-seed frozen checkpoint cross-evaluation",
+      "results": [
+        {
+          "step": 253952,
+          "captures": 57,
+          "collisions": 7,
+          "timeouts": 0
+        },
+        {
+          "step": 262144,
+          "captures": 59,
+          "collisions": 5,
+          "timeouts": 0
+        },
+        {
+          "step": 270336,
+          "captures": 51,
+          "collisions": 13,
+          "timeouts": 0
+        },
+        {
+          "step": 278528,
+          "captures": 51,
+          "collisions": 13,
+          "timeouts": 0
+        },
+        {
+          "step": 286720,
+          "captures": 53,
+          "collisions": 11,
+          "timeouts": 0
+        }
+      ],
+      "decision": "lock step 262144 as development fork point; do not promote; later continuation regressed on shared seeds",
+      "evaluation": "64 deterministic L3 development episodes with shared seedbase 3703000; no final holdout",
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment": "same-start L3 learning-rate ablation",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_LEARNING_RATE_ABLATION.md",
+      "decision": "rejected half learning rate; standard and half LR both regressed from source on the shared development set",
+      "actual_new_ppo_transitions": 32768,
+      "final_holdout_used": false,
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment": "same-start L3 entropy coefficient ablation",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_ENTROPY_ABLATION.md",
+      "decision": "reject ent_coef 0.001; no L3 contact benefit and minor L2 retention loss",
+      "actual_new_ppo_transitions": 16384,
+      "final_holdout_used": false,
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment": "L3 terminal target-contact penalty scale 1.5",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_TARGET_CONTACT_PENALTY_ABLATION.md",
+      "decision": "rejected; terminal penalty increase did not reduce L3 contacts or improve captures",
+      "actual_new_ppo_transitions": 16384,
+      "final_holdout_used": false,
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment": "L3 75-percent current-course allocation",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_STEP_BALANCED_CURRICULUM_ABLATION.md",
+      "decision": "verified actual 75/25 environment-step split; rejected as stable improvement after 58/64 then 55/64 capture on paired L3 dev seeds",
+      "actual_new_ppo_transitions": 24576,
+      "final_holdout_used": false,
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment": "L3 gamma-consistent capture-hold potential",
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_CAPTURE_HOLD_POTENTIAL_ABLATION.md",
+      "decision": "rejected; mathematically zero-return shaping did not improve L3 and had higher capture-window relative speed",
+      "actual_new_ppo_transitions": 16384,
+      "final_holdout_used": false,
+      "status": "diagnostic_complete"
+    },
+    {
+      "experiment_id": "L3_capture_valid_step_reward_rate10_2026-11-29",
+      "hypothesis": "A per-step bonus for original valid L3 capture-follow steps may improve safe hold before target contact",
+      "method": "Same locked step-262144 Standard PPO checkpoint; Standard action distribution, same seed 2433001 and 16384 transitions; candidate adds only 10 reward units/s when original info.follow=true; evaluate with original reward",
+      "status": "REJECTED_NO_ROBUST_GAIN",
+      "development": "paired 64 episodes per L0-L3 on seed bases 4000000-4003000",
+      "findings": "L3 candidate 59/64 captures and 5 contacts vs 58/64 and 6 for baseline; paired discordance 2 base-capture-to-contact vs 3 contact-to-capture; candidate L3 radial closing +0.0119 m/s; L1 timeouts 5 vs 1; no parking increase",
+      "report": "outputs/project_autonomy/L3_CAPTURE_VALID_STEP_REWARD_ABLATION.md",
+      "checkpoint": "outputs/project_autonomy/training/L3/L3_valid_capture_step_rate10_from262144_16k/checkpoints/step_000278528",
+      "final_holdout_used": false
+    },
+    {
+      "experiment_id": "L3_censored_likelihood_continuation_2026-11-29",
+      "hypothesis": "Misaligned Gaussian log probability from environment-clipped samples may weaken the PPO update before target contact",
+      "method": "Restore paired Standard and censored-Gaussian PPO branches at step 278528; equal 16384 on-policy transitions, same stage mix and seed; full optimizer/VecNormalize restored, simulation resets at rollout boundaries",
+      "status": "REJECTED_NO_STABLE_L3_GAIN",
+      "findings": "At step 286720: Standard L3 14/16 captures,2 contacts; censored 12/16,4 contacts. At step 294912 both 14/16,2 contacts. L0-L2 screens fluctuated and did not show stable dominance.",
+      "report": "outputs/project_autonomy/L3_CENSORED_LIKELIHOOD_CONTINUATION.md",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 Standard PPO continuation from locked best",
+      "status": "NO_ROBUST_GAIN",
+      "new_transitions": 65536,
+      "source_step": 262144,
+      "last_step": 327680,
+      "paired_seed_base": 4600000,
+      "episodes": 64,
+      "source_captures": 59,
+      "source_collisions": 5,
+      "candidate_319488_captures": 58,
+      "candidate_319488_collisions": 6,
+      "final_holdout_used": false,
+      "decision": "restore step262144 and test one-factor delayed-credit candidate"
+    },
+    {
+      "experiment": "L3 GAE lambda 0.98",
+      "status": "REJECTED_NO_NET_PAIRED_GAIN",
+      "source_step": 262144,
+      "candidate_step": 278528,
+      "new_transitions": 16384,
+      "paired_seed_base": 4800000,
+      "episodes": 64,
+      "standard_captures": 57,
+      "standard_collisions": 7,
+      "candidate_captures": 57,
+      "candidate_collisions": 7,
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 capture-valid-step reward rate 60 units/s",
+      "status": "REJECTED_NO_ROBUST_GAIN",
+      "source_step": 262144,
+      "candidate_step": 278528,
+      "new_transitions": 16384,
+      "development_episodes_per_arm": 64,
+      "standard": "58/64 capture,6 contacts",
+      "candidate": "57/64 capture,7 contacts",
+      "paired_standard_capture_to_contact": 3,
+      "paired_contact_to_capture": 2,
+      "decision": "reject; restore locked pure PPO",
+      "report": "outputs/project_autonomy/L3_CAPTURE_VALID_RATE60_ABLATION.md",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 reset-only capture-band entry sampling on one worker",
+      "status": "REJECTED_CLEAR_REGRESSION",
+      "source_step": 262144,
+      "candidate_step": 278528,
+      "new_transitions": 16384,
+      "development_episodes_per_arm": 64,
+      "standard": "59/64 captures,5 contacts",
+      "candidate": "51/64 captures,12 target contacts,1 red collision",
+      "paired_standard_capture_to_collision": 9,
+      "paired_collision_to_capture": 1,
+      "report": "outputs/project_autonomy/L3_CAPTURE_BAND_ENTRY_ABLATION.md",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 inner capture-boundary penetration risk reward",
+      "status": "REJECTED_NO_GAIN",
+      "source_step": 262144,
+      "candidate_step": 278528,
+      "new_transitions": 16384,
+      "development_episodes_per_arm": 64,
+      "standard": "57/64 captures,7 collisions",
+      "candidate": "56/64 captures,8 collisions",
+      "paired_standard_capture_to_collision": 5,
+      "paired_collision_to_capture": 4,
+      "report": "outputs/project_autonomy/L3_INNER_BAND_RISK_COST_ABLATION.md",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 capture terminal reward scale 1.5",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+      "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_capture_terminal_bonus1p5_from262144_32k\\checkpoints\\step_000294912",
+      "training_transitions": 32768,
+      "evaluation": "paired new development seeds: standard L3 59/64 capture,5 contact; candidate 53/64 capture,9 contact,2 timeout",
+      "status": "REJECTED_REGRESSION",
+      "comparison_report": "outputs/project_autonomy/L3_CAPTURE_TERMINAL_BONUS_ABLATION.md",
+      "candidate_promoted": false,
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L3 PPO initial diagonal Gaussian action std scale 0.75",
+      "status": "PROMISING_DEVELOPMENT_ONLY_CONTINUE",
+      "source_checkpoint": "outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+      "candidate_checkpoint": "outputs\\project_autonomy\\training\\L3\\L3_action_std075_from262144_16k\\checkpoints\\step_000278528",
+      "new_ppo_transitions": 16384,
+      "matched_development_seed_base": 6300000,
+      "development_episodes": {
+        "L0": 16,
+        "L1": 16,
+        "L2": 32,
+        "L3": 64
+      },
+      "standard_L3": "58/64 capture, 6 target contacts",
+      "candidate_L3": "61/64 capture, 3 target contacts",
+      "paired_L3_contact_to_capture": 4,
+      "paired_L3_capture_to_contact": 1,
+      "decision": "promising but not formal; continue 65536 PPO transitions; L3 confirmation and all later stages remain gated",
+      "report": "outputs/project_autonomy/L3_ACTION_STD_SCALE_ABLATION.md",
+      "paired_results": "outputs/project_autonomy/candidate_screens/L3_action_std075_same_start_16k_seed6300000/PAIRED_TRAINED_ACTION_DISTRIBUTION_SUMMARY.json",
+      "formal_confirmation_used": false,
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L4 sequential speed transition 25/50/75/100 percent",
+      "method": "four inherited pure-PPO phases, 16,384 transitions each, 3 current-course workers and one rotating historical worker; unchanged hardware, observation, action and reward",
+      "status": "REJECTED_FOR_PROMOTION",
+      "actual_new_ppo_transitions": 65536,
+      "full_speed_candidate": {
+        "step": 491520,
+        "episodes": 64,
+        "captures": 48,
+        "collisions": 14,
+        "timeouts": 2,
+        "capture_rate": 0.75,
+        "collision_rate": 0.21875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L4_n64_seed8300000.json"
+      },
+      "historical_L3_retention": {
+        "step": 491520,
+        "episodes": 64,
+        "captures": 56,
+        "collisions": 8,
+        "timeouts": 0,
+        "capture_rate": 0.875,
+        "collision_rate": 0.125,
+        "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L3_n64_seed8300000.json"
+      },
+      "paired_locked_baseline": {
+        "3": {
+          "step": 376832,
+          "episodes": 64,
+          "captures": 61,
+          "collisions": 3,
+          "timeouts": 0,
+          "capture_rate": 0.953125,
+          "collision_rate": 0.046875,
+          "path": "outputs/project_autonomy/candidate_screens/L4_lockedL3_baseline_paired_8300000/L3_n64_seed8303000.json"
+        },
+        "4": {
+          "step": 376832,
+          "episodes": 64,
+          "captures": 51,
+          "collisions": 13,
+          "timeouts": 0,
+          "capture_rate": 0.796875,
+          "collision_rate": 0.203125,
+          "path": "outputs/project_autonomy/candidate_screens/L4_lockedL3_baseline_paired_8300000/L4_n64_seed8304000.json"
+        }
+      },
+      "decision": "no L4 improvement; full-speed capture unchanged versus step425984 while collision reduction was offset by timeouts, and L3 retention failed; continue with fixed immediately previous-course worker to address measured history dilution",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L4 fixed adjacent historical worker retention",
+      "method": "3 current L4 workers plus one worker fixed at passed L3; original full-speed L4, reward and PPO unchanged",
+      "status": "REJECTED_NO_L4_OR_RETENTION_GAIN",
+      "actual_new_ppo_transitions": 98304,
+      "paired_L3_candidate": {
+        "step": 458752,
+        "episodes": 64,
+        "captures": 57,
+        "collisions": 7,
+        "timeouts": 0,
+        "capture_rate": 0.890625,
+        "collision_rate": 0.109375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/L3_n64_seed8503000.json"
+      },
+      "paired_L4_candidate": {
+        "step": 458752,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/L4_n64_seed8504000.json"
+      },
+      "paired_locked_L3": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 60,
+        "collisions": 4,
+        "timeouts": 0,
+        "capture_rate": 0.9375,
+        "collision_rate": 0.0625,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/paired_locked_L3_step376832/L3_n64_seed8503000.json"
+      },
+      "paired_locked_L4": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 14,
+        "timeouts": 1,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.21875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/paired_locked_L3_step376832/L4_n64_seed8504000.json"
+      },
+      "decision": "reject continued branch; on identical seed blocks it regressed both historical L3 and L4 collision counts; next test one slower L4 worker mixed with two normal-speed L4 workers plus fixed L3",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L4 fixed-worker mixed-speed curriculum with 25 percent .725 speed L4, 50 percent original-speed L4 and 25 percent fixed L3",
+      "method": "one speed-transition worker among three L4 workers; fixed adjacent historical L3 worker; original PPO reward, network, hardware and task acceptance unchanged",
+      "status": "PROMISING_DEVELOPMENT_ONLY_CONTINUE",
+      "actual_new_ppo_transitions": 32768,
+      "candidate_L4": {
+        "step": 409600,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/L4_n64_seed8604000.json"
+      },
+      "paired_locked_L4": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/paired_locked_L3_step376832/L4_n64_seed8604000.json"
+      },
+      "decision": "candidate gained 4 captures and had 4 fewer collisions than locked step376832 on identical 64-episode seed block; still below development gate, extend same branch 65,536 steps",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L4 mixed speed continued training and matched checkpoint selection",
+      "status": "REJECTED_NO_SUSTAINED_GAIN",
+      "actual_new_ppo_transitions": 65536,
+      "candidate_step417792": {
+        "global_step": 417792,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step417792_paired_8604000/L4_n64_seed8604000.json"
+      },
+      "candidate_step409600": {
+        "global_step": 409600,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/L4_n64_seed8604000.json"
+      },
+      "paired_locked_step376832": {
+        "global_step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/paired_locked_L3_step376832/L4_n64_seed8604000.json"
+      },
+      "final_holdout_used": false,
+      "decision": "same 53/11 on paired seed at steps409600 and417792; after further 65,536 interactions low-cost L4 screen fell to6/8; do not continue same speed mixture. Next test validated PPO reference-KL as an explicit ability-retention mechanism."
+    },
+    {
+      "experiment": "L4 reference PPO KL and action noise diagnostic",
+      "status": "REJECTED_AS_PRIMARY_OPTIMIZATION",
+      "actual_new_ppo_transitions": 32768,
+      "candidate": {
+        "global_step": 393216,
+        "episodes": 64,
+        "captures": 45,
+        "collisions": 19,
+        "timeouts": 0,
+        "path": "outputs/project_autonomy/candidate_screens/L4_referenceKL020_step393216_dev/L4_n64_seed8804000.json"
+      },
+      "paired_locked": {
+        "global_step": 376832,
+        "episodes": 64,
+        "captures": 43,
+        "collisions": 21,
+        "timeouts": 0,
+        "path": "outputs/project_autonomy/candidate_screens/L4_referenceKL020_step393216_dev/paired_locked_L3_step376832/L4_n64_seed8804000.json"
+      },
+      "stochastic_policy_eval": {
+        "episodes": 64,
+        "captures": 43,
+        "collisions": 21,
+        "paired_deterministic_captures": 43,
+        "paired_deterministic_collisions": 21,
+        "path": "outputs/project_autonomy/candidate_screens/L4_locked376832_stochastic_8804000.json"
+      },
+      "final_holdout_used": false,
+      "decision": "reference KL did not approach gate; deterministic and stochastic matched exactly, so noise reduction is unsupported. Offline time-to-contact risk sharply separated contact and capture trajectories; test this as training-only potential next."
+    },
+    {
+      "experiment": "L4 gamma .995 continuation chunk009",
+      "source_step": 663552,
+      "final_checkpoint_step": 729088,
+      "new_ppo_interactions": 65536,
+      "worker_stages": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "reward": "original",
+      "hardware_changed": false,
+      "best_full_development_checkpoint_step": 688128,
+      "episodes": 64,
+      "captures": 45,
+      "collisions": 19,
+      "timeouts": 0,
+      "stopped_fraction": 0.03418784549108922,
+      "decision": "REJECTED; below both prior and v2.5 L4-L6 dev gates; do not repeat gamma .995",
+      "final_holdout_used": false
+    },
+    {
+      "experiment": "L4 sensor relative-velocity potential v2.5",
+      "source_checkpoint_step": 425984,
+      "candidate_best_paired_checkpoint_step": 450560,
+      "paired_seed_base": 3800000000,
+      "baseline_L4": {
+        "episodes": 64,
+        "captures": 47,
+        "collisions": 17
+      },
+      "candidate_L4": {
+        "episodes": 64,
+        "captures": 43,
+        "collisions": 21
+      },
+      "additional_checkpointed_ppo_interactions": 81920,
+      "worker_stages": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "actor_input_changed": false,
+      "hardware_changed": false,
+      "final_holdout_used": false,
+      "decision": "REJECTED_NO_PAIRED_GAIN; do not resume this fingerprint",
+      "report_json": "outputs/algorithm_v24/development/L4/v24r02_20261130_135634_step_000450560_a001/current/step_000450560_L4_n64.json"
+    },
+    {
+      "experiment": "v2.6 L4 censored action likelihood fork",
+      "method": "censored diagonal-Gaussian PPO likelihood for the existing clipped [-1,1] actions; original reward, 40D/2D, hardware and task unchanged",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000425984",
+      "source_model_sha256": "81a38d53a0021c74179b21b4bd16db8a00810bb600f55d4e8d5395b23f5050c0",
+      "source_vecnormalize_sha256": "893cc54e92a465f1760ac9951f04780360f7b092539322ba94e57d9d9c8b6cb6",
+      "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_142853_L4_chunk001_from000425984\\checkpoints\\step_000491520",
+      "candidate_model_sha256": "88752b9d334903fe548933734f62be0c9daba494282744ed7e9d8d153c75bee3",
+      "candidate_vecnormalize_sha256": "0131c8cf4436b18e89c07c675f1ad9607166d2e780d90cec74f9cc3363b3df66",
+      "additional_ppo_transitions": 65536,
+      "development": {
+        "episodes": 64,
+        "seed_base": 3800000000,
+        "captures": 47,
+        "collisions": 17,
+        "timeouts": 0,
+        "note": "64-episode result belongs to selected intermediate checkpoint step 450560 after 24,576 added steps; final step 491520 received an 8-episode screen (5 captures, 3 collisions), not a 64-episode evaluation."
+      },
+      "matched_baseline": {
+        "episodes": 64,
+        "captures": 47,
+        "collisions": 17,
+        "timeouts": 0
+      },
+      "status": "REJECTED_NO_L4_DEVELOPMENT_GAIN",
+      "final_holdout_used": false,
+      "development_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_142853_L4_chunk001_from000425984\\checkpoints\\step_000450560",
+      "development_global_step": 450560
+    }
+  ],
+  "latest_cross_evaluation": {
+    "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_CHECKPOINT_CROSS_EVAL.json",
+    "best_development_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+    "l3_passed": false
+  },
+  "efficiency_settings": {
+    "ordinary_screen_episodes_per_stage": 8,
+    "formal_confirmation_episodes_per_stage": 128,
+    "checkpoint_interval_steps": 8192,
+    "final_holdout": "SEALED_UNUSED"
+  },
+  "last_rejected_cost_critic_run": {
+    "path": "outputs/project_autonomy/training/L3/L3_lagrangian_costcritic_from262144_16k_fix2",
+    "transitions": 16384,
+    "paired_development_episodes_per_arm": 64,
+    "standard_captures": 59,
+    "standard_collisions": 5,
+    "candidate_captures": 56,
+    "candidate_collisions": 8,
+    "decision": "reject; restore locked pure PPO",
+    "final_holdout_used": false
+  },
+  "last_standard_continuation": {
+    "run_id": "L3_standard_restore_best262144_continue64k_8ep_screen",
+    "source": "outputs/project_autonomy/training/L3/L3_A_standard_continue32k_from253952/checkpoints/step_000262144",
+    "checkpoint": "outputs/project_autonomy/training/L3/L3_standard_restore_best262144_continue64k_8ep_screen/checkpoints/step_000327680",
+    "new_interactions": 65536,
+    "training_seconds": 330.54,
+    "evaluation_seconds": 328.25,
+    "checkpoint_seconds": 0.33,
+    "screen_episodes_per_stage": 8,
+    "final_holdout_used": false
+  },
+  "last_l3_diagnostic": {
+    "paired_seed_base": 4600000,
+    "episodes_per_candidate": 64,
+    "locked_best_captures": 59,
+    "locked_best_collisions": 5,
+    "continuation_319488_captures": 58,
+    "continuation_319488_collisions": 6,
+    "dominant_observation": "target contacts commonly occurred at low red-car speed with camera/fusion valid near termination; capture-hold remained below 0.30 s",
+    "decision": "no robust gain; restore locked best pure PPO"
+  },
+  "last_gae_pilot": {
+    "source_step": 262144,
+    "candidate_step": 278528,
+    "gae_lambda": 0.98,
+    "transitions": 16384,
+    "episodes_per_arm": 64,
+    "standard_captures": 57,
+    "standard_collisions": 7,
+    "candidate_captures": 57,
+    "candidate_collisions": 7,
+    "paired_outcomes": {
+      "capture_capture": 52,
+      "capture_contact": 5,
+      "contact_contact": 2,
+      "contact_capture": 5
+    },
+    "decision": "reject; no net paired improvement",
+    "final_holdout_used": false
+  },
+  "last_capture_valid_rate60_pilot": {
+    "experiment": "L3 capture-valid-step reward rate 60 units/s",
+    "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+    "same_start_standard_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_standard_same_start262144_16k\\checkpoints\\step_000278528",
+    "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_capture_valid_rate60_from262144_16k\\checkpoints\\step_000278528",
+    "new_ppo_transitions": 16384,
+    "seed": 2433001,
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "observation_dim": 40,
+    "action_dim": 2,
+    "control_hz": 20,
+    "shield": false,
+    "teacher_or_bc": false,
+    "actor_privileged_state": false,
+    "training_reward_only_l3_follow_step_bonus_per_s": 60.0,
+    "evaluation": {
+      "seed_base": 5103000,
+      "episodes_per_arm": 64,
+      "final_holdout_used": false,
+      "standard": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 58,
+          "target_contact": 6
+        },
+        "captures": 58,
+        "collisions": 6,
+        "timeouts": 0,
+        "capture_rate": 0.90625,
+        "collision_rate": 0.09375,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.4752144025490311,
+        "camera_valid_fraction": 0.7990866858925242,
+        "mean_min_distance_m": 0.270758935148781,
+        "mean_actual_speed_mps": 0.3185690017194769,
+        "mean_radial_closing_mps": 0.2615147738722612,
+        "stopped_fraction": 0.04082306981647589,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.810171204003544,
+          0.9563217474148016
+        ],
+        "collision_rate_wilson_95": [
+          0.04367825258519838,
+          0.1898287959964559
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "candidate": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 57,
+          "target_contact": 7
+        },
+        "captures": 57,
+        "collisions": 7,
+        "timeouts": 0,
+        "capture_rate": 0.890625,
+        "collision_rate": 0.109375,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.49900605869824266,
+        "camera_valid_fraction": 0.8019296391540193,
+        "mean_min_distance_m": 0.27543146226144255,
+        "mean_actual_speed_mps": 0.3193688684473594,
+        "mean_radial_closing_mps": 0.2507238472221798,
+        "stopped_fraction": 0.031083209619175767,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.7910135867310387,
+          0.945998866555832
+        ],
+        "collision_rate_wilson_95": [
+          0.05400113344416797,
+          0.20898641326896117
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "paired_capture_to_collision": 3,
+      "paired_collision_to_capture": 2,
+      "mean_radial_closing_delta_mps": -0.014409464919953402,
+      "mean_stopped_fraction_delta": -0.009739860197300129
+    },
+    "ordinary_screens": [
+      {
+        "global_step": 270336,
+        "L3": {
+          "stage": 3,
+          "episodes": 8,
+          "outcomes": {
+            "capture": 8
+          },
+          "captures": 8,
+          "collisions": 0,
+          "timeouts": 0,
+          "capture_rate": 1.0,
+          "collision_rate": 0.0,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.514108014210228,
+          "camera_valid_fraction": 0.903474828422475,
+          "mean_min_distance_m": 0.2870421165363596,
+          "mean_actual_speed_mps": 0.3182829991358831,
+          "mean_radial_closing_mps": 0.3024370633403538,
+          "stopped_fraction": 0.03524504680268541,
+          "action_clip_fraction": 0.0,
+          "capture_rate_wilson_95": [
+            0.6755924351161198,
+            1
+          ],
+          "collision_rate_wilson_95": [
+            0,
+            0.3244075648838801
+          ]
+        },
+        "retention": {
+          "0": {
+            "stage": 0,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.8417378937300866,
+            "camera_valid_fraction": 0.9878393665158371,
+            "mean_min_distance_m": 0.26628726095953015,
+            "mean_actual_speed_mps": 0.21373277236189564,
+            "mean_radial_closing_mps": 0.18719942238161064,
+            "stopped_fraction": 0.09443458550841778,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          },
+          "1": {
+            "stage": 1,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.6257665945165946,
+            "camera_valid_fraction": 0.9634866674903673,
+            "mean_min_distance_m": 0.29412076670556186,
+            "mean_actual_speed_mps": 0.32162698203026074,
+            "mean_radial_closing_mps": 0.290470015029409,
+            "stopped_fraction": 0.034825184798757736,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          },
+          "2": {
+            "stage": 2,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.4894073771898474,
+            "camera_valid_fraction": 0.891757724976771,
+            "mean_min_distance_m": 0.29016638540698164,
+            "mean_actual_speed_mps": 0.3495013058169434,
+            "mean_radial_closing_mps": 0.30407181967431374,
+            "stopped_fraction": 0.019284136793874567,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          }
+        }
+      },
+      {
+        "global_step": 278528,
+        "L3": {
+          "stage": 3,
+          "episodes": 8,
+          "outcomes": {
+            "capture": 7,
+            "target_contact": 1
+          },
+          "captures": 7,
+          "collisions": 1,
+          "timeouts": 0,
+          "capture_rate": 0.875,
+          "collision_rate": 0.125,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.47238414542779567,
+          "camera_valid_fraction": 0.8174855120633311,
+          "mean_min_distance_m": 0.282885308116381,
+          "mean_actual_speed_mps": 0.3294654918839736,
+          "mean_radial_closing_mps": 0.31336253150189153,
+          "stopped_fraction": 0.03207397916430053,
+          "action_clip_fraction": 0.0,
+          "capture_rate_wilson_95": [
+            0.5291118177871466,
+            0.9775825085499432
+          ],
+          "collision_rate_wilson_95": [
+            0.02241749145005667,
+            0.47088818221285345
+          ]
+        },
+        "retention": {
+          "0": {
+            "stage": 0,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.8207698649635293,
+            "camera_valid_fraction": 0.985296201814059,
+            "mean_min_distance_m": 0.2774886594047109,
+            "mean_actual_speed_mps": 0.18257477451266874,
+            "mean_radial_closing_mps": 0.16438462136097443,
+            "stopped_fraction": 0.142484406043119,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          },
+          "1": {
+            "stage": 1,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.5915430814099674,
+            "camera_valid_fraction": 0.9619222592988128,
+            "mean_min_distance_m": 0.2876256501136569,
+            "mean_actual_speed_mps": 0.3329666933024352,
+            "mean_radial_closing_mps": 0.3031399889897928,
+            "stopped_fraction": 0.023432907157622918,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          },
+          "2": {
+            "stage": 2,
+            "episodes": 8,
+            "outcomes": {
+              "capture": 8
+            },
+            "captures": 8,
+            "collisions": 0,
+            "timeouts": 0,
+            "capture_rate": 1.0,
+            "collision_rate": 0.0,
+            "timeout_rate": 0.0,
+            "fusion_valid_fraction": 0.4003596716904047,
+            "camera_valid_fraction": 0.8115076958106122,
+            "mean_min_distance_m": 0.29419294715017075,
+            "mean_actual_speed_mps": 0.33195679895631136,
+            "mean_radial_closing_mps": 0.24938344509732868,
+            "stopped_fraction": 0.019496182636157343,
+            "action_clip_fraction": 0.0,
+            "capture_rate_wilson_95": [
+              0.6755924351161198,
+              1
+            ],
+            "collision_rate_wilson_95": [
+              0,
+              0.3244075648838801
+            ]
+          }
+        }
+      }
+    ],
+    "timing": {
+      "training_s": 67.47278200008441,
+      "evaluation_s": 80.01590840006247,
+      "checkpoint_s": 0.06896099983714521,
+      "wall_s": 148.15587210003287
+    },
+    "decision": "REJECTED_NO_ROBUST_GAIN",
+    "reason": "candidate was 57/64 captures and 7/64 target contacts versus matched Standard PPO 58/64 and 6/64; discordant outcomes were 3 standard captures lost and 2 target contacts converted to captures; confidence intervals overlap. Mean approach speed was effectively unchanged, and the small reduction in radial closing did not improve outcomes. No parking increase observed.",
+    "next_checkpoint": "outputs/project_autonomy/training/L3/L3_A_standard_continue32k_from253952/checkpoints/step_000262144",
+    "next_step": "one bounded reset-only L3 near-capture-band task sampling pilot, with official L3 distribution retained on the second L3 worker and all evaluation unchanged"
+  },
+  "last_capture_band_entry_pilot": {
+    "experiment": "L3 reset-only capture-band entry sampling on one worker",
+    "source_step": 262144,
+    "candidate_step": 278528,
+    "new_ppo_transitions": 16384,
+    "training_seed": 2433001,
+    "workers": {
+      "worker0": "original L3 distance (0.82, 2.80), blue speed scale 0.45",
+      "worker1": "auxiliary L3 distance (0.365, 0.62), blue speed scale 0.45",
+      "worker2": "L2 retention",
+      "worker3": "rotating historical retention"
+    },
+    "rollout_stage_steps": [
+      {
+        "3": 4096,
+        "2": 2048,
+        "0": 2048
+      },
+      {
+        "3": 4096,
+        "2": 2048,
+        "0": 1,
+        "1": 2047
+      }
+    ],
+    "actual_worker_spawn_samples": [
+      {
+        "step": 270336,
+        "worker": 0,
+        "profile_counts": {
+          "standard": 13
+        },
+        "requested_ranges_m": [
+          [
+            0.82,
+            2.8
+          ]
+        ],
+        "observed_distance_min_m": 0.9842097078171052,
+        "observed_distance_max_m": 2.6910883483475727,
+        "blue_speed_scales": [
+          0.45
+        ]
+      },
+      {
+        "step": 270336,
+        "worker": 1,
+        "profile_counts": {
+          "l3_capture_band_entry": 25
+        },
+        "requested_ranges_m": [
+          [
+            0.365,
+            0.62
+          ]
+        ],
+        "observed_distance_min_m": 0.36683384948808434,
+        "observed_distance_max_m": 0.607050858060285,
+        "blue_speed_scales": [
+          0.45
+        ]
+      },
+      {
+        "step": 278528,
+        "worker": 0,
+        "profile_counts": {
+          "standard": 15
+        },
+        "requested_ranges_m": [
+          [
+            0.82,
+            2.8
+          ]
+        ],
+        "observed_distance_min_m": 1.003894005480785,
+        "observed_distance_max_m": 2.769661901729303,
+        "blue_speed_scales": [
+          0.45
+        ]
+      },
+      {
+        "step": 278528,
+        "worker": 1,
+        "profile_counts": {
+          "l3_capture_band_entry": 19
+        },
+        "requested_ranges_m": [
+          [
+            0.365,
+            0.62
+          ]
+        ],
+        "observed_distance_min_m": 0.3809856936828728,
+        "observed_distance_max_m": 0.6110261564392352,
+        "blue_speed_scales": [
+          0.45
+        ]
+      }
+    ],
+    "evaluation": {
+      "seed_base": 5203000,
+      "episodes_per_arm": 64,
+      "standard": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 59,
+          "target_contact": 5
+        },
+        "captures": 59,
+        "collisions": 5,
+        "timeouts": 0,
+        "capture_rate": 0.921875,
+        "collision_rate": 0.078125,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.4972776016194431,
+        "camera_valid_fraction": 0.8280787852505631,
+        "mean_min_distance_m": 0.27861621345261656,
+        "mean_actual_speed_mps": 0.3161998385412915,
+        "mean_radial_closing_mps": 0.27284712917981135,
+        "stopped_fraction": 0.04367629518873323,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.8298046264583709,
+          0.9661688230914496
+        ],
+        "collision_rate_wilson_95": [
+          0.03383117690855046,
+          0.170195373541629
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "candidate": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 51,
+          "target_contact": 12,
+          "red_collision": 1
+        },
+        "captures": 51,
+        "collisions": 13,
+        "timeouts": 0,
+        "capture_rate": 0.796875,
+        "collision_rate": 0.203125,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.4985987606326607,
+        "camera_valid_fraction": 0.8280556568686532,
+        "mean_min_distance_m": 0.27826693499765465,
+        "mean_actual_speed_mps": 0.31334747161057214,
+        "mean_radial_closing_mps": 0.26079063531991387,
+        "stopped_fraction": 0.03478408833123742,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.6828636426898583,
+          0.8772658218081634
+        ],
+        "collision_rate_wilson_95": [
+          0.12273417819183652,
+          0.31713635731014156
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "paired_standard_capture_to_collision": 9,
+      "paired_collision_to_capture": 1,
+      "final_holdout_used": false
+    },
+    "decision": "REJECTED_CLEAR_REGRESSION",
+    "rationale": "Candidate 51/64 captures and 13 collisions (12 target contacts, 1 red collision), versus matched Standard 59/64 and 5 target contacts. Paired outcomes changed 9 standard captures into candidate collisions and only 1 collision into a capture. This sampling intervention is rejected; no continuation.",
+    "best_checkpoint": "outputs/project_autonomy/training/L3/L3_A_standard_continue32k_from253952/checkpoints/step_000262144"
+  },
+  "last_inner_band_risk_pilot": {
+    "experiment": "L3 inner capture-boundary penetration risk reward",
+    "source_step": 262144,
+    "candidate_step": 278528,
+    "new_ppo_transitions": 16384,
+    "training_seed": 2433001,
+    "one_factor": {
+      "formula": "-k * max(0, 0.26 - true_center_distance_m)^2 * control_dt",
+      "k_reward_per_m2_s": 3000,
+      "stage": "L3 training only",
+      "actor_input": false,
+      "action_filter_or_shield": false
+    },
+    "evaluation": {
+      "seed_base": 5303000,
+      "episodes_per_arm": 64,
+      "standard": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 57,
+          "red_collision": 1,
+          "target_contact": 6
+        },
+        "captures": 57,
+        "collisions": 7,
+        "timeouts": 0,
+        "capture_rate": 0.890625,
+        "collision_rate": 0.109375,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.4587437239775094,
+        "camera_valid_fraction": 0.8592225902706894,
+        "mean_min_distance_m": 0.2779743350891867,
+        "mean_actual_speed_mps": 0.3287168050164722,
+        "mean_radial_closing_mps": 0.3026208331214626,
+        "stopped_fraction": 0.03645001032649674,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.7910135867310387,
+          0.945998866555832
+        ],
+        "collision_rate_wilson_95": [
+          0.05400113344416797,
+          0.20898641326896117
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "candidate": {
+        "stage": 3,
+        "episodes": 64,
+        "outcomes": {
+          "capture": 56,
+          "target_contact": 7,
+          "red_collision": 1
+        },
+        "captures": 56,
+        "collisions": 8,
+        "timeouts": 0,
+        "capture_rate": 0.875,
+        "collision_rate": 0.125,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.5099801773606694,
+        "camera_valid_fraction": 0.8679435315922651,
+        "mean_min_distance_m": 0.2845089929491667,
+        "mean_actual_speed_mps": 0.32004722468615676,
+        "mean_radial_closing_mps": 0.2730396959395093,
+        "stopped_fraction": 0.043633116457922116,
+        "action_clip_fraction": 0.0,
+        "capture_rate_wilson_95": [
+          0.7722543817887005,
+          0.9352775733666955
+        ],
+        "collision_rate_wilson_95": [
+          0.06472242663330453,
+          0.2277456182112994
+        ],
+        "timeout_rate_wilson_95": [
+          0.0,
+          0.05662405979280531
+        ]
+      },
+      "paired_standard_capture_to_collision": 5,
+      "paired_collision_to_capture": 4,
+      "final_holdout_used": false
+    },
+    "training_timing": {
+      "train_s": 84.28661600011401,
+      "evaluation_s": 88.19251300010365,
+      "checkpoint_s": 0.07534149999264628,
+      "wall_s": 173.1663900000276
+    },
+    "decision": "REJECTED_NO_GAIN",
+    "rationale": "Candidate 56/64 captures and 8 collisions versus matched Standard 57/64 and 7 collisions. Paired discordant outcomes were five baseline captures lost and four baseline collisions converted to captures. Mean actual speed decreased by 0.0087 m/s, radial closing decreased by 0.0240 m/s, and stopped fraction increased by 0.0072; outcome improvement did not occur.",
+    "next_checkpoint": "outputs/project_autonomy/training/L3/L3_A_standard_continue32k_from253952/checkpoints/step_000262144"
+  },
+  "l3_stage_confirmation_lock": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_STAGE_CONFIRMATION_LOCK.json",
+  "development_best_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+  "l3_dynamic_observation_audit": {
+    "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_referenceKL020_from262144_16k\\checkpoints\\step_000278528",
+    "development_dir": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_retention_dev_20261129",
+    "paired_development_l3": {
+      "captures": 61,
+      "collisions": 3,
+      "episodes": 64
+    },
+    "fresh_development_l3": {
+      "captures": 57,
+      "collisions": 7,
+      "episodes": 64
+    },
+    "latest_branch_checkpoints": {
+      "327680": {
+        "captures": 13,
+        "collisions": 3,
+        "episodes": 16
+      },
+      "344064": {
+        "captures": 16,
+        "collisions": 0,
+        "episodes": 16
+      }
+    },
+    "confirmation_started": false,
+    "first_contact_replays": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_observation_brake_audit.json",
+    "trend_comparison": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_observation_trend_score.json",
+    "final_holdout_used": false,
+    "fresh_development_step344064": {
+      "captures": 60,
+      "collisions": 4,
+      "episodes": 64,
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_step344064_dev\\L3_referenceKL020_step344064_L3_n64.json"
+    },
+    "matched_outcome_changes": {
+      "capture -> capture": 54,
+      "capture -> target_contact": 3,
+      "target_contact -> capture": 6,
+      "target_contact -> target_contact": 1
+    },
+    "historical_initially_invisible_l2": {
+      "captures": 64,
+      "collisions": 0,
+      "episodes": 64
+    },
+    "report": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\L3_DYNAMIC_OBSERVATION_DIAGNOSIS.md",
+    "directional_audit": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_directional_recovery_audit.json",
+    "observation_enhancement_decision": "Not selected: closing trend worsened MAE in both outcomes; current sensor estimate flags most unsafe closing",
+    "code_sha256": {
+      "project_autonomy/audit_dynamic_observation.py": "57397d51c07d4ecdab2425f19a810dda40df70e95694c5a2362fe1c87f549632",
+      "project_autonomy/score_dynamic_observation.py": "051b7c4f76b07c5c41280422ba1bf4c6407b38c0864d192152221b5eff89de53",
+      "project_autonomy/evaluate_locked_checkpoint_retention.py": "cd1c60489c284f23bc8c957ce3ff16a53c45ec1e5dfdc211aed6005728ad7deb",
+      "project_autonomy/confirm_l3_candidate.py": "ade2bcca9edc7ce31dfb612ff94ce12a27ef51eb909a342060ba588d8b84d979"
+    }
+  },
+  "sprint_20261129": {
+    "verified_completed_ppo_steps": 98304,
+    "training_seconds": 547.6132611000212,
+    "screening_seconds": 219.90752739983145,
+    "runs": [
+      {
+        "run_id": "L3_sprint_dynamic_braking_from344064",
+        "new_ppo_interactions": 32768,
+        "latest_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+        "training_seconds": 227.84846680006012,
+        "screening_seconds": 89.12487299996428,
+        "wall_seconds": 318.28858450008556
+      },
+      {
+        "run_id": "L3_sprint_dynamic_braking_from376832",
+        "new_ppo_interactions": 32768,
+        "latest_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from376832\\checkpoints\\step_000409600",
+        "training_seconds": 161.39869400009047,
+        "screening_seconds": 62.79976819991134,
+        "wall_seconds": 225.0643146999646
+      },
+      {
+        "run_id": "L3_sprint_mined_contacts_from344064",
+        "new_ppo_interactions": 32768,
+        "latest_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_mined_contacts_from344064\\checkpoints\\step_000376832",
+        "training_seconds": 158.3661002998706,
+        "screening_seconds": 67.98288619995583,
+        "wall_seconds": 227.18717340007424
+      }
+    ],
+    "development_evidence": [
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000360448",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 55,
+            "target_contact": 9
+          },
+          "captures": 55,
+          "collisions": 9,
+          "timeouts": 0,
+          "capture_rate": 0.859375,
+          "collision_rate": 0.140625,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.4498881357983229,
+          "camera_valid_fraction": 0.7993467435432102,
+          "mean_min_distance_m": 0.27307768139429567,
+          "mean_actual_speed_mps": 0.3004175670322417,
+          "mean_radial_closing_mps": 0.24248446158761733,
+          "stopped_fraction": 0.04035790488284205,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint360448\\sprint360448_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000368640",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 59,
+            "target_contact": 5
+          },
+          "captures": 59,
+          "collisions": 5,
+          "timeouts": 0,
+          "capture_rate": 0.921875,
+          "collision_rate": 0.078125,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.467215582680821,
+          "camera_valid_fraction": 0.8019249467500627,
+          "mean_min_distance_m": 0.27010312885670607,
+          "mean_actual_speed_mps": 0.29610965469447187,
+          "mean_radial_closing_mps": 0.23151665019138767,
+          "stopped_fraction": 0.05130418248564701,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129\\L3_step_000368640\\step_000368640_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 60,
+            "target_contact": 4
+          },
+          "captures": 60,
+          "collisions": 4,
+          "timeouts": 0,
+          "capture_rate": 0.9375,
+          "collision_rate": 0.0625,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.47168762370125095,
+          "camera_valid_fraction": 0.8124605049676829,
+          "mean_min_distance_m": 0.2712531912291216,
+          "mean_actual_speed_mps": 0.31142398223916623,
+          "mean_radial_closing_mps": 0.2552327969270185,
+          "stopped_fraction": 0.03494424078818456,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129\\L3_step_000376832\\step_000376832_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from376832\\checkpoints\\step_000393216",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 54,
+            "target_contact": 10
+          },
+          "captures": 54,
+          "collisions": 10,
+          "timeouts": 0,
+          "capture_rate": 0.84375,
+          "collision_rate": 0.15625,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.47474674887832,
+          "camera_valid_fraction": 0.8110693485946305,
+          "mean_min_distance_m": 0.2647852438243684,
+          "mean_actual_speed_mps": 0.3172207875863676,
+          "mean_radial_closing_mps": 0.2626013067890769,
+          "stopped_fraction": 0.028843555328121606,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_cont\\L3_step_000393216\\step_000393216_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from376832\\checkpoints\\step_000401408",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 55,
+            "target_contact": 9
+          },
+          "captures": 55,
+          "collisions": 9,
+          "timeouts": 0,
+          "capture_rate": 0.859375,
+          "collision_rate": 0.140625,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.4498358903620323,
+          "camera_valid_fraction": 0.7954261958657353,
+          "mean_min_distance_m": 0.264403825235212,
+          "mean_actual_speed_mps": 0.3192484606159648,
+          "mean_radial_closing_mps": 0.2596318269102871,
+          "stopped_fraction": 0.03305383083655252,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_cont\\L3_step_000401408\\step_000401408_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from376832\\checkpoints\\step_000409600",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 56,
+            "target_contact": 8
+          },
+          "captures": 56,
+          "collisions": 8,
+          "timeouts": 0,
+          "capture_rate": 0.875,
+          "collision_rate": 0.125,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.4804061104191066,
+          "camera_valid_fraction": 0.8102002122323269,
+          "mean_min_distance_m": 0.27036744631851595,
+          "mean_actual_speed_mps": 0.3089150762638262,
+          "mean_radial_closing_mps": 0.2586861185510383,
+          "stopped_fraction": 0.036376457100837305,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_cont\\L3_step_000409600\\step_000409600_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_mined_contacts_from344064\\checkpoints\\step_000360448",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 59,
+            "target_contact": 5
+          },
+          "captures": 59,
+          "collisions": 5,
+          "timeouts": 0,
+          "capture_rate": 0.921875,
+          "collision_rate": 0.078125,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.47551507870211407,
+          "camera_valid_fraction": 0.8217763236919577,
+          "mean_min_distance_m": 0.27094803401642015,
+          "mean_actual_speed_mps": 0.30977162891449345,
+          "mean_radial_closing_mps": 0.259599738166749,
+          "stopped_fraction": 0.038857745073516366,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_mined\\L3_step_000360448\\step_000360448_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_mined_contacts_from344064\\checkpoints\\step_000368640",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 59,
+            "target_contact": 5
+          },
+          "captures": 59,
+          "collisions": 5,
+          "timeouts": 0,
+          "capture_rate": 0.921875,
+          "collision_rate": 0.078125,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.4680382679263859,
+          "camera_valid_fraction": 0.8257560454481012,
+          "mean_min_distance_m": 0.27220230869998596,
+          "mean_actual_speed_mps": 0.3115631807810286,
+          "mean_radial_closing_mps": 0.2615073828159524,
+          "stopped_fraction": 0.0399309746200163,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_mined\\L3_step_000368640\\step_000368640_L3_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_mined_contacts_from344064\\checkpoints\\step_000376832",
+        "summary": {
+          "stage": 3,
+          "episodes": 64,
+          "outcomes": {
+            "capture": 57,
+            "target_contact": 7
+          },
+          "captures": 57,
+          "collisions": 7,
+          "timeouts": 0,
+          "capture_rate": 0.890625,
+          "collision_rate": 0.109375,
+          "timeout_rate": 0.0,
+          "fusion_valid_fraction": 0.4674998468436772,
+          "camera_valid_fraction": 0.8114140109288246,
+          "mean_min_distance_m": 0.2716392457750272,
+          "mean_actual_speed_mps": 0.3080831045122424,
+          "mean_radial_closing_mps": 0.2592626900858427,
+          "stopped_fraction": 0.034683847241994616,
+          "action_clip_fraction": 0.0
+        },
+        "evidence": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\sprint_1129_mined\\L3_step_000376832\\step_000376832_L3_n64.json"
+      }
+    ],
+    "baseline_development": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\L3_referenceKL020_step344064_dev\\L3_referenceKL020_step344064_L3_n64.json",
+    "bank": {
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\training_seed_mining\\L3_contact_training_mine_L3_n160.json",
+      "tested_training_scenes": 160,
+      "selected_contact_scenes": 25,
+      "sha256": "a7e05370377145e3f410c6456ea2c83bbc643646eaa1c5eaf55c1dd1e5e968a9"
+    },
+    "interrupted_duplicate": {
+      "run": "sprint_1129_L3_block02",
+      "checkpoint_saved": false,
+      "completed_updates_recorded": 0,
+      "partial_interactions": "unmeasured before interruption"
+    },
+    "formal_confirmation_started": false,
+    "final_holdout_used": false
+  },
+  "interrupted_duplicate_runs": [
+    {
+      "run_id": "acceptance88_7_chain_L4_block02",
+      "logged_interactions": 4096,
+      "possible_incomplete_rollout": "unmeasured",
+      "promoted": false,
+      "checkpoint_saved": false
+    }
+  ],
+  "l4_continuation_acceptance88_7": {
+    "completed_saveable_interactions": 458752,
+    "duplicate_logged_interactions": 4096,
+    "possible_duplicate_partial_rollout": "unmeasured",
+    "runs": [
+      {
+        "run_id": "acceptance88_7_chain_L4_block00",
+        "additional_interactions": 65536,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000442368"
+      },
+      {
+        "run_id": "acceptance88_7_chain_L4_block01",
+        "additional_interactions": 65536,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block01\\checkpoints\\step_000491520"
+      },
+      {
+        "run_id": "acceptance88_7_L4_three_workers",
+        "additional_interactions": 32768,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_three_workers\\checkpoints\\step_000409600"
+      },
+      {
+        "run_id": "acceptance88_7_L4_fixed_L3_retention_extend32k_from442368",
+        "additional_interactions": 32768,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_fixed_L3_retention_extend32k_from442368\\checkpoints\\step_000475136"
+      },
+      {
+        "run_id": "acceptance88_7_L4_mixed_speed_extend64k_from409600",
+        "additional_interactions": 65536,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_mixed_speed_extend64k_from409600\\checkpoints\\step_000475136"
+      },
+      {
+        "run_id": "acceptance88_7_L4_referenceKL020_fixedL3_from376832_32k",
+        "additional_interactions": 32768,
+        "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_referenceKL020_fixedL3_from376832_32k\\checkpoints\\step_000409600"
+      }
+    ],
+    "development_evidence": [
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000425984",
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block00_step_000425984\\step_000425984_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000442368",
+        "captures": 50,
+        "collisions": 14,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block00_step_000442368\\step_000442368_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block01\\checkpoints\\step_000483328",
+        "captures": 47,
+        "collisions": 17,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block01_step_000483328\\step_000483328_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block01\\checkpoints\\step_000491520",
+        "captures": 46,
+        "collisions": 17,
+        "timeouts": 1,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block01_step_000491520\\step_000491520_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_L4_transfer_baseline\\L4_transfer_baseline_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_three_workers\\checkpoints\\step_000401408",
+        "captures": 45,
+        "collisions": 19,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_L4_three_workers\\L4_acceptance88_7_L4_three_workers_step_000401408\\step_000401408_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_three_workers\\checkpoints\\step_000409600",
+        "captures": 47,
+        "collisions": 17,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_L4_three_workers\\L4_acceptance88_7_L4_three_workers_step_000409600\\step_000409600_L4_n64.json"
+      },
+      {
+        "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v22\\best_model_step_00708608",
+        "captures": 35,
+        "collisions": 29,
+        "timeouts": 0,
+        "episodes": 64,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\candidate_screens\\acceptance88_7_L4_historical\\L4_outputs_best_model_step_00708608\\best_model_step_00708608_L4_n64.json"
+      }
+    ],
+    "independent_l4_confirmation_started": false,
+    "final_holdout_used": false
+  },
+  "l4_speed_course_diagnostic": {
+    "frozen_speed_sweep": "outputs/project_autonomy/L4_speed_course/frozen_speed_diagnostic.json",
+    "refined_sweep": "outputs/project_autonomy/L4_speed_course/frozen_speed_refine_diagnostic.json",
+    "intermediate_checkpoint_pair": "outputs/project_autonomy/L4_speed_course/intermediate_speed_policy_eval.json",
+    "stage25_32_seed_pair": "outputs/project_autonomy/L4_speed_course/speed_transition_stage25_paired32.json",
+    "final_holdout_used": false
+  },
+  "l4_speed_course_runs": [
+    {
+      "run_id": "acceptance88_7_L4_speed_transition_allL4_05875_from376832",
+      "source_checkpoint": "outputs/project_autonomy/training/L3/L3_sprint_dynamic_braking_from344064/checkpoints/step_000376832",
+      "final_checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_speed_transition_allL4_05875_from376832/checkpoints/step_000409600",
+      "additional_ppo_interactions": 32768,
+      "worker_assignment": [
+        4,
+        4,
+        4,
+        "rotating_history"
+      ],
+      "transition_speed_scale": 0.5875,
+      "latest_fast_screens": {
+        "L0": [
+          16,
+          0
+        ],
+        "L1": [
+          15,
+          0
+        ],
+        "L2": [
+          15,
+          1
+        ],
+        "L3": [
+          15,
+          1
+        ],
+        "L4": [
+          13,
+          3
+        ]
+      },
+      "status": "transition block completed; full-speed L4 screen below gate; continue sequential speed ramp, no promotion",
+      "final_holdout_used": false
+    },
+    {
+      "run_id": "acceptance88_7_L4_speed_transition_allL4_0725_from409600",
+      "source_checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_speed_transition_allL4_05875_from376832/checkpoints/step_000409600",
+      "final_checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_speed_transition_allL4_0725_from409600/checkpoints/step_000442368",
+      "additional_ppo_interactions": 32768,
+      "worker_assignment": [
+        4,
+        4,
+        4,
+        "rotating_history"
+      ],
+      "transition_speed_scale": 0.725,
+      "fast_screens": {
+        "L0": [
+          16,
+          0
+        ],
+        "L1": [
+          13,
+          3
+        ],
+        "L2": [
+          16,
+          0
+        ],
+        "L3": [
+          14,
+          2
+        ],
+        "L4": [
+          12,
+          4
+        ]
+      },
+      "status": "no stable full-speed L4 gain; transition speed course not promoted",
+      "final_holdout_used": false
+    },
+    {
+      "run_id": "acceptance88_7_L4_speed_transition_allL4_04875_from376832",
+      "source_checkpoint": "outputs/project_autonomy/training/L3/L3_sprint_dynamic_braking_from344064/checkpoints/step_000376832",
+      "final_checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_speed_transition_allL4_04875_from376832/checkpoints/step_000409600",
+      "additional_ppo_interactions": 32768,
+      "worker_assignment": [
+        4,
+        4,
+        4,
+        "rotating_history"
+      ],
+      "transition_speed_scale": 0.4875,
+      "fast_screens": {
+        "L0": [
+          16,
+          0
+        ],
+        "L1": [
+          15,
+          0
+        ],
+        "L2": [
+          15,
+          0
+        ],
+        "L3": [
+          14,
+          2
+        ],
+        "L4": [
+          12,
+          4
+        ]
+      },
+      "status": "no stable full-speed L4 gain; transition speed course not promoted",
+      "final_holdout_used": false
+    }
+  ],
+  "l4_collision_audit": {
+    "path": "outputs/project_autonomy/L4_speed_course/l4_contact_episode_trajectory_audit.json",
+    "episodes": 14,
+    "outcome": "all were target contacts; no wall/obstacle collisions in this 64-episode paired baseline cohort",
+    "precontact_observations": "fusion valid in most final-second samples and age near 0.1 s; estimated radial closure broadly tracks offline true closure; actor often still commands forward while closure is already high; blue movement toward red contributes materially",
+    "actor_privileged_state": false
+  },
+  "l4_same_seed_64_comparison": {
+    "seed_base": 7700000,
+    "episodes": 64,
+    "results": {
+      "step376832": [
+        50,
+        14,
+        0
+      ],
+      "step409600_single_worker_transition": [
+        47,
+        17,
+        0
+      ],
+      "step425984_old_best": [
+        45,
+        19,
+        0
+      ]
+    },
+    "tuple_order": "captures, collisions, timeouts",
+    "conclusion": "step376832 remains best among these three candidates on the common fresh L4 cohort; all failed the 57/4 development count gate",
+    "final_holdout_used": false
+  },
+  "l4_hard_sampling_attempts": [
+    {
+      "run_id": "acceptance88_7_L4_dynamic_braking_targeted_from376832",
+      "checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_dynamic_braking_targeted_from376832/checkpoints/step_000409600",
+      "additional_ppo_interactions": 32768,
+      "profile": "one worker sampled legal .82-1.40m L4 dynamic-braking approach; full blue speed; two other L4 workers retain original distribution",
+      "result_same_seed_development": "candidate 52/64 captures,12 collisions; base 54/64,10 collisions on the same seed set; rejected",
+      "retention": "candidate L3 56/64,8 collisions; base L3 60/64,4 collisions",
+      "final_holdout_used": false
+    }
+  ],
+  "l4_completed_experiments": {
+    "best_development_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000425984",
+    "latest_completed_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block01\\checkpoints\\step_000491520",
+    "latest_completed_checkpoint_step": 491520,
+    "latest_completed_screen": {
+      "global_step": 491520,
+      "episodes": 64,
+      "captures": 46,
+      "collisions": 17,
+      "timeouts": 1,
+      "capture_rate": 0.71875,
+      "collision_rate": 0.265625,
+      "path": "outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block01_step_000491520\\step_000491520_L4_n64.json"
+    },
+    "full_speed_screens": [
+      {
+        "global_step": 425984,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block00_step_000425984\\step_000425984_L4_n64.json"
+      },
+      {
+        "global_step": 442368,
+        "episodes": 64,
+        "captures": 50,
+        "collisions": 14,
+        "timeouts": 0,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.21875,
+        "path": "outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block00_step_000442368\\step_000442368_L4_n64.json"
+      },
+      {
+        "global_step": 483328,
+        "episodes": 64,
+        "captures": 47,
+        "collisions": 17,
+        "timeouts": 0,
+        "capture_rate": 0.734375,
+        "collision_rate": 0.265625,
+        "path": "outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block01_step_000483328\\step_000483328_L4_n64.json"
+      },
+      {
+        "global_step": 491520,
+        "episodes": 64,
+        "captures": 46,
+        "collisions": 17,
+        "timeouts": 1,
+        "capture_rate": 0.71875,
+        "collision_rate": 0.265625,
+        "path": "outputs\\project_autonomy\\candidate_screens\\acceptance88_7_chain\\L4_acceptance88_7_chain_L4_block01_step_000491520\\step_000491520_L4_n64.json"
+      }
+    ],
+    "failed_branches": [
+      "fixed speed-scale .4875 / .5875 / .725 branches did not improve full-speed L4",
+      "dynamic-braking targeted resampling regressed L3 retention and L4 matched cohort",
+      "head-on targeted resampling did not improve L4",
+      "all-worker full-speed 32,768-step continuation did not show stable gain"
+    ],
+    "interrupted_uncheckpointed_interactions": 4096,
+    "interrupted_run": "acceptance88_7_chain_L4_block02; progress log reached step430080 from step425984, no complete checkpoint; 4,096 transitions counted in cumulative cost",
+    "final_holdout_used": false
+  },
+  "l4_sequential_speed_ramp_425984_to_491520": {
+    "transition_levels": [
+      0.5875,
+      0.725,
+      0.8625,
+      1.0
+    ],
+    "steps_per_level": 16384,
+    "total_new_ppo_interactions": 65536,
+    "actual_worker_allocation": "3/4 workers L4, 1/4 worker rotating through L0-L3 by rollout block",
+    "checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_L4_sequential_speed_ramp_full_from425984/checkpoints/step_000491520",
+    "results": {
+      "ramp": {
+        "0": {
+          "step": 491520,
+          "episodes": 64,
+          "captures": 63,
+          "collisions": 1,
+          "timeouts": 0,
+          "capture_rate": 0.984375,
+          "collision_rate": 0.015625,
+          "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L0_n64_seed8300000.json"
+        },
+        "1": {
+          "step": 491520,
+          "episodes": 64,
+          "captures": 61,
+          "collisions": 3,
+          "timeouts": 0,
+          "capture_rate": 0.953125,
+          "collision_rate": 0.046875,
+          "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L1_n64_seed8300000.json"
+        },
+        "2": {
+          "step": 491520,
+          "episodes": 64,
+          "captures": 62,
+          "collisions": 1,
+          "timeouts": 1,
+          "capture_rate": 0.96875,
+          "collision_rate": 0.015625,
+          "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L2_n64_seed8300000.json"
+        },
+        "3": {
+          "step": 491520,
+          "episodes": 64,
+          "captures": 56,
+          "collisions": 8,
+          "timeouts": 0,
+          "capture_rate": 0.875,
+          "collision_rate": 0.125,
+          "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L3_n64_seed8300000.json"
+        },
+        "4": {
+          "step": 491520,
+          "episodes": 64,
+          "captures": 48,
+          "collisions": 14,
+          "timeouts": 2,
+          "capture_rate": 0.75,
+          "collision_rate": 0.21875,
+          "path": "outputs/project_autonomy/candidate_screens/L4_sequential_ramp_step491520/L4_n64_seed8300000.json"
+        }
+      },
+      "best_l4_baseline_425984": {
+        "3": {
+          "step": 425984,
+          "episodes": 64,
+          "captures": 57,
+          "collisions": 7,
+          "timeouts": 0,
+          "capture_rate": 0.890625,
+          "collision_rate": 0.109375,
+          "path": "outputs/project_autonomy/candidate_screens/L4_baseline_step425984_paired_with_ramp_8300000/L3_n64_seed8303000.json"
+        },
+        "4": {
+          "step": 425984,
+          "episodes": 64,
+          "captures": 48,
+          "collisions": 16,
+          "timeouts": 0,
+          "capture_rate": 0.75,
+          "collision_rate": 0.25,
+          "path": "outputs/project_autonomy/candidate_screens/L4_baseline_step425984_paired_with_ramp_8300000/L4_n64_seed8304000.json"
+        }
+      },
+      "locked_l3_baseline_376832": {
+        "3": {
+          "step": 376832,
+          "episodes": 64,
+          "captures": 61,
+          "collisions": 3,
+          "timeouts": 0,
+          "capture_rate": 0.953125,
+          "collision_rate": 0.046875,
+          "path": "outputs/project_autonomy/candidate_screens/L4_lockedL3_baseline_paired_8300000/L3_n64_seed8303000.json"
+        },
+        "4": {
+          "step": 376832,
+          "episodes": 64,
+          "captures": 51,
+          "collisions": 13,
+          "timeouts": 0,
+          "capture_rate": 0.796875,
+          "collision_rate": 0.203125,
+          "path": "outputs/project_autonomy/candidate_screens/L4_lockedL3_baseline_paired_8300000/L4_n64_seed8304000.json"
+        }
+      }
+    },
+    "decision": "REJECTED_FOR_PROMOTION: full-speed L4 48/64 captures,14 collisions,2 timeouts; L3 56/64,8 collisions. Paired step425984 baseline was L4 48/64,16 collisions and L3 57/64,7 collisions; locked step376832 was L4 51/64,13 collisions and L3 61/64,3 collisions. No stable ramp gain and historical retention regressed. Final holdout untouched."
+  },
+  "code_integrity": {
+    "project_autonomy/train_stage.py_sha256": "776ebc772fbf9b6221cefc41ffcf9146d942147be979b074abd0dd8c83b132a2",
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "v2_5_gate_and_reward_files_sha256": {
+      "project_autonomy/acceptance.py": "835586afea6e8b835e6d7596dbb2858ef648a1f2307ac4796a2c09a696aa815d",
+      "project_autonomy/autonomy_sprint_v24.py": "8abf0274da11893a20757296f28150b4dd222c0d669e1fd49df301265fbf4aa6",
+      "project_autonomy/confirm_l3_candidate.py": "35e9934035806b2b17b9e4071b2fca67fb77aea70859cee495516a654c271bc0",
+      "project_autonomy/l3_stage_confirmation.py": "7200d6325e7710db25e0e7be031429a2486c9127d5a67ea3824c4026aa8e69fe",
+      "project_autonomy/sprint_final_holdout.py": "b0ce66ff766654edfb22c9bb653caff5e2f2e3f5ed354bdd0daecffae7588ec5",
+      "project_autonomy/env.py": "f53b2f3d094d2581795035c4b2c33a08cb16eeda1ebc8e60d4d3901b04199247",
+      "project_autonomy/train_stage.py": "e2648366280c491dc175d5ed9fbf77db52318c832eb7a8640614f4c3375a7149"
+    }
+  },
+  "l4_fixed_l3_retention_branch": {
+    "run_id": "acceptance88_7_L4_fixed_L3_retention_extend32k_from442368",
+    "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_sprint_dynamic_braking_from344064\\checkpoints\\step_000376832",
+    "final_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_fixed_L3_retention_extend32k_from442368\\checkpoints\\step_000475136",
+    "new_ppo_interactions": 98304,
+    "actual_worker_allocation": "workers [L4,L4,L4,L3] by environment steps; fixed historical L3 worker",
+    "fresh_paired_development": {
+      "candidate_L3": {
+        "step": 458752,
+        "episodes": 64,
+        "captures": 57,
+        "collisions": 7,
+        "timeouts": 0,
+        "capture_rate": 0.890625,
+        "collision_rate": 0.109375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/L3_n64_seed8503000.json"
+      },
+      "candidate_L4": {
+        "step": 458752,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/L4_n64_seed8504000.json"
+      },
+      "locked_checkpoint_L3": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 60,
+        "collisions": 4,
+        "timeouts": 0,
+        "capture_rate": 0.9375,
+        "collision_rate": 0.0625,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/paired_locked_L3_step376832/L3_n64_seed8503000.json"
+      },
+      "locked_checkpoint_L4": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 14,
+        "timeouts": 1,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.21875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_fixed_L3_worker_step458752_dev/paired_locked_L3_step376832/L4_n64_seed8504000.json"
+      }
+    },
+    "decision": "REJECTED_FOR_PROMOTION: step458752 candidate L3 57/64,7 collisions and L4 49/64,15 collisions; paired locked step376832 L3 60/64,4 collisions and L4 49/64,14 collisions plus 1 timeout. Fixed L3 retention sampling showed no gain; do not continue this branch. Final holdout untouched."
+  },
+  "l4_mixed_speed_trial": {
+    "run_id": "acceptance88_7_L4_mixed_speed_25slow_50full_fixedL3_from376832",
+    "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_mixed_speed_25slow_50full_fixedL3_from376832\\checkpoints\\step_000409600",
+    "new_ppo_interactions": 32768,
+    "worker_allocation": "worker0 L4 speed .725 (25% steps), workers1-2 original L4 speed 1.0 (50%), worker3 fixed L3 speed .45 (25%)",
+    "actual_step_distribution_verified": true,
+    "fresh_paired_L4_development": {
+      "candidate": {
+        "step": 409600,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/L4_n64_seed8604000.json"
+      },
+      "locked_step376832": {
+        "step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/paired_locked_L3_step376832/L4_n64_seed8604000.json"
+      },
+      "capture_delta": 4,
+      "collision_delta": -4
+    },
+    "decision": "PROMISING_BUT_NOT_PASSED: preserve and continue same branch 65,536 steps; fresh 64-episode candidate still below 57 captures/4 collisions; final holdout untouched"
+  },
+  "l4_mixed_speed_extension": {
+    "run_id": "acceptance88_7_L4_mixed_speed_extend64k_from409600",
+    "additional_ppo_interactions": 65536,
+    "final_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_mixed_speed_extend64k_from409600\\checkpoints\\step_000475136",
+    "full_speed_development_comparison": {
+      "step409600": {
+        "global_step": 409600,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/L4_n64_seed8604000.json"
+      },
+      "step417792": {
+        "global_step": 417792,
+        "episodes": 64,
+        "captures": 53,
+        "collisions": 11,
+        "timeouts": 0,
+        "capture_rate": 0.828125,
+        "collision_rate": 0.171875,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step417792_paired_8604000/L4_n64_seed8604000.json"
+      },
+      "locked_step376832": {
+        "global_step": 376832,
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0,
+        "capture_rate": 0.765625,
+        "collision_rate": 0.234375,
+        "path": "outputs/project_autonomy/candidate_screens/L4_mixed_speed_step409600_dev/paired_locked_L3_step376832/L4_n64_seed8604000.json"
+      }
+    },
+    "same_seed_deltas": {
+      "step409600_vs_locked": {
+        "captures": 4,
+        "collisions": -4
+      },
+      "step417792_vs_step409600": {
+        "captures": 0,
+        "collisions": 0
+      }
+    },
+    "later_fast_screen_L4_step475136": [
+      6,
+      2,
+      0
+    ],
+    "contact_trace_diagnostic": {
+      "candidate_contact_episodes": 11,
+      "mean_actual_speed_mps": 0.324,
+      "mean_radial_closure_mps": 0.344,
+      "tail_closure_over_0p3_fraction": 0.795,
+      "tail_fusion_valid_fraction": 0.8,
+      "paired_locked_contact_episodes": 15,
+      "mean_actual_speed_mps_locked": 0.304,
+      "mean_radial_closure_mps_locked": 0.308,
+      "tail_closure_over_0p3_fraction_locked": 0.67,
+      "tail_fusion_valid_fraction_locked": 0.81
+    },
+    "decision": "REJECT_FURTHER_EXTENSION: early 64-episode paired gain (+4 captures,-4 collisions) did not improve after continued training; same 53/11 at step417792, later screen 6/8; not passed, final holdout unused"
+  },
+  "l4_policy_diagnostics": {
+    "reference_kl_candidate": {
+      "global_step": 393216,
+      "episodes": 64,
+      "captures": 45,
+      "collisions": 19,
+      "timeouts": 0,
+      "path": "outputs/project_autonomy/candidate_screens/L4_referenceKL020_step393216_dev/L4_n64_seed8804000.json"
+    },
+    "paired_locked_baseline": {
+      "global_step": 376832,
+      "episodes": 64,
+      "captures": 43,
+      "collisions": 21,
+      "timeouts": 0,
+      "path": "outputs/project_autonomy/candidate_screens/L4_referenceKL020_step393216_dev/paired_locked_L3_step376832/L4_n64_seed8804000.json"
+    },
+    "reference_kl_coefficient": 0.2,
+    "decision": "not promoted; only +2 captures/-2 collisions on paired block, both far below L4 gate",
+    "deterministic_locked_L4_same_seed": {
+      "captures": 43,
+      "collisions": 21
+    },
+    "stochastic_locked_L4_same_seed": {
+      "captures": 43,
+      "collisions": 21,
+      "timeouts": 0,
+      "path": "outputs/project_autonomy/candidate_screens/L4_locked376832_stochastic_8804000.json"
+    },
+    "interpretation": "stochastic and deterministic outcomes match on 64 scenes; available evidence points to the learned policy mean/credit assignment rather than exploration noise",
+    "offline_ttc_reward_audit": {
+      "horizon_s": 0.45,
+      "contact_risk_score_mean": {
+        "seed8304": 3.56,
+        "seed8604": 3.83,
+        "seed8804": 3.68
+      },
+      "capture_risk_score_mean": {
+        "seed8304": 0.57,
+        "seed8604": 0.49,
+        "seed8804": 0.5
+      },
+      "formula": "sum over steps where 0.20<distance<0.90 and radial_closing>0 of max(0,(0.45-TTC)/0.45)^2; TTC=(distance-0.20)/radial_closing",
+      "interpretation": "offline trajectories separate contacts from captures; use as training-only reward shaping candidate; no actor truth input"
+    }
+  },
+  "recovery_audit": [
+    {
+      "stage": 4,
+      "experiment": "L4_ttc_risk075_fixedL3_from376832_32k_retry1",
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\L4_ttc_risk075_fixedL3_from376832_32k_retry1\\checkpoints\\step_000409600",
+      "additional_ppo_steps": 32768,
+      "development_pair": "outputs/project_autonomy/candidate_screens/L4_ttc_risk075_pair_9000000",
+      "candidate_L4": {
+        "captures": 48,
+        "collisions": 16,
+        "episodes": 64
+      },
+      "paired_locked_baseline_L4": {
+        "captures": 53,
+        "collisions": 11,
+        "episodes": 64
+      },
+      "decision": "REJECTED: fresh paired dev was worse than the locked passed L3 checkpoint; do not continue this reward branch",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "experiment": "L4_dynamic_braking_fixedL3_from376832_32k_plus_continue32k",
+      "additional_ppo_steps": 65536,
+      "candidate_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\L4_dynamic_braking_continue_from409600_32k\\checkpoints\\step_000425984",
+      "candidate_dev": {
+        "episodes": 64,
+        "captures": 48,
+        "collisions": 16,
+        "timeouts": 0
+      },
+      "paired_locked_baseline_dev": {
+        "episodes": 64,
+        "captures": 49,
+        "collisions": 15,
+        "timeouts": 0
+      },
+      "decision": "REJECTED: no paired gain; later continuation regressed to L4 9/16 and L1 12/16; restore passed step376832",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "experiment": "L4_headon_dynamic_fixedL3_from376832_32k",
+      "additional_ppo_steps": 32768,
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\L4_headon_dynamic_fixedL3_from376832_32k\\checkpoints\\step_000409600",
+      "status": "COMPLETED_DEVELOPMENT_SCREEN_ONLY",
+      "result_last_16": {
+        "captures": 12,
+        "collisions": 4,
+        "timeouts": 0
+      },
+      "historical_duplicate_note": "The head_on_dynamic targeted profile had already been tested in acceptance88_7_L4_head_on_dynamic_targeted_from376832; this repeated the profile with one worker fixed at passed L3. No promotion. Do not repeat this profile.",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "experiment": "L4_mixed_best409600_fullspeed_allworkers_32k",
+      "additional_ppo_steps": 32768,
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_L4_mixed_speed_25slow_50full_fixedL3_from376832\\checkpoints\\step_000409600",
+      "last_screen": {
+        "stage": 4,
+        "episodes": 16,
+        "captures": 10,
+        "collisions": 6,
+        "timeouts": 0
+      },
+      "status": "REJECTED_FOR_PROMOTION: full-speed continuation did not retain development trend",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "experiment": "L4_gae090_from376832_64k",
+      "additional_ppo_steps": 65536,
+      "best_screen_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\L4_gae090_continue_from409600_32k\\checkpoints\\step_000425984",
+      "paired_dev_seed_base": 9400000,
+      "candidate_L4": {
+        "episodes": 64,
+        "captures": 52,
+        "collisions": 12
+      },
+      "paired_locked_L3_baseline_L4": {
+        "episodes": 64,
+        "captures": 52,
+        "collisions": 12
+      },
+      "interpretation": "equal aggregate outcome counts; episode outcomes differed, and TTC candidate target-contact approach speed/closing speed were modestly lower; not a promotion gain",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "experiment": "L4_gae090_best425984_allworkersL4_32k",
+      "additional_ppo_steps": 32768,
+      "last_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\L4_gae090_best425984_allworkersL4_32k\\checkpoints\\step_000458752",
+      "last_screen_L4": {
+        "episodes": 16,
+        "captures": 14,
+        "collisions": 2,
+        "timeouts": 0
+      },
+      "decision": "REJECTED_FOR_PROMOTION: no 64-episode gate, candidate screening below target; full-speed worker allocation did not sustain improvement",
+      "final_holdout_used": false
+    }
+  ],
+  "final_holdout_used": false,
+  "autonomy_manager": {
+    "active": false,
+    "pid": 6468,
+    "module": "project_autonomy.autonomy_sprint_v24",
+    "version": "v2.7-unified-80-20",
+    "stage": 6,
+    "candidate": "v27_20261201_164655_L6_L6_geometry_sweep_only_chunk002_from000729088",
+    "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v27_20261201_164655_L6_L6_geometry_sweep_only_chunk002_from000729088\\checkpoints\\step_000737280",
+    "next_action": "inspect manager log and resume from PROJECT_STATE/current checkpoint",
+    "heartbeat_at": "2026-12-01T09:44:43.837898+00:00",
+    "status_file": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\manager_state.json",
+    "final_holdout_used": false
+  },
+  "stage_gate_history": [
+    {
+      "version": "pre-v2.5",
+      "gates": {
+        "capture_rate_min": 0.88,
+        "collision_rate_max": 0.07,
+        "formal_confirmation_episodes_per_stage": 128,
+        "formal_capture_minimum": 113,
+        "formal_collision_maximum": 8,
+        "require_special_skill_checks": true,
+        "require_previous_stage_retention": true,
+        "require_no_parking_substitute": true,
+        "episode_count_gates": {
+          "64": {
+            "captures_min": 57,
+            "collisions_max": 4
+          },
+          "128": {
+            "captures_min": 113,
+            "collisions_max": 8
+          },
+          "200": {
+            "captures_min": 176,
+            "collisions_max": 14
+          }
+        }
+      },
+      "note": "Historical policy retained for audit; prior results are not rewritten."
+    }
+  ],
+  "acceptance_policy_change": {
+    "version": "v2.7-unified-80-20",
+    "authorized_by_user": true,
+    "effective_date": "2026-11-30",
+    "scope": "performance count gates only",
+    "capture_definition_changed": false,
+    "collision_definition_changed": false,
+    "hardware_changed": false,
+    "task_distribution_changed": false,
+    "final_holdout_opened": false,
+    "intermediate_gates_authorized_by_user": true,
+    "L0-L3_unchanged": true,
+    "L4-L6": {
+      "capture_rate_min": 0.8,
+      "collision_rate_max": 0.2
+    },
+    "L7_unchanged": true,
+    "final_200": {
+      "captures_min": 170,
+      "collisions_max": 20
+    },
+    "L0_L7_uniform": {
+      "capture_rate_min": 0.8,
+      "collision_rate_max": 0.2
+    },
+    "count_rules": {
+      "64": {
+        "captures_min": 52,
+        "collisions_max": 12
+      },
+      "128": {
+        "captures_min": 103,
+        "collisions_max": 25
+      },
+      "200": {
+        "captures_min": 160,
+        "collisions_max": 40
+      }
+    }
+  },
+  "interrupted_attempts": [
+    {
+      "run_id": "v24r02_20261130_121329_L4_chunk010_from000688128",
+      "source_checkpoint_step": 688128,
+      "stopped_before_first_full_checkpoint": true,
+      "transitions_incomplete_not_in_checkpoint": 0,
+      "reason": "duplicate gamma .995 expansion stopped after completed 64-episode eval showed no gain",
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "run_id": "v24r02_20261130_135634_L4_chunk002_from000450560",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_135634_L4_chunk001_from000425984\\checkpoints\\step_000450560",
+      "saved_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_135634_L4_chunk002_from000450560\\checkpoints\\step_000466944",
+      "global_step": 466944,
+      "checkpointed_transitions_in_this_chunk": 16384,
+      "reason": "Stopped after paired 64-episode dev at step 450560 regressed versus baseline; latest small screens at 458752 and 466944 were 5/8 captures, 3 collisions each.",
+      "paired_baseline": {
+        "checkpoint_step": 425984,
+        "episodes": 64,
+        "captures": 47,
+        "collisions": 17,
+        "seed_base": 3800000000
+      },
+      "paired_candidate": {
+        "checkpoint_step": 450560,
+        "episodes": 64,
+        "captures": 43,
+        "collisions": 21,
+        "seed_base": 3800000000
+      },
+      "decision": "REJECT_L4_SENSOR_RELATIVE_VELOCITY_POTENTIAL_SCALE_0P5; do not resume this fingerprint",
+      "unsaved_transitions_after_last_checkpoint": "unknown; force-stopped shortly after the complete 466944 checkpoint",
+      "unsaved_transitions_upper_bound": 8191,
+      "final_holdout_used": false
+    },
+    {
+      "stage": 4,
+      "run_id": "v24r02_20261130_135526_L4_chunk001_from000425984",
+      "source_checkpoint": "outputs/project_autonomy/training/L4/acceptance88_7_chain_L4_block00/checkpoints/step_000425984",
+      "transitions_completed": 0,
+      "reason": "Initial launch rejected the global reward environment variable on the retained L3 worker before PPO rollout; corrected by making shaping L4-stage-only.",
+      "final_holdout_used": false
+    },
+    {
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_151403_L5_chunk002_from000417792\\checkpoints\\step_000483328",
+      "run_id": "v27_20261130_151403_L5_chunk002_from000417792",
+      "stage": 5,
+      "checkpoint_complete": true,
+      "global_step": 483328,
+      "interactions_after_checkpoint": 0,
+      "reason": "L5 chunk reached full checkpoint step483328; post-checkpoint evaluation was cut short for authorized square-obstacle migration; no old-shape evaluation counts toward L5 acceptance",
+      "final_holdout_used": false,
+      "additional_interactions_not_in_checkpoint": 0,
+      "postcheckpoint_evaluation_incomplete": true
+    }
+  ],
+  "active_experiment": {
+    "version": "v2.5",
+    "stage": 4,
+    "candidate": "L4_sensor_relative_velocity_potential_scale0p5",
+    "starting_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\acceptance88_7_chain_L4_block00\\checkpoints\\step_000425984",
+    "paired_l4_dev_seed_base": 3800000000,
+    "training_worker_stages": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "new_ppo_reward": "gamma-consistent potential using only 40D fused target relative position/velocity/age; scale 0.5, gamma 0.99",
+    "actor_observation_action_hardware_unchanged": true,
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "manager_pid": 32432,
+    "child_pid": 25112,
+    "final_holdout_used": false,
+    "status": "REJECTED_NO_PAIRED_GAIN",
+    "best_evaluated_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_135634_L4_chunk001_from000425984\\checkpoints\\step_000450560",
+    "last_safe_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_135634_L4_chunk002_from000450560\\checkpoints\\step_000466944",
+    "paired_baseline_captures": 47,
+    "paired_baseline_collisions": 17,
+    "paired_candidate_captures": 43,
+    "paired_candidate_collisions": 21,
+    "manual_stop_record": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L4\\v24r02_20261130_135634_L4_chunk002_from000450560\\manual_stop_record.json",
+    "unsaved_transition_upper_bound": 8191,
+    "unsaved_transition_accounting": {
+      "known": false,
+      "upper_bound": 8191,
+      "reason": "v2.5 rejected branch was force-stopped shortly after complete checkpoint step466944; checkpointed interaction counter excludes any partial rollout after that checkpoint"
+    }
+  },
+  "acceptance_policy_history": [
+    {
+      "version": "v2.5-stage-specific",
+      "L0-L3": {
+        "development_64": {
+          "captures_min": 57,
+          "collisions_max": 4
+        },
+        "confirmation_128": {
+          "captures_min": 113,
+          "collisions_max": 8
+        },
+        "capture_rate_min": 0.88,
+        "collision_rate_max": 0.07
+      },
+      "L4-L6": {
+        "development_64": {
+          "captures_min": 55,
+          "collisions_max": 9
+        },
+        "confirmation_128": {
+          "captures_min": 109,
+          "collisions_max": 19
+        },
+        "capture_rate_min": 0.85,
+        "collision_rate_max": 0.15
+      },
+      "L7": {
+        "development_64": {
+          "captures_min": 55,
+          "collisions_max": 6
+        },
+        "confirmation_128": {
+          "captures_min": 109,
+          "collisions_max": 12
+        },
+        "holdout_200": {
+          "captures_min": 170,
+          "collisions_max": 20
+        },
+        "capture_rate_min": 0.85,
+        "collision_rate_max": 0.1
+      },
+      "note": "Historical gates retained for audit; original episode results were not rewritten."
+    },
+    {
+      "version": "v2.7-authorized-stage-specific",
+      "L0-L3": "88% capture / 7% collision",
+      "L4-L6": {
+        "development_64": {
+          "captures_min": 52,
+          "collisions_max": 12
+        },
+        "confirmation_128": {
+          "captures_min": 103,
+          "collisions_max": 25
+        },
+        "capture_rate_min": 0.8,
+        "collision_rate_max": 0.2
+      },
+      "L7": {
+        "development_64": {
+          "captures_min": 55,
+          "collisions_max": 6
+        },
+        "confirmation_128": {
+          "captures_min": 109,
+          "collisions_max": 12
+        },
+        "holdout_200": {
+          "captures_min": 170,
+          "collisions_max": 20
+        },
+        "capture_rate_min": 0.85,
+        "collision_rate_max": 0.1
+      },
+      "note": "Superseded only by explicit user authorization; retained as historical policy."
+    }
+  ],
+  "acceptance_policy_change_history": [
+    {
+      "version": "v2.5",
+      "authorized_by_user": true,
+      "scope": "performance count gates only",
+      "capture_definition_changed": false,
+      "collision_definition_changed": false,
+      "hardware_changed": false,
+      "task_distribution_changed": false,
+      "final_holdout_opened": false
+    }
+  ],
+  "obstacle_scene_policy": {
+    "version": "v2.7-square-obstacles",
+    "effective_from_stage": 5,
+    "policy": "square_prism_obstacles",
+    "config_path": "configs/obstacle_shape_v27.json",
+    "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+    "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+    "scene_config_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "base_side_m": 0.46,
+    "height_m": 0.44,
+    "mujoco_half_extents_m": [
+      0.23,
+      0.23,
+      0.22
+    ],
+    "counts": {
+      "L5": 1,
+      "L6": 3,
+      "L7": 6
+    },
+    "visual_collision_same_geom": true,
+    "floor_seated": true,
+    "pre_change_obstacle_geometries": {
+      "obstacle0_2_4": "box, half extents 0.23x0.16x0.22m",
+      "obstacle1_3_5": "cylinder, radius 0.16m, half-height 0.22m"
+    },
+    "pre_change_L5_L7_evaluations_valid_for_new_scene": false,
+    "resume_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_151403_L5_chunk002_from000417792\\checkpoints\\step_000483328",
+    "resume_global_step": 483328,
+    "resume_model_sha256": "b3ea14819bced7e05972dddff33f23e32c0ebb28afb3c54b2848ea785bfad748",
+    "resume_vecnormalize_sha256": "a5cda950b04356b18b1bcd75578787b261fa684a99cd4c1eac5b245eb0035139",
+    "resume_optimizer_sha256": "2debd8adab94ccfb06914a79e5a672e18991a84ba3e75418b168b17acc401ac1",
+    "resume_rng_sha256": "798d05832b95123209df66ddd2f9178fa7412f7c3e3b55bc12f2b601fe874e1e",
+    "saved_PPO_interactions_in_pre_change_L5_branch": 106496,
+    "verification": {
+      "reset_trials": 192,
+      "L5_L6_L7_obstacle_counts": "PASS",
+      "square_geometry_and_floor": "PASS",
+      "nonoverlap_and_spawn_clearance": "PASS",
+      "MS200k_returns_obstacle_hits": "PASS",
+      "camera_line_of_sight_occlusion": "PASS",
+      "hardware_lock_unchanged": "PASS"
+    },
+    "final_holdout_opened": false,
+    "checkpoint_saved_with_full_rollout_and_optimizer": true,
+    "prechange_chunk_evaluation_completed": false,
+    "prechange_evaluations_excluded": true
+  },
+  "algorithm_v30": {
+    "historical_screen": {
+      "l5_square_scene_64_episode_records_scanned": 25,
+      "passing_candidates": 0,
+      "explicit_fresh_results": {
+        "step524288": {
+          "captures": 48,
+          "collisions": 16,
+          "timeouts": 0
+        },
+        "step532480": {
+          "captures": 44,
+          "collisions": 20,
+          "timeouts": 0
+        },
+        "step606208": {
+          "captures": 50,
+          "collisions": 13,
+          "timeouts": 1
+        },
+        "step671744": {
+          "captures": 48,
+          "collisions": 16,
+          "timeouts": 0
+        },
+        "step737280_standard": {
+          "captures": 42,
+          "collisions": 22,
+          "timeouts": 0
+        }
+      },
+      "paired_step606208_vs_671744_seed3900400000": {
+        "step606208": {
+          "captures": 50,
+          "collisions": 13,
+          "timeouts": 1
+        },
+        "step671744": {
+          "captures": 50,
+          "collisions": 13,
+          "timeouts": 1
+        }
+      },
+      "report": "outputs/algorithm_v30/L5_V3_HISTORICAL_SCREEN_AND_DIAGNOSIS.md",
+      "final_holdout_used": false
+    }
+  },
+  "stage_waivers": {
+    "5": {
+      "stage": 5,
+      "status": "WAIVED_FOR_PROGRESSION",
+      "authorized_by_user": true,
+      "formal_stage_pass": false,
+      "metrics": {
+        "episodes": 64,
+        "captures": 50,
+        "collisions": 13,
+        "timeouts": 1,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.203125,
+        "evaluation_kind": "historical L5 development; not formal confirmation"
+      },
+      "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+      "global_step": 606208,
+      "model_sha256": "bf94f2735f71c4c26c88e01dd9e7dee5a079f91f68284e16a3ad7aeddc24103f",
+      "optimizer_sha256": "677318d3392379670355b6eac55b57e4967f3443559c4dc6f918b2cd80ebc190",
+      "rng_sha256": "41b4f2745ed0e3cc154f7f3509ae4ec70d625f3fc3529499c1c1d5e7c63cb079",
+      "vecnormalize_sha256": "f35eacc154c0d8b13a1e0d865c43e6a9285e430149bc2fc1a2e3fb65d1488d73",
+      "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+      "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+      "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+      "retention_rule": "future L5 checks must be paired against this baseline on identical 128 seeds: captures >= baseline captures and collisions <= baseline collisions",
+      "final_holdout_used": false
+    }
+  },
+  "progression_stages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "progression_lock": {
+    "stage": 5,
+    "status": "WAIVED_FOR_PROGRESSION",
+    "checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L5\\v27_20261130_155459_L5_chunk004_from000589824\\checkpoints\\step_000606208",
+    "model_sha256": "bf94f2735f71c4c26c88e01dd9e7dee5a079f91f68284e16a3ad7aeddc24103f",
+    "optimizer_sha256": "677318d3392379670355b6eac55b57e4967f3443559c4dc6f918b2cd80ebc190",
+    "rng_sha256": "41b4f2745ed0e3cc154f7f3509ae4ec70d625f3fc3529499c1c1d5e7c63cb079",
+    "vecnormalize_sha256": "f35eacc154c0d8b13a1e0d865c43e6a9285e430149bc2fc1a2e3fb65d1488d73",
+    "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+    "formal_pass_record_created": false
+  },
+  "updated_at": "2026-12-01T12:42:13.730225+00:00",
+  "algorithm_v31": {
+    "static_target_subcourse": {
+      "experiment": "L6 stationary-target training subcourse",
+      "run_id": "v31_20261201_L6_static_target_s2433603",
+      "stage": 6,
+      "workers": 4,
+      "worker_stages": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "target_stationary_training_only": true,
+      "training_interactions": 32768,
+      "seed": 2433603,
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v27_20261201_014148_L6_L6_capture_avoid_reacquire_KL02_chunk001_from000671744\\checkpoints\\step_000696320",
+      "source_global_step": 696320,
+      "formal_evaluation": "original dynamic L6; not modified by this subcourse",
+      "obstacle_count": 3,
+      "obstacle_shape": "locked 0.46m square prisms",
+      "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+      "source_model_sha256": "c7d474c700de0f1b6d75f0485b7737a01204017105b22ef17c03261279855484",
+      "source_vecnormalize_sha256": "23a23270eba6cb62c71862e30455b080232236e1c23a6ba3af62c4ba4a20572b",
+      "actor_input_dim": 40,
+      "action_dim": 2,
+      "ppo_only": true,
+      "privileged_actor_input": false,
+      "training_pid": null,
+      "current_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v31_20261201_L6_static_target_s2433603\\checkpoints\\step_000729088",
+      "global_step": 704512,
+      "additional_interactions": 8192,
+      "updated_at": "2026-12-01T10:07:17.346722+00:00",
+      "training_completed": true,
+      "final_global_step": 729088,
+      "static_eval": {
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\development\\L6\\v31_static_target_step729088_n64_corrected\\step_000729088_static_corrected_L6_n64.json",
+        "episodes": 64,
+        "captures": 47,
+        "collisions": 10,
+        "timeouts": 7,
+        "task_integrity": {
+          "all_spawn_parameters_match_stage": true,
+          "verified_episodes": 64,
+          "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+          "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+          "all_rows_use_locked_scene": true,
+          "initial_visible_episodes": 26,
+          "initial_invisible_episodes": 38,
+          "captures_with_hold_at_least_0_30s": 47,
+          "all_captures_meet_hold": true
+        },
+        "formal_l6_pass": false
+      },
+      "dynamic_transfer_eval": {
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\development\\L6\\v31_dynamic_transfer_step729088_n64\\step_000729088_dynamic_transfer_L6_n64.json",
+        "episodes": 64,
+        "captures": 35,
+        "collisions": 26,
+        "timeouts": 3,
+        "task_integrity": {
+          "all_spawn_parameters_match_stage": true,
+          "verified_episodes": 64,
+          "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+          "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+          "all_rows_use_locked_scene": true,
+          "initial_visible_episodes": 23,
+          "initial_invisible_episodes": 41,
+          "captures_with_hold_at_least_0_30s": 35,
+          "all_captures_meet_hold": true
+        },
+        "formal_l6_pass": false
+      },
+      "invalid_first_static_eval": {
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\development\\L6\\v31_static_target_step729088_n64\\step_000729088_static_L6_n64.json",
+        "valid": false,
+        "reason": "dynamic environment was instantiated by the legacy episode runner; annotated, not used"
+      },
+      "final_holdout_used": false,
+      "completed_at": "2026-12-01T10:22:09.092567+00:00",
+      "finetune": {
+        "run_id": "v32_20261201_L6_static_target_ft_from729088_s2433603",
+        "training_pid": null,
+        "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v31_20261201_L6_static_target_s2433603\\checkpoints\\step_000729088",
+        "requested_interactions": 65536,
+        "target_stationary_training_only": true,
+        "formal_dynamic_l6_gate_unchanged": true,
+        "started_at": "2026-12-01T11:03:03.968306+00:00",
+        "training_completed": true,
+        "final_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\checkpoints\\step_000794624",
+        "final_global_step": 794624,
+        "completed_at": "2026-12-01T11:19:48.895412+00:00",
+        "static_eval_pid": 31680,
+        "source_global_step": 729088,
+        "training_interactions": 65536,
+        "static_eval": {
+          "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\development\\L6\\v32_static_target_step794624_n64\\step_000794624_static_L6_n64.json",
+          "episodes": 64,
+          "captures": 48,
+          "collisions": 10,
+          "timeouts": 6,
+          "task_integrity": {
+            "all_spawn_parameters_match_stage": true,
+            "verified_episodes": 64,
+            "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+            "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+            "all_rows_use_locked_scene": true,
+            "initial_visible_episodes": 34,
+            "initial_invisible_episodes": 30,
+            "captures_with_hold_at_least_0_30s": 48,
+            "all_captures_meet_hold": true
+          },
+          "formal_dynamic_l6_gate": false
+        },
+        "dynamic_transfer_eval": {
+          "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v24\\development\\L6\\v32_dynamic_transfer_step794624_n64\\step_000794624_dynamic_transfer_L6_n64.json",
+          "episodes": 64,
+          "captures": 35,
+          "collisions": 29,
+          "timeouts": 0,
+          "task_integrity": {
+            "all_spawn_parameters_match_stage": true,
+            "verified_episodes": 64,
+            "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+            "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+            "all_rows_use_locked_scene": true,
+            "initial_visible_episodes": 35,
+            "initial_invisible_episodes": 29,
+            "captures_with_hold_at_least_0_30s": 35,
+            "all_captures_meet_hold": true
+          },
+          "formal_l6_pass": false
+        },
+        "final_holdout_used": false
+      }
+    }
+  },
+  "forward_target_motion_policy": {
+    "stationary_from_stage": 3,
+    "stationary": true,
+    "authorized_by_user": true,
+    "historical_evaluations_unchanged": true,
+    "updated_at": "2026-12-01T12:42:13.730225+00:00"
+  },
+  "algorithm_v33": {
+    "l6_stationary_unique_area_candidate": {
+      "run_id": "v33_20261201_L6_stationary_unique_area_from794624_s2433603",
+      "status": "REJECTED_UNSTABLE_PAIRED_RESULTS",
+      "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\checkpoints\\step_000794624",
+      "source_step": 794624,
+      "training_steps": 65536,
+      "requested_steps": 32768,
+      "seed": 2433603,
+      "config_path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v33\\L6_static_search\\run\\experiment_config.json",
+      "target_stationary_from_L3": true,
+      "novelty_reward_per_new_cell": 0.04,
+      "cell_size_m": 0.3,
+      "episode_cap": 2.0,
+      "revisited_cells_rewarded": false,
+      "final_holdout_used": false,
+      "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+      "source_model_sha256": "f24c1b894d5ce52d6babaa009f4305ad77dcf38f8de375b8932d8c14ed24ecf0",
+      "source_vecnormalize_sha256": "6545e1623f2770117c7d3e0af084fdb6ec9e1203a7776aaf3a111415ee2b2f6f",
+      "source_optimizer_sha256": "73eccc3c9924f56524ab20255b48131cbdac80acfd55d6e773fb4b4d3a74b8cc",
+      "updated_at": "2026-12-01T12:42:13.730225+00:00",
+      "current_best_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v33_20261201_L6_stationary_unique_area_from811008_s2433603\\checkpoints\\step_000843776",
+      "latest_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v33_20261201_L6_stationary_unique_area_from843776_s2433603\\checkpoints\\step_000909312",
+      "latest_dev": {
+        "episodes": 64,
+        "captures": 48,
+        "collisions": 10,
+        "timeouts": 6,
+        "capture_rate": 0.75,
+        "collision_rate": 0.15625,
+        "task_integrity": true,
+        "seed_first": 3670406000,
+        "seed_last": 3670406063
+      },
+      "paired_baseline": {
+        "checkpoint_step": 794624,
+        "episodes": 64,
+        "captures": 44,
+        "collisions": 10,
+        "timeouts": 10,
+        "candidate_seed_outcomes_changed": 10,
+        "candidate_only_captures": 6,
+        "baseline_only_captures": 2
+      },
+      "next_action": "continue 65536 PPO transitions from step843776 with identical one-time search-area bonus; fresh static L6 development cohort afterward",
+      "final_additional_interactions": 131072,
+      "best_restore_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\checkpoints\\step_000794624",
+      "static_l6_independent_128": {
+        "episodes": 128,
+        "captures": 100,
+        "collisions": 14,
+        "timeouts": 14,
+        "capture_rate": 0.78125,
+        "collision_rate": 0.109375,
+        "captures_required": 103,
+        "collisions_max": 25,
+        "formal_gate_pass": false,
+        "path": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v33\\stage_confirmation\\L6_static_target_step794624\\L6_static_target_step794624_confirmation_L6_n128.json"
+      },
+      "paired_64_comparisons": [
+        {
+          "candidate_step": 811008,
+          "seed_start": 3660306000,
+          "seed_end": 3660306063,
+          "baseline": {
+            "episodes": 64,
+            "captures": 48,
+            "collisions": 10,
+            "timeouts": 6,
+            "capture_rate": 0.75,
+            "collision_rate": 0.15625,
+            "timeout_rate": 0.09375,
+            "stopped_fraction": 0.04131461985691455
+          },
+          "candidate": {
+            "episodes": 64,
+            "captures": 49,
+            "collisions": 10,
+            "timeouts": 5,
+            "capture_rate": 0.765625,
+            "collision_rate": 0.15625,
+            "timeout_rate": 0.078125,
+            "stopped_fraction": 0.03697677452096844
+          },
+          "paired": {
+            "episodes": 64,
+            "outcome_changed": 8,
+            "candidate_only_captures": 2,
+            "baseline_only_captures": 1
+          }
+        },
+        {
+          "candidate_step": 843776,
+          "seed_start": 3670406000,
+          "seed_end": 3670406063,
+          "baseline": {
+            "episodes": 64,
+            "captures": 44,
+            "collisions": 10,
+            "timeouts": 10,
+            "capture_rate": 0.6875,
+            "collision_rate": 0.15625,
+            "timeout_rate": 0.15625,
+            "stopped_fraction": 0.045510332379616464
+          },
+          "candidate": {
+            "episodes": 64,
+            "captures": 48,
+            "collisions": 10,
+            "timeouts": 6,
+            "capture_rate": 0.75,
+            "collision_rate": 0.15625,
+            "timeout_rate": 0.09375,
+            "stopped_fraction": 0.03886199052488415
+          },
+          "paired": {
+            "episodes": 64,
+            "outcome_changed": 10,
+            "candidate_only_captures": 6,
+            "baseline_only_captures": 2
+          }
+        },
+        {
+          "candidate_step": 901120,
+          "seed_start": 3671406000,
+          "seed_end": 3671406063,
+          "baseline": {
+            "episodes": 64,
+            "captures": 54,
+            "collisions": 4,
+            "timeouts": 6,
+            "capture_rate": 0.84375,
+            "collision_rate": 0.0625,
+            "timeout_rate": 0.09375,
+            "stopped_fraction": 0.03338351546912782
+          },
+          "candidate": {
+            "episodes": 64,
+            "captures": 50,
+            "collisions": 10,
+            "timeouts": 4,
+            "capture_rate": 0.78125,
+            "collision_rate": 0.15625,
+            "timeout_rate": 0.0625,
+            "stopped_fraction": 0.05187372917170003
+          },
+          "paired": {
+            "episodes": 64,
+            "outcome_changed": 11,
+            "candidate_only_captures": 2,
+            "baseline_only_captures": 6
+          }
+        }
+      ],
+      "result_report": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v33\\SEARCH_AREA_REWARD_RESULTS.md",
+      "result_json": "D:\\codex\\MicroROS-PPO\\outputs\\algorithm_v33\\search_area_reward_comparison.json"
+    },
+    "forward_target_motion_policy": {
+      "stationary_from_stage": 3,
+      "stationary": true,
+      "user_authorized": true,
+      "manager_propagation": "autonomy_sprint_v24.run_logged injects PROJECT_AUTONOMY_TARGET_STATIONARY=1; eval_cmd adds --static-target-all",
+      "updated_at": "2026-12-01T12:42:13.730225+00:00"
+    },
+    "summary": {
+      "stage": 6,
+      "target_policy": "stationary from L3 onward",
+      "latest_checkpoint_global_step": 909312,
+      "best_recovery_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\checkpoints\\step_000794624",
+      "new_ppo_transitions": 131072,
+      "l6_static_target_confirmation_pass": false,
+      "final_holdout_used": false,
+      "active_processes": false
+    }
+  }
+}

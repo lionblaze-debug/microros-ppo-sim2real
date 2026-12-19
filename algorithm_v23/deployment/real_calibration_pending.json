@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "status": "PENDING_REAL",
+  "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+  "camera_intrinsics": null,
+  "camera_gimbal_extrinsics": null,
+  "laser_extrinsics": null,
+  "clock_offsets": null,
+  "wheel_scale": null,
+  "braking_response": null,
+  "watchdog_tested": false,
+  "emergency_stop_tested": false,
+  "note": "This placeholder intentionally blocks physical motion until measured calibration and safety tests are recorded."
+}

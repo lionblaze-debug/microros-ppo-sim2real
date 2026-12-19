@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this project in academic work, please cite it using these metadata."
+type: software
+title: "MicroROS-PPO: Visual Pursuit with PPO (MuJoCo -> ONNX -> ROS 2 Humble + Gazebo Classic)"
+abstract: >-
+  A pure-PPO visual pursuit policy (40-D camera + 2-axis gimbal + 360-degree LiDAR fusion)
+  trained in a sensor-level hardware-in-the-loop MuJoCo environment, exported to ONNX with
+  normalization embedded, and validated closed-loop in ROS 2 Humble + Gazebo Classic 11.10.2
+  (15 captures in 16 consecutive episodes). Includes a Sim2Real playbook, deployment manual,
+  screenshots and 305 automated checks.
+authors:
+  - name: "lionblaze-debug"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/lionblaze-debug/microros-ppo-sim2real"
+url: "https://github.com/lionblaze-debug/microros-ppo-sim2real"
+keywords:
+  - reinforcement-learning
+  - ppo
+  - sim2real
+  - ros2
+  - ros2-humble
+  - gazebo-classic
+  - mujoco
+  - onnx
+  - visual-servoing
+  - gimbal
+  - lidar
+  - sensor-fusion
+  - pursuit-evasion
+  - curriculum-learning

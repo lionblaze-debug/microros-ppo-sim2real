@@ -1,0 +1,778 @@
+{
+  "vehicle": {
+    "structure": {
+      "value": "four-wheel skid-steer",
+      "unit": null,
+      "category": "OFFICIAL_SOURCE",
+      "source": "car_motion.c/Motion_Ctrl"
+    },
+    "cad_dimensions": {
+      "value": [
+        0.1995683935060501,
+        0.15299999922513963,
+        0.12418304340810016
+      ],
+      "unit": "m L/W/H",
+      "category": "DERIVED",
+      "source": "STL bounds transformed by URDF at neutral gimbal"
+    },
+    "cad_mass_sum": {
+      "value": 0.3554815980991651,
+      "unit": "kg",
+      "category": "DERIVED",
+      "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+    },
+    "true_mass": {
+      "value": null,
+      "unit": "kg",
+      "category": "TO_MEASURE",
+      "source": "weigh ready-to-run vehicle"
+    },
+    "wheel_radius": {
+      "value": 0.024,
+      "unit": "m",
+      "category": "DERIVED",
+      "source": "STL and MOTOR_WHEEL_CIRCLE 150.8 mm"
+    },
+    "wheelbase": {
+      "value": 0.095,
+      "unit": "m",
+      "category": "DERIVED",
+      "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+    },
+    "geometric_track": {
+      "value": 0.135,
+      "unit": "m",
+      "category": "DERIVED",
+      "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+    },
+    "controller_half_track": {
+      "value": 0.115,
+      "unit": "m",
+      "category": "OFFICIAL_SOURCE",
+      "source": "car_motion.h ROBOT_APB"
+    },
+    "effective_track": {
+      "value": null,
+      "unit": "m",
+      "category": "TO_MEASURE",
+      "source": "fit surface-dependent skid-steer response"
+    },
+    "joints": {
+      "zq_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "zq_Link",
+          "xyz": [
+            0.0455,
+            0.0675,
+            -0.02125
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "continuous",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "yq_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "yq_Link",
+          "xyz": [
+            0.0455,
+            -0.0675,
+            -0.02125
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "continuous",
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "yh_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "yh_Link",
+          "xyz": [
+            -0.0495,
+            -0.0675,
+            -0.02125
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "continuous",
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "zh_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "zh_Link",
+          "xyz": [
+            -0.0495,
+            0.0675,
+            -0.02125
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "continuous",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "imu_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "imu_Link",
+          "xyz": [
+            -0.002999,
+            -0.0030001,
+            0.031701
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "radar_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "radar_Link",
+          "xyz": [
+            0.0,
+            0.0,
+            0.078933557468359
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "jq1_Joint": {
+        "value": {
+          "parent": "base_link",
+          "child": "jq1_Link",
+          "xyz": [
+            0.064,
+            0.0,
+            0.014
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "revolute",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "jq2_Joint": {
+        "value": {
+          "parent": "jq1_Link",
+          "child": "jq2_Link",
+          "xyz": [
+            0.016864,
+            8.4892e-05,
+            0.023959
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "revolute",
+          "axis": [
+            0.0037845,
+            -0.99999,
+            0.0
+          ]
+        },
+        "unit": "m, rad, unit vector",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      }
+    },
+    "links": {
+      "base_link": {
+        "value": {
+          "mass": 0.222555109690442,
+          "com": [
+            -0.0038187037800903,
+            -0.000532399212617988,
+            -0.00668209865413972
+          ],
+          "inertia": {
+            "ixx": 0.000160582675692647,
+            "ixy": -8.18530574494391e-07,
+            "ixz": -2.74575507729664e-06,
+            "iyy": 0.000176217109527607,
+            "iyz": 1.64721285063183e-07,
+            "izz": 0.000302441932451338
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "zq_Link": {
+        "value": {
+          "mass": 0.0141019725825625,
+          "com": [
+            2.84786462870987e-05,
+            0.00150864010556555,
+            -6.41979491855862e-06
+          ],
+          "inertia": {
+            "ixx": 2.6630099758609e-06,
+            "ixy": 1.26357217848149e-10,
+            "ixz": 3.48142402253186e-10,
+            "iyy": 4.6848091087889e-06,
+            "iyz": 1.13495192666687e-11,
+            "izz": 2.66447797487454e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "yq_Link": {
+        "value": {
+          "mass": 0.0141019726622963,
+          "com": [
+            2.46503405071305e-05,
+            -0.00150864013768208,
+            1.56400066804556e-05
+          ],
+          "inertia": {
+            "ixx": 2.66339752604607e-06,
+            "ixy": -1.22792569566631e-10,
+            "ixz": -7.34799731138498e-10,
+            "iyy": 4.68480910880912e-06,
+            "iyz": -3.18889570074274e-11,
+            "izz": 2.66409042506092e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "yh_Link": {
+        "value": {
+          "mass": 0.0141019725703797,
+          "com": [
+            -3.70764732487289e-06,
+            -0.00150864010086474,
+            -2.89569007898387e-05
+          ],
+          "inertia": {
+            "ixx": 2.66453003257312e-06,
+            "ixy": 5.38819271008195e-11,
+            "ixz": -2.05112988374728e-10,
+            "iyy": 4.68480910877904e-06,
+            "iyz": 1.14855312609176e-10,
+            "izz": 2.66295791816006e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "zh_Link": {
+        "value": {
+          "mass": 0.0141019726113614,
+          "com": [
+            2.71005454374126e-05,
+            0.00150864011455075,
+            -1.08539409463503e-05
+          ],
+          "inertia": {
+            "ixx": 2.66315588150881e-06,
+            "ixy": 1.26558270834104e-10,
+            "ixz": 5.60449660674614e-10,
+            "iyy": 4.68480910884624e-06,
+            "iyz": -8.82832301592923e-12,
+            "izz": 2.66433206935428e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "imu_Link": {
+        "value": {
+          "mass": 0.0132101454078263,
+          "com": [
+            -0.0316761324986627,
+            0.00132159782250217,
+            -0.000479349648167576
+          ],
+          "inertia": {
+            "ixx": 2.09255982058915e-06,
+            "ixy": -1.5860144299643e-08,
+            "ixz": -3.27485068549135e-10,
+            "iyy": 4.73790359695282e-06,
+            "iyz": -2.29375131893769e-10,
+            "izz": 6.79434472621533e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "radar_Link": {
+        "value": {
+          "mass": 0.0384696758414604,
+          "com": [
+            2.50028066700073e-05,
+            9.8943368066196e-05,
+            -0.0175251744352531
+          ],
+          "inertia": {
+            "ixx": 8.81880784590578e-06,
+            "ixy": -1.66165059019566e-07,
+            "ixz": -1.11024960466139e-07,
+            "iyy": 1.44967275960782e-05,
+            "iyz": -3.88415222298422e-08,
+            "izz": 2.24335777017028e-05
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "jq1_Link": {
+        "value": {
+          "mass": 0.0115074341427154,
+          "com": [
+            0.0110585433790032,
+            -0.00605208841063553,
+            0.015781881952638
+          ],
+          "inertia": {
+            "ixx": 1.61581689683415e-06,
+            "ixy": 1.00926034806027e-09,
+            "ixz": -2.6905085628935e-07,
+            "iyy": 9.62368700578607e-07,
+            "iyz": 7.36350494885753e-09,
+            "izz": 1.35577194148353e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      },
+      "jq2_Link": {
+        "value": {
+          "mass": 0.0133313425901211,
+          "com": [
+            0.0135058163511177,
+            0.000857671482029795,
+            0.00288177408889561
+          ],
+          "inertia": {
+            "ixx": 1.96303534926057e-06,
+            "ixy": 3.68224074620386e-09,
+            "ixz": 2.60821852145315e-07,
+            "iyy": 1.5250310537691e-06,
+            "iyz": 5.421881574463e-09,
+            "izz": 1.9926579435283e-06
+          }
+        },
+        "unit": "kg, m, kg*m^2",
+        "category": "OFFICIAL_SOURCE",
+        "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+      }
+    },
+    "collision": {
+      "value": "chassis STL AABB and four cylinders",
+      "unit": null,
+      "category": "ASSUMED",
+      "source": "MJCF collision geoms"
+    }
+  },
+  "drive": {
+    "motor_nominal": {
+      "value": {
+        "model": "MD310Z20_7.4V",
+        "voltage_V": 7.4,
+        "gear_ratio": 20,
+        "output_speed_rpm": [
+          440,
+          460
+        ],
+        "rated_torque_kgf_cm": 0.4,
+        "rated_current_max_A": 0.65,
+        "stall_current_max_A": 1.4
+      },
+      "unit": null,
+      "category": "OFFICIAL_NOMINAL",
+      "source": "310\u7535\u673a\u53c2\u6570.pdf pp.1\u20133, verify installed label"
+    },
+    "wheel_speed_clamp": {
+      "value": 1.0,
+      "unit": "m/s per wheel",
+      "category": "OFFICIAL_SOURCE",
+      "source": "motor.h MOTOR_MAX_SPEED"
+    },
+    "wheel_speed_clamp_equivalent": {
+      "value": 41.666666666666664,
+      "unit": "rad/s",
+      "category": "DERIVED",
+      "source": "firmware clamp / nominal radius"
+    },
+    "command_limits": {
+      "value": null,
+      "unit": "m/s, rad/s",
+      "category": "TO_MEASURE",
+      "source": "firmware variant and loaded motor capability"
+    },
+    "encoder": {
+      "value": 1040,
+      "unit": "counts per output revolution",
+      "category": "OFFICIAL_SOURCE",
+      "source": "motor.h MOTOR_ENCODER_CIRCLE"
+    },
+    "encoder_nominal": {
+      "value": "13 ppr per motor channel, Hall quadrature, 20:1 and x4 yield 1040",
+      "unit": null,
+      "category": "OFFICIAL_NOMINAL",
+      "source": "310\u7535\u673a\u53c2\u6570.pdf p.3"
+    },
+    "pid": {
+      "value": {
+        "kp": 1.0,
+        "ki": 0.2,
+        "kd": 0.2,
+        "mode": "incremental",
+        "period_ms": 10
+      },
+      "unit": null,
+      "category": "OFFICIAL_SOURCE",
+      "source": "motor.c and motor.h, sample"
+    },
+    "sim_settings": {
+      "value": {
+        "radius": 0.024,
+        "half_track": 0.115,
+        "v_max": 0.48,
+        "omega_max": 3.0,
+        "wheel_max": 24.0,
+        "accel": 65.0,
+        "brake": 95.0,
+        "tau": 0.065,
+        "delay_steps": 1,
+        "bias": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "friction": 0.8
+      },
+      "unit": "SI except delay_steps and friction",
+      "category": "ASSUMED",
+      "source": "environment_config.yaml, including motor lag, limits and acceleration"
+    },
+    "bench": {
+      "value": null,
+      "unit": null,
+      "category": "TO_MEASURE",
+      "source": "motor dead zone, asymmetry, delay, acceleration and braking"
+    }
+  },
+  "lidar": {
+    "series": {
+      "value": "ORADAR MS200, package includes MS200e and MS200k",
+      "unit": null,
+      "category": "OFFICIAL_SOURCE",
+      "source": "MS200 driver and local manuals"
+    },
+    "actual_suffix": {
+      "value": null,
+      "unit": null,
+      "category": "TO_MEASURE",
+      "source": "unit label"
+    },
+    "range": {
+      "value": [
+        0.03,
+        12.0
+      ],
+      "unit": "m",
+      "category": "OFFICIAL_NOMINAL",
+      "source": "MS200e A0 and MS200k A1, p5, 90% reflectance"
+    },
+    "scan": {
+      "value": {
+        "deg": 360,
+        "hz": 10,
+        "resolution_deg": 0.8,
+        "points_per_second": 4500
+      },
+      "unit": null,
+      "category": "OFFICIAL_NOMINAL",
+      "source": "MS200e A0 and MS200k A1, p5"
+    },
+    "accuracy_typical": {
+      "value": [
+        0.01,
+        0.02
+      ],
+      "unit": "m absolute, near/far",
+      "category": "OFFICIAL_NOMINAL",
+      "source": "both manuals p5"
+    },
+    "beam_elevation_nominal": {
+      "value": [
+        0.5,
+        2.0
+      ],
+      "unit": "deg from sensor base",
+      "category": "OFFICIAL_NOMINAL",
+      "source": "both manuals p5"
+    },
+    "mount_xyz": {
+      "value": [
+        0.0,
+        0.0,
+        0.078933557468359
+      ],
+      "unit": "m relative to base_link",
+      "category": "DERIVED",
+      "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+    },
+    "sim_scan_height": {
+      "value": 0.124183557468359,
+      "unit": "m",
+      "category": "DERIVED",
+      "source": "MJCF at spawn"
+    },
+    "sim_settings": {
+      "value": {
+        "hz": 10,
+        "count": 450,
+        "min": 0.03,
+        "max": 12.0,
+        "noise": 0.01,
+        "drop": 0.004,
+        "delay": 0.018
+      },
+      "unit": "SI",
+      "category": "ASSUMED",
+      "source": "planar horizontal scan, noise and queue delay"
+    },
+    "bench": {
+      "value": null,
+      "unit": null,
+      "category": "TO_MEASURE",
+      "source": "installed scanner height, tilt/noise, real frame latency"
+    }
+  },
+  "camera": {
+    "method": {
+      "value": "Wi-Fi camera feed and HSV color tracking",
+      "unit": null,
+      "category": "OFFICIAL_SOURCE",
+      "source": "Wi-Fi yahboomcar_ws.zip colorHSV.py, colorTracker.py, mono_Tracker.py"
+    },
+    "sim_optical_center": {
+      "value": [
+        0.107864,
+        8.4892e-05,
+        0.043959
+      ],
+      "unit": "m relative to base_link",
+      "category": "ASSUMED",
+      "source": "neutral gimbal and approximate optical center"
+    },
+    "sim_settings": {
+      "value": {
+        "hz": 20,
+        "hfov_deg": 78,
+        "vfov_deg": 55,
+        "range": 3.5,
+        "angle_noise": 0.009,
+        "drop": 0.03,
+        "delay": 0.032
+      },
+      "unit": "degrees, Hz, m, rad, seconds",
+      "category": "ASSUMED",
+      "source": "environment_config.yaml"
+    },
+    "bench": {
+      "value": null,
+      "unit": null,
+      "category": "TO_MEASURE",
+      "source": "module, active resolution/FPS, intrinsics/distortion, range, extrinsics and network delay"
+    }
+  },
+  "imu": {
+    "mount_xyz": {
+      "value": [
+        -0.002999,
+        -0.0030001,
+        0.031701
+      ],
+      "unit": "m relative to base_link",
+      "category": "DERIVED",
+      "source": "assets/official/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf"
+    },
+    "sim_settings": {
+      "value": {
+        "hz": 40,
+        "wheel_noise": 0.2,
+        "gyro_noise": 0.019,
+        "delay": 0.018
+      },
+      "unit": "SI",
+      "category": "ASSUMED",
+      "source": "environment_config.yaml"
+    },
+    "bench": {
+      "value": null,
+      "unit": null,
+      "category": "TO_MEASURE",
+      "source": "bias, noise, latency, mounting angles"
+    }
+  },
+  "blue": {
+    "value": {
+      "radius": 0.03,
+      "half_track": 0.115,
+      "v_max": 0.28,
+      "omega_max": 2.5,
+      "wheel_max": 15.0,
+      "accel": 50.0,
+      "brake": 75.0,
+      "tau": 0.08,
+      "delay_steps": 0,
+      "bias": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "friction": 0.8,
+      "speed_min": 0.15,
+      "speed_max": 0.26
+    },
+    "unit": "SI",
+    "category": "TO_MEASURE",
+    "source": "simulation placeholders until actual target is selected"
+  },
+  "ros2_sample": {
+    "twist": {
+      "value": [
+        "cmd_vel",
+        "geometry_msgs/msg/Twist"
+      ],
+      "unit": null,
+      "category": "OFFICIAL_SOURCE",
+      "source": "twist_subscriber/main.c"
+    },
+    "odom": {
+      "value": [
+        "odom_raw",
+        "nav_msgs/msg/Odometry",
+        "odom_frame",
+        "base_footprint",
+        50
+      ],
+      "unit": "publish period ms",
+      "category": "OFFICIAL_SOURCE",
+      "source": "odom_publisher/main.c"
+    },
+    "imu": {
+      "value": [
+        "imu",
+        "sensor_msgs/msg/Imu",
+        "imu_frame",
+        50
+      ],
+      "unit": "publish period ms",
+      "category": "OFFICIAL_SOURCE",
+      "source": "imu_publisher/main.c"
+    },
+    "scan": {
+      "value": [
+        "scan",
+        "sensor_msgs/msg/LaserScan",
+        "laser_frame",
+        90,
+        0.12,
+        8.0
+      ],
+      "unit": "publish period ms, min/max m",
+      "category": "OFFICIAL_SOURCE",
+      "source": "lidar_publisher/main.c"
+    }
+  }
+}

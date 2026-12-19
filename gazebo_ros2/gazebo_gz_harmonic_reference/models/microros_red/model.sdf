@@ -1,0 +1,514 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <model name="microros_red">
+    <pose>0 0 0.04525 0 0 0</pose>
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <inertial>
+        <pose>-0.00381870378009 -0.000532399212618 -0.00668209865414 0 0 0</pose>
+        <mass>0.222555109690442</mass>
+        <inertia>
+          <ixx>0.0001605826757</ixx>
+          <iyy>0.0001762171095</iyy>
+          <izz>0.0003024419325</izz>
+          <ixy>-8.185305745e-07</ixy>
+          <ixz>-2.745755077e-06</ixz>
+          <iyz>1.647212851e-07</iyz>
+        </inertia>
+      </inertial>
+      <visual name="base_link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.71 .095 .085 1</ambient>
+          <diffuse>.71 .095 .085 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="red_shell">
+        <pose>0.00194999948144 0 0.00423956662416 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1651000082 0.1330000013 0.07747913152</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="zq_Link">
+      <pose relative_to="base_link">0.0455 0.0675 -0.02125 0 0 0</pose>
+      <inertial>
+        <pose>2.84786462871e-05 0.00150864010557 -6.41979491856e-06 0 0 0</pose>
+        <mass>0.0141019725825625</mass>
+        <inertia>
+          <ixx>2.663009976e-06</ixx>
+          <iyy>4.684809109e-06</iyy>
+          <izz>2.664477975e-06</izz>
+          <ixy>1.263572178e-10</ixy>
+          <ixz>3.481424023e-10</ixz>
+          <iyz>1.134951927e-11</iyz>
+        </inertia>
+      </inertial>
+      <visual name="zq_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/zq_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="zq_contact">
+        <pose>0 0 0 1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.024</radius>
+            <length>0.02149999887</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="zq" type="revolute">
+      <parent>base_link</parent>
+      <child>zq_Link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e6</lower>
+          <upper>1e6</upper>
+          <effort>0.12</effort>
+          <velocity>1000</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="yq_Link">
+      <pose relative_to="base_link">0.0455 -0.0675 -0.02125 0 0 0</pose>
+      <inertial>
+        <pose>2.46503405071e-05 -0.00150864013768 1.56400066805e-05 0 0 0</pose>
+        <mass>0.0141019726622963</mass>
+        <inertia>
+          <ixx>2.663397526e-06</ixx>
+          <iyy>4.684809109e-06</iyy>
+          <izz>2.664090425e-06</izz>
+          <ixy>-1.227925696e-10</ixy>
+          <ixz>-7.347997311e-10</ixz>
+          <iyz>-3.188895701e-11</iyz>
+        </inertia>
+      </inertial>
+      <visual name="yq_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/yq_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="yq_contact">
+        <pose>0 0 0 1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.024</radius>
+            <length>0.02149999887</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="yq" type="revolute">
+      <parent>base_link</parent>
+      <child>yq_Link</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>-1e6</lower>
+          <upper>1e6</upper>
+          <effort>0.12</effort>
+          <velocity>1000</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="yh_Link">
+      <pose relative_to="base_link">-0.0495 -0.0675 -0.02125 0 0 0</pose>
+      <inertial>
+        <pose>-3.70764732487e-06 -0.00150864010086 -2.89569007898e-05 0 0 0</pose>
+        <mass>0.0141019725703797</mass>
+        <inertia>
+          <ixx>2.664530033e-06</ixx>
+          <iyy>4.684809109e-06</iyy>
+          <izz>2.662957918e-06</izz>
+          <ixy>5.38819271e-11</ixy>
+          <ixz>-2.051129884e-10</ixz>
+          <iyz>1.148553126e-10</iyz>
+        </inertia>
+      </inertial>
+      <visual name="yh_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/yh_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="yh_contact">
+        <pose>0 0 0 1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.024</radius>
+            <length>0.02149999887</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="yh" type="revolute">
+      <parent>base_link</parent>
+      <child>yh_Link</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>-1e6</lower>
+          <upper>1e6</upper>
+          <effort>0.12</effort>
+          <velocity>1000</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="zh_Link">
+      <pose relative_to="base_link">-0.0495 0.0675 -0.02125 0 0 0</pose>
+      <inertial>
+        <pose>2.71005454374e-05 0.00150864011455 -1.08539409464e-05 0 0 0</pose>
+        <mass>0.0141019726113614</mass>
+        <inertia>
+          <ixx>2.663155882e-06</ixx>
+          <iyy>4.684809109e-06</iyy>
+          <izz>2.664332069e-06</izz>
+          <ixy>1.265582708e-10</ixy>
+          <ixz>5.604496607e-10</ixz>
+          <iyz>-8.828323016e-12</iyz>
+        </inertia>
+      </inertial>
+      <visual name="zh_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/zh_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="zh_contact">
+        <pose>0 0 0 1.5707963267948966 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.024</radius>
+            <length>0.02149999887</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="zh" type="revolute">
+      <parent>base_link</parent>
+      <child>zh_Link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e6</lower>
+          <upper>1e6</upper>
+          <effort>0.12</effort>
+          <velocity>1000</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.0001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="imu_Link">
+      <pose relative_to="base_link">-0.002999 -0.0030001 0.031701 0 0 0</pose>
+      <inertial>
+        <pose>-0.0316761324987 0.0013215978225 -0.000479349648168 0 0 0</pose>
+        <mass>0.0132101454078263</mass>
+        <inertia>
+          <ixx>2.092559821e-06</ixx>
+          <iyy>4.737903597e-06</iyy>
+          <izz>6.794344726e-06</izz>
+          <ixy>-1.58601443e-08</ixy>
+          <ixz>-3.274850685e-10</ixz>
+          <iyz>-2.293751319e-10</iyz>
+        </inertia>
+      </inertial>
+      <visual name="imu_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/imu_Link.obj</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <sensor name="imu" type="imu">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>/red/imu</topic>
+        <update_rate>20</update_rate>
+        <always_on>true</always_on>
+        <imu />
+      </sensor>
+    </link>
+    <joint name="imu_Link_fixed" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_Link</child>
+    </joint>
+    <link name="radar_Link">
+      <pose relative_to="base_link">0 0 0.0789335574684 0 0 0</pose>
+      <inertial>
+        <pose>2.500280667e-05 9.89433680662e-05 -0.0175251744353 0 0 0</pose>
+        <mass>0.0384696758414604</mass>
+        <inertia>
+          <ixx>8.818807846e-06</ixx>
+          <iyy>1.44967276e-05</iyy>
+          <izz>2.24335777e-05</izz>
+          <ixy>-1.66165059e-07</ixy>
+          <ixz>-1.110249605e-07</ixz>
+          <iyz>-3.884152223e-08</iyz>
+        </inertia>
+      </inertial>
+      <visual name="radar_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/radar_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>/red/scan</topic>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <lidar>
+          <visibility_mask>2</visibility_mask>
+          <scan>
+            <horizontal>
+              <samples>450</samples>
+              <min_angle>-3.141592654</min_angle>
+              <max_angle>3.12763002</max_angle>
+              <resolution>1</resolution>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.03</min>
+            <max>12</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise type="gaussian">
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </link>
+    <joint name="radar_Link_fixed" type="fixed">
+      <parent>base_link</parent>
+      <child>radar_Link</child>
+    </joint>
+    <link name="jq1_Link">
+      <pose relative_to="base_link">0.064 0 0.014 0 0 0</pose>
+      <inertial>
+        <pose>0.011058543379 -0.00605208841064 0.0157818819526 0 0 0</pose>
+        <mass>0.0115074341427154</mass>
+        <inertia>
+          <ixx>1.615816897e-06</ixx>
+          <iyy>9.623687006e-07</iyy>
+          <izz>1.355771941e-06</izz>
+          <ixy>1.009260348e-09</ixy>
+          <ixz>-2.690508563e-07</ixz>
+          <iyz>7.363504949e-09</iyz>
+        </inertia>
+      </inertial>
+      <visual name="jq1_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/jq1_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.71 .095 .085 1</ambient>
+          <diffuse>.71 .095 .085 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="jq2_Link">
+      <pose relative_to="jq1_Link">0.016864 8.4892e-05 0.023959 0 0 0</pose>
+      <inertial>
+        <pose>0.0135058163511 0.00085767148203 0.0028817740889 0 0 0</pose>
+        <mass>0.0133313425901211</mass>
+        <inertia>
+          <ixx>1.963035349e-06</ixx>
+          <iyy>1.525031054e-06</iyy>
+          <izz>1.992657944e-06</izz>
+          <ixy>3.682240746e-09</ixy>
+          <ixz>2.608218521e-07</ixz>
+          <iyz>5.421881574e-09</iyz>
+        </inertia>
+      </inertial>
+      <visual name="jq2_Link_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://microros_red/meshes/jq2_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>.16 .17 .19 1</ambient>
+          <diffuse>.16 .17 .19 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <sensor name="optics" type="camera">
+        <pose>.027 0 .006 0 0 0</pose>
+        <topic>/red/image</topic>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.359983639</horizontal_fov>
+          <visibility_mask>6</visibility_mask>
+          <image>
+            <width>320</width>
+            <height>206</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.01</near>
+            <far>3.5</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="jq2_Link_fixed" type="fixed">
+      <parent>jq1_Link</parent>
+      <child>jq2_Link</child>
+    </joint>
+    <joint name="jq1_Link_fixed" type="fixed">
+      <parent>base_link</parent>
+      <child>jq1_Link</child>
+    </joint>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>zq</joint_name>
+      <topic>/red/ctrl/zq</topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>yq</joint_name>
+      <topic>/red/ctrl/yq</topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>yh</joint_name>
+      <topic>/red/ctrl/yh</topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>zh</joint_name>
+      <topic>/red/ctrl/zh</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>red/base_link</robot_base_frame>
+      <odom_publish_frequency>40</odom_publish_frequency>
+      <odom_topic>/red/ground_truth</odom_topic>
+      <tf_topic>/red/ground_truth_tf</tf_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/red/joint_state</topic>
+      <joint_name>zq</joint_name>
+      <joint_name>yq</joint_name>
+      <joint_name>yh</joint_name>
+      <joint_name>zh</joint_name>
+    </plugin>
+  </model>
+</sdf>

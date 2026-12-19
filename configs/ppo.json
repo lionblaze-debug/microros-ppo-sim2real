@@ -1,0 +1,6 @@
+{
+ "policy_kwargs": {"net_arch": {"pi": [128,128], "vf": [128,128]}},
+ "learning_rate": 0.0003, "gamma": 0.99, "gae_lambda": 0.95, "clip_range": 0.2,
+ "ent_coef": 0.006, "vf_coef": 0.5, "n_steps": 512, "batch_size": 128, "n_epochs": 8,
+ "curriculum": [[0,1],[16384,2],[32768,3],[40960,4]]
+}

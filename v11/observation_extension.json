@@ -1,0 +1,21 @@
+{
+  "version": "1.1",
+  "shape": [38],
+  "prefix": "configs/observation_spec.json",
+  "prefix_dimensions": 34,
+  "features": [
+    {"index":34,"name":"sin_target_camera_bearing","range":[-1,1],"invalid":0},
+    {"index":35,"name":"cos_target_camera_bearing","range":[-1,1],"invalid":0},
+    {"index":36,"name":"camera_detection_valid","range":[0,1],"invalid":0},
+    {"index":37,"name":"camera_detection_age","units":"s","range":[0,0.2],"invalid":0.2}
+  ],
+  "bearing": "Detector bearing in base_link at acquisition + acquired odometry yaw - latest delivered odometry yaw",
+  "age": "Time since latest delivered successful detection source timestamp, clipped to 0.2 s",
+  "normalization": "Use the paired 38-dimensional VecNormalize",
+  "validity": {
+    "camera_live": "index 36 equals 1",
+    "fused_live": "index 28 equals 1 and index 29 below expiry",
+    "coasting": "index 28 equals 0 and index 29 below 0.55 s",
+    "association": "Raw current cluster association success is exposed separately in diagnostics"
+  }
+}

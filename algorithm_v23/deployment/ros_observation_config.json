@@ -1,0 +1,36 @@
+{
+  "version": "algorithm_v23_ros_observation_40d",
+  "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+  "camera_vfov_deg": 55.0,
+  "camera_intrinsics_status": "PENDING_REAL; provisional v11 simulation value",
+  "max_input_age_s": 2.0,
+  "camera_detector": {
+    "hsv_low": [90, 75, 40],
+    "hsv_high": [137, 255, 255],
+    "minimum_area_px": 4.0,
+    "status": "PENDING_REAL; copied from locked simulation detector, requires assembled-camera calibration"
+  },
+  "timestamp_contract": {
+    "uses_ros_header_stamp": true,
+    "future_data_rejected": true,
+    "zero_stamps_rejected": true,
+    "laser_zero_time_increment": "use shared header timestamp for all rays; mark timing degraded; do not fabricate per-ray time",
+    "cross_device_clock_alignment": "PENDING_REAL"
+  },
+  "observation": {
+    "shape": [40],
+    "field_contract": "hardware_v11/configs/observation_spec.json plus root deployment/observation_adapter.py",
+    "normalization": "embedded frozen VecNormalize observation statistics in the selected TorchScript actor",
+    "privileged_state": false
+  },
+  "pending_real": [
+    "camera optical intrinsics, distortion and image timestamp provenance",
+    "camera to base and gimbal joint extrinsic calibration",
+    "servo actual position feedback is absent from the reviewed official topics; response model remains command-estimated",
+    "MS200k installed-frame transform, beam timing and actual LaserScan time_increment semantics",
+    "laser/camera/odom/imu clock offset and end-to-end transport latency",
+    "target color threshold, marker apparent extent and camera detector precision/recall",
+    "wheel odometry scale, gyro bias, motor response and measured braking"
+  ]
+}
+

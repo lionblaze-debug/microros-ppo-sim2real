@@ -1,0 +1,569 @@
+{
+  "CAD envelope": {
+    "official": null,
+    "original_sim": [
+      199.6,
+      153,
+      124.2
+    ],
+    "new_sim": [
+      199.6,
+      153,
+      124.2
+    ],
+    "units": "mm",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "links and STL bounds",
+    "category": "DERIVED",
+    "needs_hardware_calibration": true,
+    "notes": "Neutral geometry, not assembled measurements"
+  },
+  "CAD mass sum": {
+    "official": null,
+    "original_sim": 0.35548,
+    "new_sim": 0.35548,
+    "units": "kg",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "inertials on 9 links",
+    "category": "DERIVED",
+    "needs_hardware_calibration": true,
+    "notes": "Weigh secured robot with battery; identify COM and inertia"
+  },
+  "tire diameter": {
+    "official": null,
+    "original_sim": 48,
+    "new_sim": 48,
+    "units": "mm",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.h",
+    "locator": "line 16 and STL bounds",
+    "category": "DERIVED",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "geometric track/wheelbase": {
+    "official": null,
+    "original_sim": [
+      135,
+      95
+    ],
+    "new_sim": [
+      135,
+      95
+    ],
+    "units": "mm",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "four wheel joint origins, lines 84–257",
+    "category": "DERIVED",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "wheel rotation axes": {
+    "official": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "original_sim": "per URDF",
+    "new_sim": "unchanged",
+    "units": "unit axis",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "lines 97,150,203,256",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": false,
+    "notes": ""
+  },
+  "ROBOT_APB": {
+    "official": 0.115,
+    "original_sim": 0.115,
+    "new_sim": 0.115,
+    "units": "m",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\car_motion\\car_motion.h",
+    "locator": "line 17",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": "Kinematic half coefficient, not half of geometric track"
+  },
+  "encoder": {
+    "official": 1040,
+    "original_sim": 1040,
+    "new_sim": 1040,
+    "units": "counts/output rev",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.h",
+    "locator": "line 14",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": "310 motor PDF p3: Hall 13 ppr ×20 reduction ×4 quadrature"
+  },
+  "drive firmware wheel speed clamp": {
+    "official": 1.0,
+    "original_sim": 0.576,
+    "new_sim": 0.576,
+    "units": "m/s",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.h",
+    "locator": "line 20",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": "Inherited simulation wheel limit .024 m ×24 rad/s; no extrapolation to loaded vehicle"
+  },
+  "drive stroke": {
+    "official": null,
+    "original_sim": [
+      0.48,
+      3.0
+    ],
+    "new_sim": [
+      0.48,
+      3.0
+    ],
+    "units": "m/s,rad/s",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.h",
+    "locator": "line 20, individual motor clamp only",
+    "category": "ASSUMED",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "wheel PID": {
+    "official": [
+      1.0,
+      0.2,
+      0.2
+    ],
+    "original_sim": "MuJoCo velocity servo",
+    "new_sim": [
+      1.0,
+      0.2,
+      0.2
+    ],
+    "units": "PWM ticks/count domain",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.c",
+    "locator": "lines 55–93",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "wheel PID and encoder refresh": {
+    "official": 100,
+    "original_sim": "velocity servo at 200 Hz",
+    "new_sim": 100,
+    "units": "Hz",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.h",
+    "locator": "lines 14–20",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "PWM base, dead compensation, duty limit": {
+    "official": [
+      25000,
+      200,
+      400
+    ],
+    "original_sim": null,
+    "new_sim": [
+      25000,
+      200,
+      400
+    ],
+    "units": "Hz,ticks,ticks",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\pwm_motor\\pwm_motor.h",
+    "locator": "lines 27–43",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": "PWM is averaged in simulator"
+  },
+  "virtual motor plant": {
+    "official": null,
+    "original_sim": "velocity actuator",
+    "new_sim": {
+      "hz": 100,
+      "counts_per_rev": 1040,
+      "circumference_m": 0.1508,
+      "kp": 1.0,
+      "ki": 0.2,
+      "kd": 0.2,
+      "pwm_ticks": 400,
+      "dead_ticks": 200,
+      "pwm_hz": 25000,
+      "torque_limit_nm": 0.12,
+      "tau_s": 0.032,
+      "back_emf_nm_per_rad_s": 0.0008,
+      "inertia_viscous_nm_per_rad_s": 0.00016
+    },
+    "units": "mixed",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\esp32_samples\\car_motion\\components\\motor\\motor.c",
+    "locator": "lines 67–71 stop at PWM",
+    "category": "ASSUMED",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "gimbal joints": {
+    "official": "jq1, jq2",
+    "original_sim": "fixed",
+    "new_sim": "two position actuators",
+    "units": "axis",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "lines 405–474",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "servo topic and message": {
+    "official": [
+      "servo_s1",
+      "servo_s2",
+      "Int32"
+    ],
+    "original_sim": null,
+    "new_sim": "same offline contract",
+    "units": "ROS2",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples\\servo_subscriber\\main\\main.c",
+    "locator": "lines 57–72,123–132",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "servo PWM and limits": {
+    "official": [
+      50,
+      500,
+      2500,
+      [
+        -90,
+        90
+      ],
+      [
+        -90,
+        20
+      ]
+    ],
+    "original_sim": null,
+    "new_sim": [
+      50,
+      500,
+      2500,
+      [
+        -90,
+        90
+      ],
+      [
+        -90,
+        20
+      ]
+    ],
+    "units": "Hz,µs,µs,deg,deg",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples\\servo_subscriber\\components\\servo\\servo.h",
+    "locator": "lines 14–33",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "servo neutral assembly and response": {
+    "official": [
+      0,
+      -60
+    ],
+    "original_sim": "fixed",
+    "new_sim": {
+      "hz": 50,
+      "pwm_pulse_us": [
+        500,
+        2500
+      ],
+      "zero_cmd_deg": [
+        0,
+        -60
+      ],
+      "command_limits_deg": [
+        [
+          -90,
+          90
+        ],
+        [
+          -90,
+          20
+        ]
+      ],
+      "sim_travel_deg": [
+        [
+          -90,
+          90
+        ],
+        [
+          -60,
+          30
+        ]
+      ],
+      "cmd_to_joint_sign": [
+        1,
+        -1
+      ],
+      "speed_deg_s": 125,
+      "tau_s": 0.09,
+      "estimated_tau_s": 0.105,
+      "deadband_deg": 0.6,
+      "backlash_deg": 0.8,
+      "delay_s": 0.035,
+      "kp_deg_per_normalized_pixel": 45,
+      "kd_deg_per_normalized_pixel_per_s": 0.4,
+      "scan_deg": 53,
+      "scan_period_s": 3.0
+    },
+    "units": "mixed",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples\\servo_subscriber\\components\\servo\\servo.h",
+    "locator": "lines 27–33 give commands at startup",
+    "category": "ASSUMED",
+    "needs_hardware_calibration": true,
+    "notes": "Release neutral transform, sign and safe hard travel are independent from command limits"
+  },
+  "camera transport": {
+    "official": "CompressedImage /espRos/esp32camera",
+    "original_sim": null,
+    "new_sim": "simulated delayed RGB/HSV path",
+    "units": "ROS2",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboom_esp32ai_car/yahboom_esp32ai_car/mono_Tracker.py",
+    "locator": "lines 19–20,60–76,161–182",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": "640×480 center in tracker is an algorithm assumption, not stream calibration"
+  },
+  "camera acquisition, geometry and latency": {
+    "official": null,
+    "original_sim": [
+      20,
+      78,
+      55
+    ],
+    "new_sim": {
+      "hz": 15,
+      "width": 320,
+      "height": 206,
+      "vfov_deg": 55,
+      "range": 3.5,
+      "angle_sigma": 0.009,
+      "transport_s": 0.045,
+      "process_s": 0.018,
+      "jitter_s": 0.006,
+      "drop": 0.03,
+      "hsv_low": [
+        90,
+        75,
+        40
+      ],
+      "hsv_high": [
+        137,
+        255,
+        255
+      ]
+    },
+    "units": "Hz,deg,px,seconds",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboom_esp32ai_car/yahboom_esp32ai_car/mono_Tracker.py",
+    "locator": "lines 76,163 only",
+    "category": "ASSUMED",
+    "needs_hardware_calibration": true,
+    "notes": "Sensor part number, actual FPS, distortion and processing delays not verified"
+  },
+  "laser device": {
+    "official": "MS200k, dToF single-line",
+    "original_sim": "generic MS200",
+    "new_sim": "MS200k configuration",
+    "units": "model",
+    "source": "D:\\MicroROS Robot\\22.硬件相关资料\\MS200激光雷达\\奥锐达MS200k dToF单线激光雷达用户手册A1.pdf",
+    "locator": "p5",
+    "category": "OFFICIAL_NOMINAL",
+    "needs_hardware_calibration": true,
+    "notes": "MS200e A0 also exists locally: D:\\MicroROS Robot\\1.产品简介\\3.雷达简介\\MS200e_dToF激光雷达用户手册A0_20230313.pdf; fitted suffix remains a label check"
+  },
+  "laser angle and timing": {
+    "official": [
+      360,
+      4500,
+      [
+        7,
+        15
+      ],
+      10,
+      0.8
+    ],
+    "original_sim": [
+      360,
+      450,
+      10,
+      "instant per frame"
+    ],
+    "new_sim": [
+      360,
+      4500,
+      [
+        7,
+        15
+      ],
+      10,
+      0.8
+    ],
+    "units": "deg,points/s,Hz,Hz,deg at 10 Hz",
+    "source": "D:\\MicroROS Robot\\22.硬件相关资料\\MS200激光雷达\\奥锐达MS200k dToF单线激光雷达用户手册A1.pdf",
+    "locator": "p5, pp9–10",
+    "category": "OFFICIAL_NOMINAL",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "laser range, accuracy and precision": {
+    "official": [
+      [
+        0.03,
+        12
+      ],
+      [
+        0.01,
+        0.02
+      ],
+      [
+        0.02,
+        0.03
+      ],
+      [
+        0.002,
+        0.01
+      ],
+      [
+        0.005,
+        0.015
+      ]
+    ],
+    "original_sim": "0.03–12 m; sigma .01",
+    "new_sim": "1 mm output, sigma 0.002/0.010, explicit zero initial bias",
+    "units": "m",
+    "source": "D:\\MicroROS Robot\\22.硬件相关资料\\MS200激光雷达\\奥锐达MS200k dToF单线激光雷达用户手册A1.pdf",
+    "locator": "p5, p10",
+    "category": "OFFICIAL_NOMINAL",
+    "needs_hardware_calibration": true,
+    "notes": "Accuracy band and 1σ precision kept separate; 90% reflectance spec"
+  },
+  "laser elevation, zero and wavelength": {
+    "official": [
+      [
+        0.5,
+        2
+      ],
+      [
+        -2,
+        2
+      ],
+      [
+        895,
+        915
+      ]
+    ],
+    "original_sim": [
+      0,
+      0,
+      null
+    ],
+    "new_sim": [
+      1.25,
+      0,
+      "not modeled"
+    ],
+    "units": "degrees, degrees, nm",
+    "source": "D:\\MicroROS Robot\\22.硬件相关资料\\MS200激光雷达\\奥锐达MS200k dToF单线激光雷达用户手册A1.pdf",
+    "locator": "p5",
+    "category": "OFFICIAL_NOMINAL",
+    "needs_hardware_calibration": true,
+    "notes": "Elevation midpoint and zero choice are assumptions"
+  },
+  "laser emitter height": {
+    "official": null,
+    "original_sim": 0.12418,
+    "new_sim": 0.12418,
+    "units": "m nominal at rest",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "radar_Joint line 356 and CAD STL",
+    "category": "DERIVED",
+    "needs_hardware_calibration": true,
+    "notes": "URDF top reference used as estimated optical center; offsets configurable"
+  },
+  "laser ROS sample": {
+    "official": "360 bins, [-180,+180], .12–8, 90ms",
+    "original_sim": "fast instantaneous scan",
+    "new_sim": "explicit offline legacy adapter",
+    "units": "deg,m,ms",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples\\lidar_publisher\\main\\main.c",
+    "locator": "lines 63–143,182–188,239–250",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "IMU acquisition and ranges": {
+    "official": [
+      "ICM-42670-P",
+      400,
+      4,
+      2000
+    ],
+    "original_sim": "gyro+encoder 40 Hz",
+    "new_sim": [
+      "ICM-42670-P",
+      400,
+      4,
+      2000
+    ],
+    "units": "Hz,g,deg/s",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples\\imu_publisher\\components\\icm42670p\\icm42670p.c",
+    "locator": "lines 215–220,276–281,369",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "IMU/odom publication": {
+    "official": [
+      20,
+      20
+    ],
+    "original_sim": "40 Hz combined",
+    "new_sim": [
+      20,
+      20
+    ],
+    "units": "Hz",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\Samples\\microros_samples",
+    "locator": "imu_publisher/main/main.c:223; odom_publisher/main/main.c:291",
+    "category": "OFFICIAL_SOURCE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  },
+  "policy rate and physics dt": {
+    "official": null,
+    "original_sim": [
+      20,
+      0.005
+    ],
+    "new_sim": [
+      20,
+      0.002
+    ],
+    "units": "Hz,s",
+    "source": "D:\\MicroROS Robot\\18.程序源码汇总\\microROS_Robot-SRC\\ROS_Source_Code\\yahboomcar_ws\\带有wifi图传模块的功能包\\yahboomcar_ws.zip!/yahboomcar_ws/src/yahboomcar_description/urdf/MicroROS.urdf",
+    "locator": "simulation-only",
+    "category": "ASSUMED",
+    "needs_hardware_calibration": false,
+    "notes": ""
+  },
+  "assembly and blue car": {
+    "official": null,
+    "original_sim": "original target",
+    "new_sim": "original target",
+    "units": "mixed",
+    "source": "D:\\MicroROS Robot\\2.组装教程\\组装教程.pdf",
+    "locator": "p1–3, blue is separate",
+    "category": "TO_MEASURE",
+    "needs_hardware_calibration": true,
+    "notes": ""
+  }
+}

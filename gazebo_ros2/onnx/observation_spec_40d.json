@@ -1,0 +1,20 @@
+{
+  "id": "hardware-v1.1-40",
+  "shape": [40], "dtype": "float32",
+  "prefix_indices_0_to_33": {
+    "ordering": "See configs/observation_spec.json in project root",
+    "changes": "24 sectors come from completed, delivered, motion-compensated scans; target estimate uses rolling lidar and captured gimbal pose; measured velocity comes from arrived odom and IMU",
+    "validity": "fusion bit is independent from camera; age <0.55 s with invalid fusion denotes coasting"
+  },
+  "features": [
+    {"index":34,"name":"sin_camera_target_bearing","unit":"1","range":[-1,1],"invalid":0},
+    {"index":35,"name":"cos_camera_target_bearing","unit":"1","range":[-1,1],"invalid":0},
+    {"index":36,"name":"camera_bearing_valid","unit":"1","range":[0,1],"invalid":0},
+    {"index":37,"name":"camera_max_age_capped","unit":"s","range":[0,0.22],"invalid":0.22},
+    {"index":38,"name":"gimbal_pan_estimated","unit":"rad","range":[-3.141592654,3.141592654],"invalid":0},
+    {"index":39,"name":"gimbal_tilt_estimated","unit":"rad","range":[-3.141592654,3.141592654],"invalid":0}
+  ],
+  "bearing_frame": "current estimated base_link; re-expressed from world yaw of captured optical ray",
+  "data_sources": "timestamped scan, camera, IMU and odometry; command-only gimbal state estimator",
+  "normalization": "Fresh matching VecNormalize only; v1.0 34D and diagnostic v1.1 38D weights are incompatible"
+}

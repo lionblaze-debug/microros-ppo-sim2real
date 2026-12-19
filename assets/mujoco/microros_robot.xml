@@ -1,0 +1,70 @@
+<mujocoinclude>
+  <asset>
+    <mesh name="base_link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/base_link.STL" />
+    <mesh name="zq_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/zq_Link.STL" />
+    <mesh name="yq_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/yq_Link.STL" />
+    <mesh name="yh_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/yh_Link.STL" />
+    <mesh name="zh_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/zh_Link.STL" />
+    <mesh name="imu_Link" file="imu_Link.obj" />
+    <mesh name="radar_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/radar_Link.STL" />
+    <mesh name="jq1_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/jq1_Link.STL" />
+    <mesh name="jq2_Link" file="../official/yahboomcar_ws/src/yahboomcar_description/meshes/jq2_Link.STL" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.04525" euler="0 0 0">
+      <inertial pos="-0.00381870378009 -0.000532399212618 -0.00668209865414" mass="0.222555109690442" fullinertia="0.000160582675692647 0.000176217109527607 0.000302441932451338 -8.18530574494391E-07 -2.74575507729664E-06 1.64721285063183E-07" />
+      <geom type="mesh" mesh="base_link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".71 .095 .085 1" />
+      <freejoint name="red_root" />
+      <geom name="red_shell" type="box" pos="0.00194999948144 0 0.00423956662416" size="0.0825500041246 0.0665000006557 0.0387395657599" contype="2" conaffinity="1" group="1" rgba=".7 .1 .1 0" />
+      <body name="zq_Link" pos="0.0455 0.0675 -0.02125" euler="0 0 0">
+        <inertial pos="2.84786462871e-05 0.00150864010557 -6.41979491856e-06" mass="0.0141019725825625" fullinertia="2.6630099758609E-06 4.6848091087889E-06 2.66447797487454E-06 1.26357217848149E-10 3.48142402253186E-10 1.13495192666687E-11" />
+        <geom type="mesh" mesh="zq_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <geom name="zq_contact" type="cylinder" pos="0 0 0" size="0.024 0.0107499994338" contype="2" conaffinity="1" group="1" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".2 .2 .2 0" />
+        <joint name="zq" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="yq_Link" pos="0.0455 -0.0675 -0.02125" euler="0 0 0">
+        <inertial pos="2.46503405071e-05 -0.00150864013768 1.56400066805e-05" mass="0.0141019726622963" fullinertia="2.66339752604607E-06 4.68480910880912E-06 2.66409042506092E-06 -1.22792569566631E-10 -7.34799731138498E-10 -3.18889570074274E-11" />
+        <geom type="mesh" mesh="yq_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <geom name="yq_contact" type="cylinder" pos="0 0 0" size="0.024 0.0107499994338" contype="2" conaffinity="1" group="1" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".2 .2 .2 0" />
+        <joint name="yq" axis="0 -1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="yh_Link" pos="-0.0495 -0.0675 -0.02125" euler="0 0 0">
+        <inertial pos="-3.70764732487e-06 -0.00150864010086 -2.89569007898e-05" mass="0.0141019725703797" fullinertia="2.66453003257312E-06 4.68480910877904E-06 2.66295791816006E-06 5.38819271008195E-11 -2.05112988374728E-10 1.14855312609176E-10" />
+        <geom type="mesh" mesh="yh_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <geom name="yh_contact" type="cylinder" pos="0 0 0" size="0.024 0.0107499994338" contype="2" conaffinity="1" group="1" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".2 .2 .2 0" />
+        <joint name="yh" axis="0 -1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="zh_Link" pos="-0.0495 0.0675 -0.02125" euler="0 0 0">
+        <inertial pos="2.71005454374e-05 0.00150864011455 -1.08539409464e-05" mass="0.0141019726113614" fullinertia="2.66315588150881E-06 4.68480910884624E-06 2.66433206935428E-06 1.26558270834104E-10 5.60449660674614E-10 -8.82832301592923E-12" />
+        <geom type="mesh" mesh="zh_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <geom name="zh_contact" type="cylinder" pos="0 0 0" size="0.024 0.0107499994338" contype="2" conaffinity="1" group="1" quat="0.7071067812 0.7071067812 0 0" friction="0.8 0.005 0.0001" priority="1" rgba=".2 .2 .2 0" />
+        <joint name="zh" axis="0 1 0" damping="0.0001" armature="0.00001" />
+      </body>
+      <body name="imu_Link" pos="-0.002999 -0.0030001 0.031701" euler="0 0 0">
+        <inertial pos="-0.0316761324987 0.0013215978225 -0.000479349648168" mass="0.0132101454078263" fullinertia="2.09255982058915E-06 4.73790359695282E-06 6.79434472621533E-06 -1.5860144299643E-08 -3.27485068549135E-10 -2.29375131893769E-10" />
+        <geom type="mesh" mesh="imu_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <site name="imu" pos="0 0 0" size=".002" />
+      </body>
+      <body name="radar_Link" pos="0 0 0.0789335574684" euler="0 0 0">
+        <inertial pos="2.500280667e-05 9.89433680662e-05 -0.0175251744353" mass="0.0384696758414604" fullinertia="8.81880784590578E-06 1.44967275960782E-05 2.24335777017028E-05 -1.66165059019566E-07 -1.11024960466139E-07 -3.88415222298422E-08" />
+        <geom type="mesh" mesh="radar_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+        <site name="lidar" pos="0 0 0" size=".002" />
+      </body>
+      <body name="jq1_Link" pos="0.064 0 0.014" euler="0 0 0">
+        <inertial pos="0.011058543379 -0.00605208841064 0.0157818819526" mass="0.0115074341427154" fullinertia="1.61581689683415E-06 9.62368700578607E-07 1.35577194148353E-06 1.00926034806027E-09 -2.6905085628935E-07 7.36350494885753E-09" />
+        <geom type="mesh" mesh="jq1_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".71 .095 .085 1" />
+        <body name="jq2_Link" pos="0.016864 8.4892e-05 0.023959" euler="0 0 0">
+          <inertial pos="0.0135058163511 0.00085767148203 0.0028817740889" mass="0.0133313425901211" fullinertia="1.96303534926057E-06 1.5250310537691E-06 1.9926579435283E-06 3.68224074620386E-09 2.60821852145315E-07 5.421881574463E-09" />
+          <geom type="mesh" mesh="jq2_Link" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="2" rgba=".16 .17 .19 1" />
+          <site name="optics" pos=".027 0 .006" size=".002" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="zq" joint="zq" kv=".025" forcerange="-.12 .12" />
+    <velocity name="yq" joint="yq" kv=".025" forcerange="-.12 .12" />
+    <velocity name="yh" joint="yh" kv=".025" forcerange="-.12 .12" />
+    <velocity name="zh" joint="zh" kv=".025" forcerange="-.12 .12" />
+  </actuator>
+</mujocoinclude>

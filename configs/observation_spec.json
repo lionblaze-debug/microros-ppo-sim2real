@@ -1,0 +1,421 @@
+{
+  "version": "1.0",
+  "shape": [
+    34
+  ],
+  "dtype": "float32",
+  "frame": "base_link, x forward y left",
+  "sector_degrees": 15,
+  "sector_origin_degrees": -180,
+  "sector_intervals": "left-closed, right-open",
+  "features": [
+    {
+      "index": 0,
+      "name": "scan_sector_00",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 1,
+      "name": "scan_sector_01",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 2,
+      "name": "scan_sector_02",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 3,
+      "name": "scan_sector_03",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 4,
+      "name": "scan_sector_04",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 5,
+      "name": "scan_sector_05",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 6,
+      "name": "scan_sector_06",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 7,
+      "name": "scan_sector_07",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 8,
+      "name": "scan_sector_08",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 9,
+      "name": "scan_sector_09",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 10,
+      "name": "scan_sector_10",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 11,
+      "name": "scan_sector_11",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 12,
+      "name": "scan_sector_12",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 13,
+      "name": "scan_sector_13",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 14,
+      "name": "scan_sector_14",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 15,
+      "name": "scan_sector_15",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 16,
+      "name": "scan_sector_16",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 17,
+      "name": "scan_sector_17",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 18,
+      "name": "scan_sector_18",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 19,
+      "name": "scan_sector_19",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 20,
+      "name": "scan_sector_20",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 21,
+      "name": "scan_sector_21",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 22,
+      "name": "scan_sector_22",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 23,
+      "name": "scan_sector_23",
+      "unit": "m",
+      "range": [
+        0.0,
+        12.0
+      ],
+      "invalid": "12 m if no valid return",
+      "source": "LaserScan",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 24,
+      "name": "dx",
+      "unit": "m",
+      "range": [
+        -12.0,
+        12.0
+      ],
+      "invalid": "finite coasting then 0",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 25,
+      "name": "dy",
+      "unit": "m",
+      "range": [
+        -12.0,
+        12.0
+      ],
+      "invalid": "finite coasting then 0",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 26,
+      "name": "dvx",
+      "unit": "m/s",
+      "range": [
+        -40.0,
+        40.0
+      ],
+      "invalid": "finite coasting then 0",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 27,
+      "name": "dvy",
+      "unit": "m/s",
+      "range": [
+        -40.0,
+        40.0
+      ],
+      "invalid": "finite coasting then 0",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 28,
+      "name": "visible",
+      "unit": "bool",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "invalid": "0 on failure",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 29,
+      "name": "age",
+      "unit": "s",
+      "range": [
+        0.0,
+        0.550000011920929
+      ],
+      "invalid": "cap at 0.55 s",
+      "source": "camera + LaserScan + odom/imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 30,
+      "name": "v",
+      "unit": "m/s",
+      "range": [
+        -2.0,
+        2.0
+      ],
+      "invalid": "hold delayed value in sim, watchdog during deployment",
+      "source": "odom_raw",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 31,
+      "name": "omega",
+      "unit": "rad/s",
+      "range": [
+        -12.0,
+        12.0
+      ],
+      "invalid": "hold delayed value in sim, watchdog during deployment",
+      "source": "imu",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 32,
+      "name": "last_v_cmd",
+      "unit": "m/s",
+      "range": [
+        -0.47999998927116394,
+        0.47999998927116394
+      ],
+      "invalid": "0 at reset",
+      "source": "cmd_vel",
+      "normalization": "paired VecNormalize clip_obs=10"
+    },
+    {
+      "index": 33,
+      "name": "last_omega_cmd",
+      "unit": "rad/s",
+      "range": [
+        -3.0,
+        3.0
+      ],
+      "invalid": "0 at reset",
+      "source": "cmd_vel",
+      "normalization": "paired VecNormalize clip_obs=10"
+    }
+  ]
+}

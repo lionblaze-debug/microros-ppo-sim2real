@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroROS-PPO · Visual Pursuit → ONNX → ROS 2 Humble + Gazebo Classic</title>
+<meta name="description" content="A pure-PPO visual pursuit policy (40-D camera + 2-axis gimbal + LiDAR fusion) trained in MuJoCo, exported to ONNX, and validated closed-loop in ROS 2 Humble + Gazebo Classic 11 — 15/16 captures. Full Sim2Real playbook, screenshots and 305 checks.">
+<meta name="keywords" content="reinforcement learning, PPO, Sim2Real, ROS 2 Humble, Gazebo Classic, MuJoCo, ONNX, visual servoing, gimbal, LiDAR, sensor fusion, pursuit-evasion">
+<meta property="og:title" content="MicroROS-PPO · Visual Pursuit → ONNX → ROS 2 + Gazebo">
+<meta property="og:description" content="PPO with a 2-axis gimbal camera + 360° LiDAR, trained in MuJoCo, deployed closed-loop in ROS 2 Humble + Gazebo Classic 11. 15/16 captures, 305 checks, full Sim2Real playbook.">
+<meta property="og:image" content="images/overview_sequence.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#070d19; --panel:#0d1628; --panel-2:#111c33; --line:rgba(148,163,184,.16);
+    --text:#e6edf7; --muted:#93a4bd; --sky:#38bdf8; --green:#34d399; --amber:#fbbf24; --violet:#a78bfa;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 15% -10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(800px 480px at 95% 0%, rgba(167,139,250,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--sky); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+    background:rgba(7,13,25,.78); border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:60px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:var(--text)}
+  .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 14px var(--green)}
+  .nav{display:flex; gap:22px; font-size:14px}
+  .nav a{color:var(--muted)}
+  .nav a:hover{color:var(--text); text-decoration:none}
+
+  /* hero */
+  .hero{padding:64px 0 30px; text-align:center}
+  .eyebrow{display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--sky); border:1px solid rgba(56,189,248,.35); background:rgba(56,189,248,.08);
+    padding:4px 12px; border-radius:999px; margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,54px); line-height:1.12; margin:0 auto 18px; max-width:980px; letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,#7dd3fc,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lede{max-width:820px; margin:0 auto 26px; color:var(--muted); font-size:clamp(15px,1.6vw,18px)}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:26px}
+  .badge{font-size:12.5px; padding:4px 11px; border-radius:999px; border:1px solid var(--line);
+    background:rgba(148,163,184,.07); color:#cbd5e1; white-space:nowrap}
+  .badge.green{border-color:rgba(52,211,153,.4); color:#a7f3d0; background:rgba(52,211,153,.09)}
+  .badge.sky{border-color:rgba(56,189,248,.4); color:#bae6fd; background:rgba(56,189,248,.09)}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:42px}
+  .btn{display:inline-block; padding:10px 18px; border-radius:10px; font-weight:600; font-size:14.5px; border:1px solid var(--line); color:var(--text)}
+  .btn:hover{text-decoration:none; border-color:rgba(148,163,184,.4); background:rgba(148,163,184,.08)}
+  .btn.primary{background:linear-gradient(135deg,#0ea5e9,#10b981); border:0; color:#03111f}
+  .btn.primary:hover{filter:brightness(1.07); background:linear-gradient(135deg,#0ea5e9,#10b981)}
+
+  .hero-shot{margin:0 auto; max-width:1000px; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; background:#0a1120; box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .hero-shot img{display:block; width:100%; height:auto}
+  .caption{color:var(--muted); font-size:13px; padding:10px 16px; border-top:1px solid var(--line); background:rgba(13,22,40,.9)}
+
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:34px 0 10px}
+  .stat{background:linear-gradient(180deg,var(--panel),rgba(13,22,40,.6)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 16px; text-align:center}
+  .stat b{display:block; font-size:clamp(22px,2.6vw,32px); letter-spacing:-.02em; color:#f8fafc}
+  .stat span{display:block; margin-top:4px; font-size:12.5px; color:var(--muted)}
+
+  section{padding:58px 0}
+  .section-head{margin-bottom:26px; max-width:820px}
+  .kicker{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--green); margin-bottom:8px; font-weight:700}
+  h2{font-size:clamp(24px,3.2vw,36px); line-height:1.2; margin:0 0 10px; letter-spacing:-.015em}
+  .section-head p{color:var(--muted); margin:0; font-size:15.5px}
+
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel),rgba(13,22,40,.55)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px}
+  .card h3{margin:0 0 8px; font-size:17px}
+  .card .tag{display:inline-block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--sky); margin-bottom:8px}
+  .card p{margin:0 0 10px; color:var(--muted); font-size:14px}
+  .card ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px}
+  .card li{margin:4px 0}
+  .card li b{color:#dbe7f5; font-weight:600}
+
+  /* pipeline strip */
+  .pipeline{display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:8px}
+  .pnode{flex:1 1 150px; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .pnode small{display:block; color:var(--sky); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px}
+  .pnode b{display:block; font-size:14px; margin-bottom:3px}
+  .pnode span{color:var(--muted); font-size:12.5px; line-height:1.5}
+  .parrow{align-self:center; color:var(--muted); font-size:18px}
+
+  /* table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel)}
+  table{border-collapse:collapse; width:100%; min-width:680px; font-size:14px}
+  th,td{padding:12px 16px; text-align:left; border-bottom:1px solid var(--line)}
+  th{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td strong{color:#bbf7d0}
+  .muted{color:var(--muted)}
+
+  /* gallery */
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .shot{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#0a1120}
+  .shot img{display:block; width:100%; height:auto}
+  .shot .caption{border-top:1px solid var(--line)}
+  .shot.wide{grid-column:1 / -1}
+
+  /* pitfalls */
+  .pitfalls{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .pit{display:flex; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .pit .num{flex:0 0 34px; height:34px; border-radius:9px; display:grid; place-items:center;
+    background:rgba(251,191,36,.12); color:var(--amber); font-weight:700; border:1px solid rgba(251,191,36,.3)}
+  .pit h4{margin:0 0 4px; font-size:14.5px}
+  .pit p{margin:0; color:var(--muted); font-size:13.5px}
+  .pit p b{color:#dbe7f5; font-weight:600}
+
+  /* docs */
+  .docs{display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start}
+  .doc-list{display:grid; gap:10px}
+  .doc{display:flex; justify-content:space-between; gap:14px; align-items:center; padding:13px 16px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px}
+  .doc:hover{border-color:rgba(56,189,248,.45); text-decoration:none}
+  .doc b{display:block; color:var(--text); font-size:14.5px}
+  .doc span{display:block; color:var(--muted); font-size:12.5px}
+  .doc .go{color:var(--sky); font-size:13px; white-space:nowrap}
+  pre{margin:0; background:#08101f; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    overflow-x:auto; font-size:12.8px; line-height:1.7; color:#cbd5e1}
+  pre .c{color:#64748b}
+  pre .g{color:#86efac}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
+
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .pitfalls{grid-template-columns:1fr}
+    .docs{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> MicroROS-PPO</div>
+    <nav class="nav">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pitfalls">Pitfalls</a>
+      <a href="#docs">Docs</a>
+      <a href="https://github.com/lionblaze-debug/microros-ppo-sim2real">GitHub ↗</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">PPO · Visual Servo · Sim2Real · ROS 2 Humble · Gazebo Classic 11</div>
+  <h1>Visual pursuit trained in MuJoCo,<br><span class="grad">deployed closed-loop in ROS 2 + Gazebo.</span></h1>
+  <p class="lede">
+    A pure-PPO policy sees through a 320×206 camera on a <b>2-axis tracking gimbal</b> and a <b>450-ray rotating LiDAR</b>,
+    fuses them into a 40-D observation, is exported to ONNX with normalization baked in, and drives a four-wheel MicroROS robot
+    inside Gazebo Classic 11.10.2 — <b>15 captures in 16 consecutive episodes</b>, zero collisions, zero watchdog events.
+  </p>
+  <div class="badges">
+    <span class="badge sky">ROS 2 Humble</span>
+    <span class="badge">Gazebo Classic 11.10.2</span>
+    <span class="badge">MuJoCo 3.3.7</span>
+    <span class="badge">Stable-Baselines3 PPO 2.7.1</span>
+    <span class="badge">ONNX · 89.7 KB · opset 17</span>
+    <span class="badge green">15 / 16 closed-loop captures</span>
+    <span class="badge green">305 automated checks</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/lionblaze-debug/microros-ppo-sim2real">View on GitHub</a>
+    <a class="btn" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/gazebo_ros2/SIM2REAL_PLAYBOOK.md">Sim2Real Playbook</a>
+    <a class="btn" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/gazebo_ros2/README.md">Deployment Manual</a>
+  </div>
+
+  <figure class="hero-shot">
+    <img src="images/overview_sequence.png" alt="Closed-loop Gazebo pursuit: four moments of one episode">
+    <figcaption class="caption">
+      One real closed-loop episode in Gazebo Classic 11 (overhead camera, 1024×1024 @ 15 Hz, captured live in an Ubuntu 22.04 VM):
+      1.44 m → 0.88 m → 0.45 m → 0.31 m. The policy brakes inside the 0.20–0.34 m capture band and holds for 0.30 s → <code>capture</code>.
+    </figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><b>15 / 16</b><span>closed-loop captures in Gazebo (2 × 8 auto-reset episodes)</span></div>
+    <div class="stat"><b>5.96e-7</b><span>ONNX vs PyTorch max absolute error (512 random raw observations)</span></div>
+    <div class="stat"><b>305</b><span>automated checks: 69 core unit + 236 asset/config</span></div>
+    <div class="stat"><b>794,624</b><span>PPO environment steps · 40-D obs → 2-D action · 20 Hz</span></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2>Vision gives identity and bearing. LiDAR gives range. The gimbal says where to look.</h2>
+      <p>The policy never sees pixels. It learns from a 40-D sensor-fusion vector produced by a sensor-level hardware-in-the-loop
+        MuJoCo environment, then the same vector is rebuilt from ROS 2 topics in Gazebo.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Eyes · Camera + Gimbal</span>
+        <h3>Blue marker → 50 Hz visual servo</h3>
+        <p>Only the 0.09×0.10×0.07 m marker is detected; normalized bbox-centre error drives a PD gimbal controller
+          (kp = 45°/px, 35 ms delay, deadband, backlash, 125°/s limit, ±53° search scan after 0.35 s without detection).</p>
+        <ul>
+          <li><b>obs[34:35]</b> sin/cos bearing, re-expressed at observation time</li>
+          <li><b>obs[36:37]</b> camera valid + age (≤ 0.22 s)</li>
+          <li><b>obs[38:40]</b> gimbal pan/tilt estimate</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Range · LiDAR + Fusion</span>
+        <h3>Deskewed point clusters × camera scale</h3>
+        <p>A 450-ray 360° LiDAR (10 Hz) with per-point timestamps is deskewed and clustered. The camera supplies bearing and an
+          apparent-size depth prior; candidates must agree on bearing and depth.</p>
+        <ul>
+          <li><b>obs[0:24]</b> 24 sector minimum distances → obstacle avoidance</li>
+          <li><b>obs[24:28]</b> target dx, dy, dvx, dvy in base frame</li>
+          <li><b>obs[28:30]</b> visible flag + track age (≤ 0.55 s)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Contract · Train → Deploy</span>
+        <h3>Same numbers on both sides</h3>
+        <p>Actions: <code>v = 0.48·a0</code>, <code>ω = 3.0·a1</code> → joint saturation 0.576 → 1-tick delay → motor model
+          (65 / 95 rad/s², τ = 65 ms) → wheel joints. Normalization is baked into the ONNX graph.</p>
+        <ul>
+          <li>Gimbal controller max per-tick difference <b>0.0</b></li>
+          <li>Camera-chain geometry max difference <b>0.0</b></li>
+          <li>Episode rule: exact OBB-SAT contact test, 20–34 cm band, 0.30 s hold</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pipeline" style="margin-top:22px">
+      <div class="pnode"><small>Train</small><b>MuJoCo HardwareEnv</b><span>camera 15 Hz · gimbal 50 Hz · LiDAR 10 Hz · latencies, noise, drops</span></div>
+      <div class="parrow">→</div>
+      <div class="pnode"><small>Policy</small><b>PPO MLP 40-128-128-2</b><span>curriculum L0–L7 · 794,624 steps · pure PPO, no teacher, no CNN</span></div>
+      <div class="parrow">→</div>
+      <div class="pnode"><small>Export</small><b>actor40.onnx</b><span>89,738 B · opset 17 · max abs error 5.96e-7 · CPU 0.02 ms</span></div>
+      <div class="parrow">→</div>
+      <div class="pnode"><small>Deploy</small><b>ROS 2 Humble + Gazebo Classic 11</b><span>core.py + rclpy node + C++ joint-velocity plugin</span></div>
+      <div class="parrow">→</div>
+      <div class="pnode"><small>Validate</small><b>15 / 16 captures</b><span>0 collisions · 1 timeout · fixed-gimbal A/B reproduces contact</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Closed-loop results</div>
+      <h2>Two batches of 8 consecutive episodes in Gazebo Classic 11.10.2</h2>
+      <p>Same build, same initial pose, automatic <code>/reset_world</code> between episodes. A fixed-camera A/B control
+        reproduces the old failure mode, confirming the physical gimbal is what closes the gap.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Run</th><th>Capture</th><th>Target contact</th><th>Timeout</th><th>Capture distance (m)</th><th>Capture time (s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Batch 1 · 8 episodes</td><td><strong>8</strong></td><td>0</td><td>0</td><td>0.235 / 0.260 / 0.283 / 0.297 / 0.300 / 0.305 / 0.308 / 0.313</td><td>3.75–4.15 <span class="muted">(one 14.05)</span></td></tr>
+          <tr><td>Batch 2 · 8 episodes</td><td><strong>7</strong></td><td>0</td><td>1 <span class="muted">(hover at 0.25–0.28 m)</span></td><td>0.225 / 0.266 / 0.287 / 0.296 / 0.296 / 0.304 / 0.307</td><td>3.75–4.70</td></tr>
+          <tr><td>A/B control · <code>gimbal_mode:=fixed</code></td><td>0</td><td>1 <span class="muted">(0.186 m, 3.45 s)</span></td><td>0</td><td>—</td><td>—</td></tr>
+          <tr><td class="muted">MuJoCo training, L6 static target, 128 episodes</td><td class="muted">100</td><td class="muted">—</td><td class="muted">14 <span>(+14 collisions)</span></td><td class="muted">~0.25–0.30</td><td class="muted">~3.7–4.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Captured live in the VM</div>
+      <h2>What the robot sees, and what the telemetry says</h2>
+      <p>Every image was captured inside Ubuntu 22.04 + ROS 2 Humble + Gazebo Classic 11.10.2 (software rendering), synchronized
+        with <code>/micro_ros_ppo/status</code> and the 40-D observation.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="images/onboard_vision.png" alt="Onboard camera detection sequence">
+        <figcaption class="caption">Onboard camera 320×206 (2× upscaled): HSV detects only the blue marker. At 0.31 m the target leaves the frame, camera becomes invalid, and fusion + history finish the last 0.30 s hold.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/gimbal_trace.png" alt="Closed-loop telemetry and gimbal tracking">
+        <figcaption class="caption">Live telemetry of one episode: distance enters the capture band, <code>hold</code> reaches 0.30 s, gimbal pan/tilt estimates follow the mechanical joints, actions saturate.</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <img src="images/gazebo_gui.png" alt="Gazebo Classic 11 GUI running in the VM">
+        <figcaption class="caption">Gazebo Classic 11 GUI on the VM desktop: 4.86 m walled arena, three box-pillar obstacles, red MicroROS car with gimbal camera, static blue target.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Sim2Real field notes</div>
+      <h2>Five pitfalls that looked like “the model is broken”</h2>
+      <p>None of them was the model. All five were mismatches between training and deployment — and each is now locked by a test.</p>
+    </div>
+    <div class="pitfalls">
+      <div class="pit"><div class="num">1</div><div><h4>Spinning in place at high speed</h4><p><b>Cause:</b> <code>contact_max_correcting_vel=10</code> is treated by Gazebo 11 / ODE as a rigid-body angular velocity cap. <b>Fix:</b> set <code>100.0</code> and assert it in tests.</p></div></div>
+      <div class="pit"><div class="num">2</div><div><h4>Spins “searching”, target block all zeros</h4><p><b>Cause:</b> missing <code>GAZEBO_RESOURCE_PATH</code> → OGRE fails → <code>CameraSensor</code> is never created. <b>Fix:</b> launch injects the path; <code>camera_alive()</code> gates inference; camera joins the watchdog.</p></div></div>
+      <div class="pit"><div class="num">3</div><div><h4>Stops at 0.17 m touching the target</h4><p><b>Cause:</b> training used a 2-axis tracking gimbal (<code>obs[38:40]</code> moves); the Gazebo model had a fixed camera with zeros. <b>Fix:</b> physical pan/tilt joints + <code>GimbalModel</code> + <code>CameraChain</code>.</p></div></div>
+      <div class="pit"><div class="num">4</div><div><h4>Gimbal tilt never follows</h4><p><b>Cause:</b> blue shell and marker merged into one HSV blob 2.7 cm too low. <b>Fix:</b> shell visual → neutral grey (collision unchanged), only the marker stays in the HSV band.</p></div></div>
+      <div class="pit"><div class="num">5</div><div><h4>Consecutive episodes get worse</h4><p><b>Cause:</b> <code>/reset_world</code> does not reset hinge joints; zeroed idle velocity reference kicks the first tick. <b>Fix:</b> stow gimbal → delayed reset → re-seed from measured joints; idle reference follows measured angle.</p></div></div>
+      <div class="pit"><div class="num">★</div><div><h4>The takeaway</h4><p><b>Order of debugging:</b> topics &amp; rates → open-loop actuators → compare the 40-D observation dimension by dimension → MuJoCo control experiment. That beats guessing inside Gazebo every time.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Read &amp; reproduce</div>
+      <h2>Playbook, manual, specs — everything is in the repository</h2>
+      <p>Tests and ONNX parity run on plain Python (no ROS 2 or Gazebo needed); the closed loop runs on Ubuntu 22.04 with ROS 2 Humble.</p>
+    </div>
+    <div class="docs">
+      <div class="doc-list">
+        <a class="doc" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/gazebo_ros2/SIM2REAL_PLAYBOOK.md">
+          <span><b>Sim2Real Playbook</b><span>Visual RL training pipeline · 40-D contract · five pitfalls · 9-stage process · lessons</span></span><span class="go">Read →</span>
+        </a>
+        <a class="doc" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/gazebo_ros2/README.md">
+          <span><b>Deployment Manual</b><span>ONNX export · Linux setup · asset generation · open-loop tests · closed-loop run · troubleshooting</span></span><span class="go">Read →</span>
+        </a>
+        <a class="doc" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/gazebo_ros2/onnx/observation_spec_40d.json">
+          <span><b>40-D Observation &amp; 2-D Action Specs</b><span>Machine-readable JSON: fields, ranges, normalization, manifest</span></span><span class="go">Open →</span>
+        </a>
+        <a class="doc" href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/results/ROOT_CAUSE_DIAGNOSIS.md">
+          <span><b>Results &amp; Diagnostics</b><span>L6 baseline 128-episode diagnosis and PPO A/B comparison</span></span><span class="go">Open →</span>
+        </a>
+      </div>
+      <div>
+<pre><span class="c"># Closed loop: 8 consecutive episodes in Gazebo Classic</span>
+source /opt/ros/humble/setup.bash
+source ~/microros_ppo_gz/ros2_ws/install/setup.bash
+ros2 launch microros_ppo_gz pursuit.launch.py \
+     auto_reset:=true max_episodes:=8
+
+<span class="c"># Old fixed-camera baseline (A/B control)</span>
+ros2 launch microros_ppo_gz pursuit.launch.py \
+     max_episodes:=1 gimbal_mode:=fixed
+
+<span class="c"># Tests + ONNX parity (plain Python, no ROS needed)</span>
+python3 gazebo_ros2/tests/test_core.py            <span class="g"># 69 checks</span>
+python3 gazebo_ros2/tests/test_classic_assets.py  <span class="g"># 236 checks</span>
+python3 gazebo_ros2/onnx/verify_onnx.py \
+     --model gazebo_ros2/onnx/actor40.onnx \
+     --vectors gazebo_ros2/onnx/parity_vectors.npz \
+     --report /tmp/parity.json</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>MIT © 2026 lionblaze-debug · MicroROS-PPO visual pursuit</div>
+    <div>
+      <a href="https://github.com/lionblaze-debug/microros-ppo-sim2real">GitHub</a> ·
+      <a href="https://github.com/lionblaze-debug/microros-ppo-sim2real/releases">Releases</a> ·
+      <a href="https://github.com/lionblaze-debug/microros-ppo-sim2real/blob/main/CITATION.cff">Citation</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

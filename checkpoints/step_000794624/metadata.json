@@ -1,0 +1,534 @@
+{
+  "algorithm_version": "project_autonomy",
+  "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+  "obs_dim": 40,
+  "action_dim": 2,
+  "control_hz": 20,
+  "stage": 6,
+  "passed_stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "progression_stages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "worker_stages": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "global_step": 794624,
+  "obstacle_shape_policy": "square_prism_v2.7",
+  "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+  "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+  "use_sde": false,
+  "sde_sample_freq": -1,
+  "exploration_fork": null,
+  "additional_interactions": 532480,
+  "source_info": {
+    "source_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v31_20261201_L6_static_target_s2433603\\checkpoints\\step_000729088",
+    "source_model_sha256": "ed6b61c0c9ef246e13576986d3359b1186590f5f468030121ec4c22bdd0aedb4",
+    "source_vecnormalize_sha256": "399a897723cb02e73d69c62d74bb2474cc0d3374a61f335fa902fd01912c18c1",
+    "source_optimizer_sha256": "7ebc46f9fb2221a10321d99065fe6ad5a6a045e71e280a2459a59df9c08078fe",
+    "optimizer_restored_exact": true,
+    "rng_worker_states_restored": 4,
+    "learning_rate_override": null,
+    "gamma_before": 0.99,
+    "gamma_override": null,
+    "action_std_scale_applied_this_restore": 1.0,
+    "action_std_before_scale": [
+      0.6507160067558289,
+      0.8634745478630066
+    ],
+    "action_std_after_scale": [
+      0.6507160067558289,
+      0.8634745478630066
+    ],
+    "ent_coef_override": null,
+    "target_contact_penalty_scale": 1.0,
+    "capture_hold_potential_scale": 0.0,
+    "capture_hold_potential_gamma": 0.99,
+    "capture_valid_step_reward_rate": 0.0,
+    "gae_lambda_override": null,
+    "l3_warmup_worker": -1,
+    "l3_warmup_speed_scale": null,
+    "l3_hard_profile": "dynamic_braking",
+    "capture_band_risk_cost_coef": 0.0,
+    "l3_capture_terminal_reward_scale": 1.0,
+    "reference_kl_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+    "reference_kl_checkpoint_sha256": "e00f82e4b340c0cecdbe3c8ab2c18d41bf734d21cb8567bdeef80788d3432626",
+    "reference_kl_coef": 0.2,
+    "environment_state": "reset at rollout boundary; MuJoCo state not serialized",
+    "stale_instance_train_method_removed": false,
+    "branch_initial_action_std_scale": 1.0,
+    "target_kl_override": null
+  },
+  "optimizer_restored": true,
+  "vecnormalize_saved": true,
+  "l3_warmup_worker": -1,
+  "l3_warmup_speed_scale": null,
+  "l3_hard_profile": "dynamic_braking",
+  "capture_band_risk_cost_coef": 0.0,
+  "l4_ttc_risk_cost_coef": 0.0,
+  "reference_kl_checkpoint": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L3\\L3_A_standard_continue32k_from253952\\checkpoints\\step_000262144",
+  "reference_kl_checkpoint_sha256": "e00f82e4b340c0cecdbe3c8ab2c18d41bf734d21cb8567bdeef80788d3432626",
+  "reference_kl_coef": 0.2,
+  "action_distribution": "unbounded_diagonal_gaussian_with_env_clipping",
+  "initial_action_std_scale": 1.0,
+  "action_std_current": [
+    0.6409935355186462,
+    0.8515939712524414
+  ],
+  "ppo_metrics": {
+    "train/learning_rate": 0.0003,
+    "train/entropy_loss": -2.2356932926923037,
+    "train/policy_gradient_loss": -0.02293316070790752,
+    "train/value_loss": 0.15808454892248847,
+    "train/approx_kl": 0.010015787556767464,
+    "train/clip_fraction": 0.11859130859375,
+    "train/loss": 0.017677031457424164,
+    "train/explained_variance": 0.9420198798179626,
+    "train/std": 0.7462937235832214,
+    "train/reference_kl": 0.05531967815477401,
+    "train/reference_kl_coef": 0.2,
+    "train/action_mean_bound_penalty": 0.0,
+    "train/action_mean_out_of_bounds_fraction": 0.0,
+    "train/action_mean_penalty_coef": 0.0,
+    "train/auxiliary_prediction_loss": 0.0,
+    "train/auxiliary_coef": 0.0,
+    "train/n_updates": 3104.0,
+    "train/clip_range": 0.2
+  },
+  "rollout_audit_path": "rollout_audit.json",
+  "evaluations": {
+    "0": {
+      "summary": {
+        "stage": 0,
+        "episodes": 8,
+        "outcomes": {
+          "capture": 8
+        },
+        "captures": 8,
+        "collisions": 0,
+        "timeouts": 0,
+        "capture_rate": 1.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.7527392806122191,
+        "camera_valid_fraction": 0.9713989533011271,
+        "mean_min_distance_m": 0.27633455684879216,
+        "mean_actual_speed_mps": 0.22804144447817043,
+        "mean_radial_closing_mps": 0.18464208845776808,
+        "stopped_fraction": 0.08638126643748832,
+        "action_clip_fraction": 0.8089274680841397,
+        "action_clip_fraction_by_dimension": [
+          0.4256238925991549,
+          0.6529490494651664
+        ],
+        "actor_mean_saturation_fraction": 0.8089274680841397,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.4256238925991549,
+          0.6529490494651664
+        ],
+        "capture_rate_wilson_95": [
+          0.6755924351161198,
+          1
+        ],
+        "collision_rate_wilson_95": [
+          0,
+          0.3244075648838801
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L0_step000794624_n8.json"
+    },
+    "1": {
+      "summary": {
+        "stage": 1,
+        "episodes": 8,
+        "outcomes": {
+          "capture": 8
+        },
+        "captures": 8,
+        "collisions": 0,
+        "timeouts": 0,
+        "capture_rate": 1.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.6981691794808169,
+        "camera_valid_fraction": 0.9709374633133484,
+        "mean_min_distance_m": 0.2854333193027888,
+        "mean_actual_speed_mps": 0.30976717994664293,
+        "mean_radial_closing_mps": 0.27809557645116445,
+        "stopped_fraction": 0.034325529470249964,
+        "action_clip_fraction": 0.6645002754722402,
+        "action_clip_fraction_by_dimension": [
+          0.519486131756979,
+          0.23786841354215643
+        ],
+        "actor_mean_saturation_fraction": 0.6645002754722402,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.519486131756979,
+          0.23786841354215643
+        ],
+        "capture_rate_wilson_95": [
+          0.6755924351161198,
+          1
+        ],
+        "collision_rate_wilson_95": [
+          0,
+          0.3244075648838801
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L1_step000794624_n8.json"
+    },
+    "2": {
+      "summary": {
+        "stage": 2,
+        "episodes": 8,
+        "outcomes": {
+          "capture": 7,
+          "red_collision": 1
+        },
+        "captures": 7,
+        "collisions": 1,
+        "timeouts": 0,
+        "capture_rate": 0.875,
+        "collision_rate": 0.125,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.4166534462351155,
+        "camera_valid_fraction": 0.842408115588593,
+        "mean_min_distance_m": 0.3553974635375532,
+        "mean_actual_speed_mps": 0.33151139459448276,
+        "mean_radial_closing_mps": 0.25405016137274644,
+        "stopped_fraction": 0.03285887829028254,
+        "action_clip_fraction": 0.5962763705385907,
+        "action_clip_fraction_by_dimension": [
+          0.5073843143069765,
+          0.14516307487237629
+        ],
+        "actor_mean_saturation_fraction": 0.5962763705385907,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.5073843143069765,
+          0.14516307487237629
+        ],
+        "capture_rate_wilson_95": [
+          0.5291118177871466,
+          0.9775825085499432
+        ],
+        "collision_rate_wilson_95": [
+          0.02241749145005667,
+          0.47088818221285345
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L2_step000794624_n8.json"
+    },
+    "3": {
+      "summary": {
+        "stage": 3,
+        "episodes": 8,
+        "outcomes": {
+          "target_contact": 1,
+          "capture": 7
+        },
+        "captures": 7,
+        "collisions": 1,
+        "timeouts": 0,
+        "capture_rate": 0.875,
+        "collision_rate": 0.125,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.5054837511308913,
+        "camera_valid_fraction": 0.8736050522110852,
+        "mean_min_distance_m": 0.2720870389983165,
+        "mean_actual_speed_mps": 0.3296752431244163,
+        "mean_radial_closing_mps": 0.284634755883308,
+        "stopped_fraction": 0.04792575831990523,
+        "action_clip_fraction": 0.7395345891929072,
+        "action_clip_fraction_by_dimension": [
+          0.5961869201818664,
+          0.24034677300186347
+        ],
+        "actor_mean_saturation_fraction": 0.7395345891929072,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.5961869201818664,
+          0.24034677300186347
+        ],
+        "capture_rate_wilson_95": [
+          0.5291118177871466,
+          0.9775825085499432
+        ],
+        "collision_rate_wilson_95": [
+          0.02241749145005667,
+          0.47088818221285345
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L3_step000794624_n8.json"
+    },
+    "4": {
+      "summary": {
+        "stage": 4,
+        "episodes": 8,
+        "outcomes": {
+          "capture": 5,
+          "target_contact": 3
+        },
+        "captures": 5,
+        "collisions": 3,
+        "timeouts": 0,
+        "capture_rate": 0.625,
+        "collision_rate": 0.375,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.3847128000578815,
+        "camera_valid_fraction": 0.6988309162824257,
+        "mean_min_distance_m": 0.23429861353235737,
+        "mean_actual_speed_mps": 0.32323311515741426,
+        "mean_radial_closing_mps": 0.3007475232190197,
+        "stopped_fraction": 0.030577371133679768,
+        "action_clip_fraction": 0.6531403025553111,
+        "action_clip_fraction_by_dimension": [
+          0.4946683744653257,
+          0.27269522221017384
+        ],
+        "actor_mean_saturation_fraction": 0.6531403025553111,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.4946683744653257,
+          0.27269522221017384
+        ],
+        "capture_rate_wilson_95": [
+          0.3057423946026274,
+          0.8631557141764026
+        ],
+        "collision_rate_wilson_95": [
+          0.13684428582359742,
+          0.6942576053973726
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L4_step000794624_n8.json"
+    },
+    "5": {
+      "summary": {
+        "stage": 5,
+        "episodes": 8,
+        "outcomes": {
+          "target_contact": 5,
+          "capture": 3
+        },
+        "captures": 3,
+        "collisions": 5,
+        "timeouts": 0,
+        "capture_rate": 0.375,
+        "collision_rate": 0.625,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.38775341425329607,
+        "camera_valid_fraction": 0.5965698123835209,
+        "mean_min_distance_m": 0.22022908478235342,
+        "mean_actual_speed_mps": 0.3007001423227747,
+        "mean_radial_closing_mps": 0.225440237744809,
+        "stopped_fraction": 0.026833168579365137,
+        "action_clip_fraction": 0.7091757323562806,
+        "action_clip_fraction_by_dimension": [
+          0.4623383210524088,
+          0.39992887446539793
+        ],
+        "actor_mean_saturation_fraction": 0.7091757323562806,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.4623383210524088,
+          0.39992887446539793
+        ],
+        "obstacle_metrics_v1": {
+          "target_contacts": 5,
+          "target_contact_rate": 0.625,
+          "obstacle_collisions": 0,
+          "boundary_collisions": 0,
+          "other_red_contacts": 0,
+          "collision_free_rate": 0.375,
+          "active_avoidance": {
+            "successes": 0,
+            "opportunities": 2,
+            "rate": 0.0
+          },
+          "consecutive_avoidance": {
+            "successes": 0,
+            "opportunities": 0,
+            "rate": null
+          },
+          "reacquisition": {
+            "successes": 0,
+            "opportunities": 0,
+            "rate": null
+          },
+          "mean_capture_time_s": 14.583333333333178,
+          "obstacle_collision_rate": 0.0,
+          "boundary_collision_rate": 0.0
+        },
+        "capture_rate_wilson_95": [
+          0.13684428582359742,
+          0.6942576053973726
+        ],
+        "collision_rate_wilson_95": [
+          0.3057423946026274,
+          0.8631557141764026
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L5_step000794624_n8.json"
+    },
+    "6": {
+      "summary": {
+        "stage": 6,
+        "episodes": 8,
+        "outcomes": {
+          "red_collision": 1,
+          "target_contact": 3,
+          "capture": 4
+        },
+        "captures": 4,
+        "collisions": 4,
+        "timeouts": 0,
+        "capture_rate": 0.5,
+        "collision_rate": 0.5,
+        "timeout_rate": 0.0,
+        "fusion_valid_fraction": 0.3980953127138909,
+        "camera_valid_fraction": 0.7551847487177062,
+        "mean_min_distance_m": 0.2910323140890986,
+        "mean_actual_speed_mps": 0.2680009517223418,
+        "mean_radial_closing_mps": 0.2928067717152621,
+        "stopped_fraction": 0.06262735325063086,
+        "action_clip_fraction": 0.7867221787397879,
+        "action_clip_fraction_by_dimension": [
+          0.523591142047777,
+          0.49813108080589963
+        ],
+        "actor_mean_saturation_fraction": 0.7867221787397879,
+        "actor_mean_saturation_fraction_by_dimension": [
+          0.523591142047777,
+          0.49813108080589963
+        ],
+        "obstacle_metrics_v1": {
+          "target_contacts": 3,
+          "target_contact_rate": 0.375,
+          "obstacle_collisions": 1,
+          "boundary_collisions": 0,
+          "other_red_contacts": 0,
+          "collision_free_rate": 0.5,
+          "active_avoidance": {
+            "successes": 0,
+            "opportunities": 4,
+            "rate": 0.0
+          },
+          "consecutive_avoidance": {
+            "successes": 0,
+            "opportunities": 0,
+            "rate": null
+          },
+          "reacquisition": {
+            "successes": 0,
+            "opportunities": 2,
+            "rate": 0.0
+          },
+          "mean_capture_time_s": 10.07500000000025,
+          "obstacle_collision_rate": 0.125,
+          "boundary_collision_rate": 0.0
+        },
+        "capture_rate_wilson_95": [
+          0.21521606221387762,
+          0.7847839377861223
+        ],
+        "collision_rate_wilson_95": [
+          0.21521606221387762,
+          0.7847839377861223
+        ]
+      },
+      "path": "D:\\codex\\MicroROS-PPO\\outputs\\project_autonomy\\training\\L6\\v32_20261201_L6_static_target_ft_from729088_s2433603\\evaluations\\L6_step000794624_n8.json"
+    }
+  },
+  "evaluation_completed": true,
+  "training_seed": 2433603,
+  "safety_shield": false,
+  "bc_used": false,
+  "teacher_used": false,
+  "actor_privileged_state": false,
+  "final_holdout_used": false,
+  "ppo_hyperparameters": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "n_steps": 512,
+    "batch_size": 128,
+    "n_epochs": 8,
+    "target_kl": null,
+    "reference_kl_coef": 0.2,
+    "action_mean_penalty_coef": 0.0,
+    "ent_coef": 0.006,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "training_reward_config": {
+    "base_reward": "original",
+    "target_contact_penalty_scale": 1.0,
+    "capture_hold_potential_scale": 0.0,
+    "capture_hold_potential_gamma": 0.99,
+    "collision_cost": 0.0,
+    "risk_reward": 0.0,
+    "l3_capture_terminal_reward_scale": 1.0,
+    "l6_search_clearance": {
+      "exploration_novelty_reward_per_cell": 0.0,
+      "exploration_cell_size_m": 0.3,
+      "exploration_bonus_cap_per_episode": 2.0,
+      "last_seen_progress_reward_per_m": 0.0,
+      "last_seen_guidance_ttl_s": 1.2,
+      "geometric_obstacle_cost_per_step": 0.0,
+      "geometric_clearance_margin_m": 0.16,
+      "in_place_spin_cost_per_step": 0.0,
+      "spin_window_s": 0.45,
+      "spin_min_yaw_rad": 0.75,
+      "spin_max_translation_m": 0.18,
+      "actor_input_changed": false,
+      "action_override": false,
+      "training_only": true
+    },
+    "capture_valid_step_reward_rate": 0.0,
+    "l4_sensor_relative_velocity_potential": {
+      "scale": 0.0,
+      "gamma": 0.99,
+      "formula": "gamma*phi(next)-phi(current); phi uses only valid fused 40D target-relative position/velocity and fusion age; desired radial closing 0.12m/s within unchanged capture-feasible interval",
+      "actor_input_changed": false,
+      "action_override": false,
+      "training_only": true
+    },
+    "l4_ttc_risk_cost": {
+      "coefficient": 0.0,
+      "safe_horizon_s": 0.45,
+      "formula": "-coefficient * max(0,(0.45-TTC)/0.45)^2; TTC=(distance_m-0.20)/radial_closing_mps for 0.20<distance<0.90 and positive radial closing",
+      "stage": "L4 training only",
+      "actor_input": false,
+      "action_override": false,
+      "distance_source": "training reward only; never provided to Actor"
+    },
+    "capture_band_penetration_cost": {
+      "coefficient_reward_per_m2_s": 0.0,
+      "boundary_m": 0.26,
+      "formula": "-k * max(0, boundary_m - true_center_distance_m)^2 * control_dt",
+      "stage": "L3 training only",
+      "actor_input": false
+    }
+  },
+  "file_sha256": {
+    "model.zip": "f24c1b894d5ce52d6babaa009f4305ad77dcf38f8de375b8932d8c14ed24ecf0",
+    "optimizer_state.pkl": "73eccc3c9924f56524ab20255b48131cbdac80acfd55d6e773fb4b4d3a74b8cc",
+    "resume_state.json": "3de15943a466a86b20cff26fbf74d02ca45e3bcf21e7699da6dffb54724c644a",
+    "resume_state.json.lock": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "rng_state.pkl": "d47b0c1345572ec63126e81c029f26b5802d6a2f4f78ab13a75ffcf51ba6c41d",
+    "rollout_audit.json": "419e8e279734034dad4cac08f6ce1d3e352458796821dd93153dad1a45efc6d9",
+    "rollout_audit.json.lock": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "vecnormalize.pkl": "6545e1623f2770117c7d3e0af084fdb6ec9e1203a7776aaf3a111415ee2b2f6f"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "shape": [
+    2
+  ],
+  "range": [
+    -1,
+    1
+  ],
+  "map": [
+    {
+      "index": 0,
+      "twist": "linear.x",
+      "scale": 0.48,
+      "unit": "m/s"
+    },
+    {
+      "index": 1,
+      "twist": "angular.z",
+      "scale": 3.0,
+      "unit": "rad/s"
+    }
+  ],
+  "message": "geometry_msgs/msg/Twist",
+  "drive": {
+    "radius": 0.024,
+    "half_track": 0.115,
+    "v_max": 0.48,
+    "omega_max": 3.0,
+    "wheel_max": 24.0,
+    "accel": 65.0,
+    "brake": 95.0,
+    "tau": 0.065,
+    "delay_steps": 1,
+    "bias": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "friction": 0.8
+  },
+  "saturation": "uniform scale to cap both sides given v +/- ROBOT_APB*omega",
+  "rate": "20 Hz, held across 10 substeps"
+}

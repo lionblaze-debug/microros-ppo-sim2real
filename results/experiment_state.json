@@ -1,0 +1,117 @@
+{
+  "source_checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\source_checkpoint\\step_000794624",
+  "source_step": 794624,
+  "source_hashes": {
+    "model.zip": "f24c1b894d5ce52d6babaa009f4305ad77dcf38f8de375b8932d8c14ed24ecf0",
+    "vecnormalize.pkl": "6545e1623f2770117c7d3e0af084fdb6ec9e1203a7776aaf3a111415ee2b2f6f",
+    "optimizer_state.pkl": "73eccc3c9924f56524ab20255b48131cbdac80acfd55d6e773fb4b4d3a74b8cc",
+    "rng_state.pkl": "d47b0c1345572ec63126e81c029f26b5802d6a2f4f78ab13a75ffcf51ba6c41d"
+  },
+  "hardware_lock_sha256": "a2f4547d1e30255e45f25d2d1678deba40c6e39a702ba40f5a61f1bef2510959",
+  "actor_interface": "40D/2D/20Hz",
+  "target_policy": "stationary",
+  "holdout_used": false,
+  "baseline128": {
+    "episodes": 128,
+    "captures": 100,
+    "collisions": 14,
+    "timeouts": 14,
+    "capture_rate": 0.78125,
+    "collision_rate": 0.109375,
+    "stopped_fraction": 0.04470690011598123,
+    "obstacle_collisions": 13,
+    "boundary_collisions": 1,
+    "active_avoidance": {
+      "successes": 12,
+      "opportunities": 42,
+      "rate": 0.2857142857142857
+    },
+    "reacquisition": {
+      "successes": 9,
+      "opportunities": 21,
+      "rate": 0.42857142857142855
+    }
+  },
+  "paired_baseline64": {
+    "episodes": 64,
+    "captures": 46,
+    "collisions": 7,
+    "timeouts": 11,
+    "source": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\baseline\\L6_static_target_step794624_confirmation_L6_n128.json",
+    "paired_seed_base": 3680006000,
+    "reuse": "first 64 episodes of the pre-existing independent 128 evaluation"
+  },
+  "candidate_budget_each": 32768,
+  "candidates": {
+    "A_lidar": {
+      "episodes": 64,
+      "captures": 46,
+      "collisions": 6,
+      "timeouts": 12,
+      "capture_rate": 0.71875,
+      "collision_rate": 0.09375,
+      "stopped_fraction": 0.03739286461855633,
+      "obstacle_collisions": 6,
+      "boundary_collisions": 0,
+      "active_avoidance": {
+        "successes": 1,
+        "opportunities": 22,
+        "rate": 0.045454545454545456
+      },
+      "reacquisition": {
+        "successes": 5,
+        "opportunities": 11,
+        "rate": 0.45454545454545453
+      },
+      "checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_A_lidar_from794624_s2433604\\checkpoints\\step_000827392",
+      "training": {
+        "pid": 28316,
+        "exit_code": 0,
+        "elapsed_s": 420.12,
+        "log": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\algorithm_l6_optimization\\logs\\A_lidar_train.log",
+        "checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_A_lidar_from794624_s2433604\\checkpoints\\step_000827392",
+        "step": 827392
+      },
+      "model_sha256": "2197599c24b913e1194074665e7ca09165b5dfec2bbef70c58ee55f5f973f02f",
+      "vecnormalize_sha256": "05fadd1b9cb28c26566519dbd7c2a8be10030a2d2e80aad6117115b117f8c8f1",
+      "effective_vs_paired_baseline": false,
+      "development_gate": false
+    },
+    "B_capture": {
+      "episodes": 64,
+      "captures": 45,
+      "collisions": 8,
+      "timeouts": 11,
+      "capture_rate": 0.703125,
+      "collision_rate": 0.125,
+      "stopped_fraction": 0.037533171777195354,
+      "obstacle_collisions": 7,
+      "boundary_collisions": 0,
+      "active_avoidance": {
+        "successes": 4,
+        "opportunities": 23,
+        "rate": 0.17391304347826086
+      },
+      "reacquisition": {
+        "successes": 2,
+        "opportunities": 9,
+        "rate": 0.2222222222222222
+      },
+      "checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_B_capture_from794624_s2433604\\checkpoints\\step_000827392",
+      "training": {
+        "pid": 51584,
+        "exit_code": 0,
+        "elapsed_s": 370.1,
+        "log": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\algorithm_l6_optimization\\logs\\B_capture_train.log",
+        "checkpoint": "D:\\codex\\MicroROS-PPO-Transfer\\L6_static_target_optimization\\outputs\\project_autonomy\\training\\L6\\v34_B_capture_from794624_s2433604\\checkpoints\\step_000827392",
+        "step": 827392
+      },
+      "model_sha256": "cc0b2eb5aca3ab05467848340e6a0913b40e4baf2036e6c223272f310c0d60fc",
+      "vecnormalize_sha256": "9cd6ddd9131f0c0630b536fc7003a6fac6d662b568e6f6dc6be3bc5e61e18843",
+      "effective_vs_paired_baseline": false,
+      "development_gate": false
+    }
+  },
+  "decision": "A and B did not show jointly effective paired development improvement; both rejected; no combined candidate or unbounded extension.",
+  "completed_at": "2026-12-01T13:31:21.405786+00:00"
+}

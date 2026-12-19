@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>microros_ppo_gz</name>
+  <version>0.2.0</version>
+  <description>Gazebo Classic 11 (ROS 2 Humble) + ONNX closed-loop verification of the MicroROS-PPO L6 actor</description>
+  <maintainer email="dev@example.com">MicroROS-PPO verification</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>microros_ppo_gz_plugins</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <!-- onnxruntime is installed with pip (see README) -->
+
+  <export>
+    <build_type>ament_python</build_type>
+    <!-- read by gazebo_ros' GazeboRosPaths: adds share/microros_ppo_gz/models to GAZEBO_MODEL_PATH -->
+    <gazebo_ros gazebo_model_path="${prefix}/models"/>
+  </export>
+</package>

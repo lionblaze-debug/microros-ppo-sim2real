@@ -1,0 +1,32 @@
+<mujoco model="MicroROS-PPO-v1">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep=".005" integrator="implicitfast" iterations="18" />
+  <include file="microros_robot.xml" />
+  <include file="evader_robot.xml" />
+  <worldbody>
+    <light pos="0 0 5" dir="0 0 -1" directional="true" />
+    <geom name="floor" type="plane" size="3 3 .05" contype="1" conaffinity="6" rgba=".74 .76 .78 1" />
+    <geom name="wall0_-1" type="box" pos="-2.48 0 0.18" size="0.05 2.5 0.18" contype="1" conaffinity="6" group="3" rgba=".32 .37 .43 1" />
+    <geom name="wall0_1" type="box" pos="2.48 0 0.18" size="0.05 2.5 0.18" contype="1" conaffinity="6" group="3" rgba=".32 .37 .43 1" />
+    <geom name="wall1_-1" type="box" pos="0 -2.48 0.18" size="2.5 0.05 0.18" contype="1" conaffinity="6" group="3" rgba=".32 .37 .43 1" />
+    <geom name="wall1_1" type="box" pos="0 2.48 0.18" size="2.5 0.05 0.18" contype="1" conaffinity="6" group="3" rgba=".32 .37 .43 1" />
+    <body name="obstacle_body0" pos="0 0 -2" mocap="true">
+      <geom name="obstacle0" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+    <body name="obstacle_body1" pos="0 0 -2" mocap="true">
+      <geom name="obstacle1" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+    <body name="obstacle_body2" pos="0 0 -2" mocap="true">
+      <geom name="obstacle2" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+    <body name="obstacle_body3" pos="0 0 -2" mocap="true">
+      <geom name="obstacle3" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+    <body name="obstacle_body4" pos="0 0 -2" mocap="true">
+      <geom name="obstacle4" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+    <body name="obstacle_body5" pos="0 0 -2" mocap="true">
+      <geom name="obstacle5" type="box" pos="0 0 0" size="0.23 0.23 0.22" contype="1" conaffinity="6" group="3" rgba=".48 .38 .31 1" />
+    </body>
+  </worldbody>
+</mujoco>

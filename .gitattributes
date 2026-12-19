@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.pkl binary
+*.onnx binary
+*.stl binary
+*.STL binary
+*.obj binary
+*.dll binary
+*.pyd binary

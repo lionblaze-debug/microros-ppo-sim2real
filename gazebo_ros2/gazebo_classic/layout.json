@@ -1,0 +1,122 @@
+{
+  "sdf_version": "1.6",
+  "layout": {
+    "arena_half": 2.43,
+    "red_xy": [
+      0.011505182791445634,
+      1.430782635270711
+    ],
+    "red_base_z": 0.04525,
+    "red_yaw_rad": -1.2423190543783444,
+    "blue_xy": [
+      0.5626508136391164,
+      0.10204923139010136
+    ],
+    "blue_yaw_rad": 0.0,
+    "obstacles": [
+      [
+        -1.18,
+        -1.12
+      ],
+      [
+        -0.49,
+        0.0
+      ],
+      [
+        1.15,
+        -1.08
+      ]
+    ],
+    "obstacle_size": [
+      0.46,
+      0.46,
+      0.44
+    ],
+    "wall_offset": 2.48,
+    "wall_half_thickness": 0.05,
+    "wall_half_length": 2.5,
+    "wall_half_height": 0.18,
+    "control_dt": 0.05,
+    "physics_dt": 0.002,
+    "red": {
+      "radius": 0.024,
+      "half_track": 0.115,
+      "v_max": 0.48,
+      "omega_max": 3.0,
+      "wheel_max": 24.0,
+      "torque": 0.12
+    },
+    "blue": {
+      "radius": 0.03
+    },
+    "lidar": {
+      "hz": 10,
+      "count": 450,
+      "min": 0.03,
+      "max": 12.0,
+      "noise": 0.01
+    },
+    "camera": {
+      "hz": 15,
+      "width": 320,
+      "height": 206,
+      "vfov_deg": 55.0,
+      "range": 3.5
+    },
+    "imu_hz": 20,
+    "odom_hz": 40,
+    "joint_state_hz": 100,
+    "ode_contact": {
+      "kp": 10000000.0,
+      "kd": 100.0,
+      "max_vel": 0.1,
+      "min_depth": 0.001
+    }
+  },
+  "topics": {
+    "scan": "/red/scan",
+    "image": "/red/image",
+    "camera_info": "/red/camera_info",
+    "imu": "/red/imu",
+    "ground_truth": "/red/ground_truth",
+    "joint_state": "/red/joint_state",
+    "ctrl_prefix": "/red/ctrl/"
+  },
+  "red": {
+    "joints": [
+      "zq",
+      "yq",
+      "yh",
+      "zh"
+    ],
+    "gimbal_joints": [
+      "tilt",
+      "pan"
+    ],
+    "meshes": [
+      "base_link.STL",
+      "imu_Link.obj",
+      "jq1_Link.STL",
+      "jq2_Link.STL",
+      "radar_Link.STL",
+      "yh_Link.STL",
+      "yq_Link.STL",
+      "zh_Link.STL",
+      "zq_Link.STL"
+    ],
+    "camera_hfov_rad": 1.3599836393457383
+  },
+  "blue": {
+    "shell_size": [
+      0.174,
+      0.112,
+      0.058
+    ],
+    "marker_size": [
+      0.09,
+      0.1,
+      0.07
+    ]
+  },
+  "world": "D:\\AI_Project\\MicroROS-PPO-L6-Windows-20261217-174816\\gazebo_ros2\\ros2_ws\\src\\microros_ppo_gz\\worlds\\pursuit_L6.world"
+}

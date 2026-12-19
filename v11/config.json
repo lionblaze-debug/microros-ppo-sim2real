@@ -1,0 +1,17 @@
+{
+ "version": "1.1",
+ "audit_seed_start": 11401, "audit_episodes_per_cell": 24,
+ "selection_seed_start": 11801, "selection_episodes": 24,
+ "gate_seed_start": 12201, "gate_episodes": 12,
+ "train_seed": 13201,
+ "holdout_seed_start": 14501, "holdout_episodes": 48,
+ "camera_max_age_s": 0.20,
+ "stage_gates": [
+  {"stage":1,"min_capture":0.50,"max_collision":0.25},
+  {"stage":2,"min_capture":0.42,"max_collision":0.25},
+  {"stage":3,"min_capture":0.42,"max_collision":0.25},
+  {"stage":4,"min_capture":0.42,"max_collision":0.25}
+ ],
+ "gate_consecutive": 2,
+ "risk": {"weight":0.35,"deceleration":0.65,"buffer_m":0.028,"actuation_delay_s":0.12,"range_m":0.45}
+}

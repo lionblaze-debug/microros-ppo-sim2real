@@ -1,0 +1,2367 @@
+{
+  "worker_environment_steps": [
+    2048,
+    2048,
+    2048,
+    2048
+  ],
+  "worker_stage_environment_steps": [
+    {
+      "6": 2048
+    },
+    {
+      "6": 2048
+    },
+    {
+      "6": 2048
+    },
+    {
+      "6": 2048
+    }
+  ],
+  "worker_specialty_environment_steps": [
+    {
+      "standard": 2048
+    },
+    {
+      "standard": 2048
+    },
+    {
+      "standard": 2048
+    },
+    {
+      "standard": 2048
+    }
+  ],
+  "worker_blue_speed_scale_environment_steps": [
+    {
+      "0.0000": 2048
+    },
+    {
+      "0.0000": 2048
+    },
+    {
+      "0.0000": 2048
+    },
+    {
+      "0.0000": 2048
+    }
+  ],
+  "aggregate_stage_environment_steps": {
+    "6": 8192
+  },
+  "aggregate_stage_step_fractions": {
+    "6": 1.0
+  },
+  "worker_completed_outcomes": [
+    {
+      "timeout": 1,
+      "capture": 9,
+      "red_collision": 1
+    },
+    {
+      "red_collision": 1,
+      "timeout": 2,
+      "capture": 5
+    },
+    {
+      "capture": 4,
+      "timeout": 1,
+      "red_collision": 2
+    },
+    {
+      "capture": 8,
+      "timeout": 1
+    }
+  ],
+  "spawn_samples": [
+    [
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 1.438504071940927,
+        "red_xy": [
+          0.011505182791445634,
+          1.430782635270711
+        ],
+        "blue_xy": [
+          0.5626508136391164,
+          0.10204923139010136
+        ],
+        "yaw_rad": -1.2423190543783444,
+        "gimbal_pan_rad": -0.007530603549132903,
+        "gimbal_tilt_rad": -0.03510065285126908,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.011718266643583775,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.9992173647292892,
+        "blue_clearance_m": 0.8522805240281721,
+        "red_wall_clearance_m": 0.9992173647292892,
+        "blue_wall_clearance_m": 1.8673491863608838,
+        "red_obstacle_clearance_m": 1.2603292659723295,
+        "blue_obstacle_clearance_m": 0.8522805240281721,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 1.4885395265400185,
+        "red_xy": [
+          -1.84205670523143,
+          -1.33960126422684
+        ],
+        "blue_xy": [
+          -2.0746086692732857,
+          0.13066044924197584
+        ],
+        "yaw_rad": 1.8455255410441838,
+        "gimbal_pan_rad": 0.05403803188172483,
+        "gimbal_tilt_rad": -0.050058000297772395,
+        "initial_linear_mps": -0.0253749992698431,
+        "initial_yaw_rps": 0.00745707843452692,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.5113686591507605,
+        "blue_clearance_m": 0.35539133072671447,
+        "red_wall_clearance_m": 0.5879432947685701,
+        "blue_wall_clearance_m": 0.35539133072671447,
+        "red_obstacle_clearance_m": 0.5113686591507605,
+        "blue_obstacle_clearance_m": 1.1185434167560009,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.187290324098364,
+        "red_xy": [
+          -1.9342868049462145,
+          1.3586767856017108
+        ],
+        "blue_xy": [
+          1.201774226348587,
+          1.92783477604482
+        ],
+        "yaw_rad": -0.8204577858935047,
+        "gimbal_pan_rad": 0.013012825860385824,
+        "gimbal_tilt_rad": 0.007405833621666302,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.013848860748112202,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.49571319505378564,
+        "blue_clearance_m": 0.5021652239551802,
+        "red_wall_clearance_m": 0.49571319505378564,
+        "blue_wall_clearance_m": 0.5021652239551802,
+        "red_obstacle_clearance_m": 1.7827108604566502,
+        "blue_obstacle_clearance_m": 2.359168773401891,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.5608418088326466,
+        "red_xy": [
+          0.4949434692274264,
+          0.030430606881520994
+        ],
+        "blue_xy": [
+          -1.6623972601234684,
+          1.410210207886337
+        ],
+        "yaw_rad": 1.5725897299923903,
+        "gimbal_pan_rad": 0.0032475009464764254,
+        "gimbal_tilt_rad": 0.04251011270873453,
+        "initial_linear_mps": 0.014499999582767487,
+        "initial_yaw_rps": -0.003195890923961997,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.7782931684234045,
+        "blue_clearance_m": 0.7676027398765317,
+        "red_wall_clearance_m": 1.9350565307725738,
+        "blue_wall_clearance_m": 0.7676027398765317,
+        "red_obstacle_clearance_m": 0.7782931684234045,
+        "blue_obstacle_clearance_m": 1.6006465920504402,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.3698852403917896,
+        "red_xy": [
+          -1.6714647211074454,
+          0.2611622740110868
+        ],
+        "blue_xy": [
+          -0.11209517465002583,
+          -1.5234168557021437
+        ],
+        "yaw_rad": -0.9035135660022631,
+        "gimbal_pan_rad": 0.006226338249881308,
+        "gimbal_tilt_rad": 0.042408910074510656,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.0021305938716977835,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.7585352788925548,
+        "blue_clearance_m": 0.8117523089430236,
+        "red_wall_clearance_m": 0.7585352788925548,
+        "blue_wall_clearance_m": 0.9065831442978565,
+        "red_obstacle_clearance_m": 0.9666655498619485,
+        "blue_obstacle_clearance_m": 0.8117523089430236,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.223749648524435,
+        "red_xy": [
+          -1.9866008236918333,
+          0.3875771209209251
+        ],
+        "blue_xy": [
+          1.1886698676314633,
+          0.9445491428256992
+        ],
+        "yaw_rad": -0.8263490393223298,
+        "gimbal_pan_rad": -0.01672113242452633,
+        "gimbal_tilt_rad": -0.03690557963383986,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.011718266643583775,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.44339917630816683,
+        "blue_clearance_m": 1.2413301323685368,
+        "red_wall_clearance_m": 0.44339917630816683,
+        "blue_wall_clearance_m": 1.2413301323685368,
+        "red_obstacle_clearance_m": 1.28220568509928,
+        "blue_obstacle_clearance_m": 1.5324396841452532,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.812744329592768,
+        "red_xy": [
+          -1.9906279310275183,
+          0.9870845304951956
+        ],
+        "blue_xy": [
+          0.8061923330752288,
+          1.2859608827891011
+        ],
+        "yaw_rad": 0.01844551763836455,
+        "gimbal_pan_rad": 0.008078096603752458,
+        "gimbal_tilt_rad": 0.0031178508348416595,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.019175345078110695,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.4393720689724818,
+        "blue_clearance_m": 1.144039117210899,
+        "red_wall_clearance_m": 0.4393720689724818,
+        "blue_wall_clearance_m": 1.144039117210899,
+        "red_obstacle_clearance_m": 1.552043721173853,
+        "blue_obstacle_clearance_m": 1.599213498192722,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.504683240444498,
+        "red_xy": [
+          -0.40009214536485516,
+          -1.6204514437673767
+        ],
+        "blue_xy": [
+          2.0713461287693185,
+          -1.2137193549075849
+        ],
+        "yaw_rad": 0.20682641460473652,
+        "gimbal_pan_rad": 0.0770509045698081,
+        "gimbal_tilt_rad": -0.021959297929958196,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": -0.0010652969358488917,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.6911754642138008,
+        "blue_clearance_m": 0.3586538712306817,
+        "red_wall_clearance_m": 0.8095485562326235,
+        "blue_wall_clearance_m": 0.3586538712306817,
+        "red_obstacle_clearance_m": 0.6911754642138008,
+        "blue_obstacle_clearance_m": 0.4603002233594103,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": true,
+        "distance_m": 1.2805336948920152,
+        "red_xy": [
+          -1.602739132003089,
+          -1.634610835351324
+        ],
+        "blue_xy": [
+          -1.9935096903457479,
+          -0.4151581243016649
+        ],
+        "yaw_rad": 1.843000631480711,
+        "gimbal_pan_rad": -0.1033863326086938,
+        "gimbal_tilt_rad": 0.012449892998221565,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.024501830339431763,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.37036973920710164,
+        "blue_clearance_m": 0.4364903096542523,
+        "red_wall_clearance_m": 0.7953891646486762,
+        "blue_wall_clearance_m": 0.4364903096542523,
+        "red_obstacle_clearance_m": 0.37036973920710164,
+        "blue_obstacle_clearance_m": 1.0172149698537292,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.246771137462628,
+        "red_xy": [
+          -0.6237560556354347,
+          1.4258052999978492
+        ],
+        "blue_xy": [
+          0.42357709274701616,
+          -1.6474041128732733
+        ],
+        "yaw_rad": -2.2423375568473354,
+        "gimbal_pan_rad": -0.01055217401231219,
+        "gimbal_tilt_rad": 0.036730010985045566,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.00745707843452692,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.004194700002151,
+        "blue_clearance_m": 0.6760462852538034,
+        "red_wall_clearance_m": 1.004194700002151,
+        "blue_wall_clearance_m": 0.7825958871267269,
+        "red_obstacle_clearance_m": 1.211216545364525,
+        "blue_obstacle_clearance_m": 0.6760462852538034,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 0,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.2828425140506896,
+        "red_xy": [
+          0.9721563014089982,
+          1.8134382649653928
+        ],
+        "blue_xy": [
+          0.49717651270204816,
+          -1.4348611627934695
+        ],
+        "yaw_rad": -2.7159832911793025,
+        "gimbal_pan_rad": -0.031058030191989605,
+        "gimbal_tilt_rad": 0.029924198592823414,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.01811004802584648,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.6165617350346073,
+        "blue_clearance_m": 0.37526680257214423,
+        "red_wall_clearance_m": 0.6165617350346073,
+        "blue_wall_clearance_m": 0.9951388372065306,
+        "red_obstacle_clearance_m": 2.1174040081850505,
+        "blue_obstacle_clearance_m": 0.37526680257214423,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      }
+    ],
+    [
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.223990603018397,
+        "red_xy": [
+          -1.987180860823334,
+          0.8874416375211829
+        ],
+        "blue_xy": [
+          -0.4620813620845434,
+          -1.9530137709120523
+        ],
+        "yaw_rad": -0.9975010182967486,
+        "gimbal_pan_rad": 0.025201249478242524,
+        "gimbal_tilt_rad": 0.03993560465418161,
+        "initial_linear_mps": -0.028999999165534973,
+        "initial_yaw_rps": 0.030893610790371895,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.44281913917666627,
+        "blue_clearance_m": 0.47698622908794786,
+        "red_wall_clearance_m": 0.44281913917666627,
+        "blue_wall_clearance_m": 0.47698622908794786,
+        "red_obstacle_clearance_m": 1.5294459278578771,
+        "blue_obstacle_clearance_m": 0.8278202117146305,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.8134514302177154,
+        "red_xy": [
+          -1.2772831310194181,
+          1.3059088630978812
+        ],
+        "blue_xy": [
+          -0.4698622657427064,
+          -1.389194195508582
+        ],
+        "yaw_rad": -2.279709264076742,
+        "gimbal_pan_rad": -0.07243520978658097,
+        "gimbal_tilt_rad": -0.014617916393775965,
+        "initial_linear_mps": 0.007249999791383743,
+        "initial_yaw_rps": 0.009587672539055347,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.124091136902119,
+        "blue_clearance_m": 0.603934320541736,
+        "red_wall_clearance_m": 1.124091136902119,
+        "blue_wall_clearance_m": 1.0408058044914181,
+        "red_obstacle_clearance_m": 1.3101436448335617,
+        "blue_obstacle_clearance_m": 0.603934320541736,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": true,
+        "distance_m": 0.8798965801445333,
+        "red_xy": [
+          -1.364350911268385,
+          0.9953761736616342
+        ],
+        "blue_xy": [
+          -2.0243650928075128,
+          1.5772690090852026
+        ],
+        "yaw_rad": 2.2919129455074603,
+        "gimbal_pan_rad": -0.005850150667912987,
+        "gimbal_tilt_rad": -0.027982820227395372,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.02024064213037491,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.0656490887316152,
+        "blue_clearance_m": 0.4056349071924874,
+        "red_wall_clearance_m": 1.0656490887316152,
+        "blue_wall_clearance_m": 0.4056349071924874,
+        "red_obstacle_clearance_m": 1.1256490273440654,
+        "blue_obstacle_clearance_m": 2.0006910101351596,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.9319882493789717,
+        "red_xy": [
+          -0.9301676926256763,
+          1.9506440356090198
+        ],
+        "blue_xy": [
+          0.24764316683293086,
+          -0.7343730358148743
+        ],
+        "yaw_rad": -2.157404083444396,
+        "gimbal_pan_rad": 0.08053002198679103,
+        "gimbal_tilt_rad": -0.04015861994091491,
+        "initial_linear_mps": -0.010874999687075615,
+        "initial_yaw_rps": -0.015979453921318054,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.4793559643909804,
+        "blue_clearance_m": 0.42151996024181443,
+        "red_wall_clearance_m": 0.4793559643909804,
+        "blue_wall_clearance_m": 1.6956269641851258,
+        "red_obstacle_clearance_m": 1.7596651587749157,
+        "blue_obstacle_clearance_m": 0.42151996024181443,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.0512610159898186,
+        "red_xy": [
+          1.64156262055584,
+          0.4689651723284438
+        ],
+        "blue_xy": [
+          -1.285479134633531,
+          1.3307194012575194
+        ],
+        "yaw_rad": 1.8552791216977167,
+        "gimbal_pan_rad": -0.06774240476659257,
+        "gimbal_tilt_rad": -0.014996911044277701,
+        "initial_linear_mps": 0.014499999582767487,
+        "initial_yaw_rps": 0.022371236234903336,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.7884373794441601,
+        "blue_clearance_m": 1.0992805987424807,
+        "red_wall_clearance_m": 0.7884373794441601,
+        "blue_wall_clearance_m": 1.0992805987424807,
+        "red_obstacle_clearance_m": 1.5668685821449928,
+        "blue_obstacle_clearance_m": 1.3187887751277567,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.093522380130419,
+        "red_xy": [
+          1.9967783791517495,
+          -0.3796201306949891
+        ],
+        "blue_xy": [
+          0.4073871436978336,
+          0.9829771894143704
+        ],
+        "yaw_rad": 2.537676927294556,
+        "gimbal_pan_rad": -0.012657201781540575,
+        "gimbal_tilt_rad": -0.012918995964348118,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.011718266643583775,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.43322162084825067,
+        "blue_clearance_m": 1.1029201152964132,
+        "red_wall_clearance_m": 0.43322162084825067,
+        "blue_wall_clearance_m": 1.4470228105856298,
+        "red_obstacle_clearance_m": 0.6642943483491577,
+        "blue_obstacle_clearance_m": 1.1029201152964132,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.5069579256096484,
+        "red_xy": [
+          1.2222714289446959,
+          -1.9835261212428048
+        ],
+        "blue_xy": [
+          1.0941426947460604,
+          0.5201553817143278
+        ],
+        "yaw_rad": 0.621936032140916,
+        "gimbal_pan_rad": -0.09301846668996343,
+        "gimbal_tilt_rad": -0.016815178371967533,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.0,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.44647387875719535,
+        "blue_clearance_m": 1.1904500993835,
+        "red_wall_clearance_m": 0.44647387875719535,
+        "blue_wall_clearance_m": 1.3358573052539398,
+        "red_obstacle_clearance_m": 0.6720128901789428,
+        "blue_obstacle_clearance_m": 1.1904500993835,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 1,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 1.5082912733291636,
+        "red_xy": [
+          0.42877854538081417,
+          -0.28809743834466417
+        ],
+        "blue_xy": [
+          -0.38872203433461516,
+          -1.5556286479666783
+        ],
+        "yaw_rad": -2.118998962034086,
+        "gimbal_pan_rad": 0.014967627823737853,
+        "gimbal_tilt_rad": -0.012146238530481399,
+        "initial_linear_mps": 0.014499999582767487,
+        "initial_yaw_rps": 0.006391781847923994,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.6714515937020178,
+        "blue_clearance_m": 0.5051481147893371,
+        "red_wall_clearance_m": 2.001221454619186,
+        "blue_wall_clearance_m": 0.8743713520333218,
+        "red_obstacle_clearance_m": 0.6714515937020178,
+        "blue_obstacle_clearance_m": 0.5051481147893371,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      }
+    ],
+    [
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 3.0667486481794293,
+        "red_xy": [
+          1.0348530091662331,
+          -0.1734667502093008
+        ],
+        "blue_xy": [
+          -1.3775915217683816,
+          1.7199583621925667
+        ],
+        "yaw_rad": 2.397302887071616,
+        "gimbal_pan_rad": -0.0789827078848841,
+        "gimbal_tilt_rad": 0.01764787349155833,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.003195890923961997,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.41616432739712533,
+        "blue_clearance_m": 0.7100416378074335,
+        "red_wall_clearance_m": 1.395146990833767,
+        "blue_wall_clearance_m": 0.7100416378074335,
+        "red_obstacle_clearance_m": 0.41616432739712533,
+        "blue_obstacle_clearance_m": 1.7255032379819022,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": true,
+        "distance_m": 2.756203304420002,
+        "red_xy": [
+          0.9985140489936661,
+          -0.11643783152225806
+        ],
+        "blue_xy": [
+          -0.9541662869914462,
+          1.8287346957237973
+        ],
+        "yaw_rad": 2.2589098642952465,
+        "gimbal_pan_rad": -0.08451151288810586,
+        "gimbal_tilt_rad": 0.0029419668735974486,
+        "initial_linear_mps": -0.028999999165534973,
+        "initial_yaw_rps": 0.0021305938716977835,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.5944537167786448,
+        "blue_clearance_m": 0.6012653042762028,
+        "red_wall_clearance_m": 1.431485951006334,
+        "blue_wall_clearance_m": 0.6012653042762028,
+        "red_obstacle_clearance_m": 0.5944537167786448,
+        "blue_obstacle_clearance_m": 1.666285598963531,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 1.4279771824260505,
+        "red_xy": [
+          1.1840135910938288,
+          1.0031017121375134
+        ],
+        "blue_xy": [
+          2.037911555538683,
+          -0.1414405980661666
+        ],
+        "yaw_rad": -1.929813001286837,
+        "gimbal_pan_rad": 0.05906963225867136,
+        "gimbal_tilt_rad": -0.042560326743311276,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.010652969591319561,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.2459864089061714,
+        "blue_clearance_m": 0.3920884444613173,
+        "red_wall_clearance_m": 1.2459864089061714,
+        "blue_wall_clearance_m": 0.3920884444613173,
+        "red_obstacle_clearance_m": 1.5992815960651319,
+        "blue_obstacle_clearance_m": 0.789222577901721,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.396964717718941,
+        "red_xy": [
+          0.36781020365124073,
+          0.49073540767619805
+        ],
+        "blue_xy": [
+          1.677067058123865,
+          -1.5170709442925099
+        ],
+        "yaw_rad": -1.9929498334575428,
+        "gimbal_pan_rad": 0.020794576981668464,
+        "gimbal_tilt_rad": 0.03870046381729733,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.010652969591319561,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.7423184988893597,
+        "blue_clearance_m": 0.32973516178776935,
+        "red_wall_clearance_m": 1.939264592323802,
+        "blue_wall_clearance_m": 0.7529329418761352,
+        "red_obstacle_clearance_m": 0.7423184988893597,
+        "blue_obstacle_clearance_m": 0.32973516178776935,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 1.9111288841193077,
+        "red_xy": [
+          -1.5715706689910505,
+          0.04732602841494016
+        ],
+        "blue_xy": [
+          -0.2903615889605413,
+          -1.3707419900392124
+        ],
+        "yaw_rad": -0.7097784506746081,
+        "gimbal_pan_rad": -0.04795311166035633,
+        "gimbal_tilt_rad": 0.056365413294266684,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.012783563695847988,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.8155560693505031,
+        "blue_clearance_m": 0.6493882296414617,
+        "red_wall_clearance_m": 0.8584293310089497,
+        "blue_wall_clearance_m": 1.0592580099607878,
+        "red_obstacle_clearance_m": 0.8155560693505031,
+        "blue_obstacle_clearance_m": 0.6493882296414617,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.9482231340924545,
+        "red_xy": [
+          -1.915654788271119,
+          -1.2247000650299222
+        ],
+        "blue_xy": [
+          -0.2691218112701941,
+          1.2208977768170168
+        ],
+        "yaw_rad": 0.9018627438511301,
+        "gimbal_pan_rad": 0.007376440283188457,
+        "gimbal_tilt_rad": -0.011923767603545882,
+        "initial_linear_mps": 0.014499999582767487,
+        "initial_yaw_rps": 0.00745707843452692,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.5118348008211637,
+        "blue_clearance_m": 1.002462279837945,
+        "red_wall_clearance_m": 0.5143452117288811,
+        "blue_wall_clearance_m": 1.2091022231829833,
+        "red_obstacle_clearance_m": 0.5118348008211637,
+        "blue_obstacle_clearance_m": 1.002462279837945,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 2,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 1.4363430216318331,
+        "red_xy": [
+          -0.9245176556308976,
+          -1.8068950008332694
+        ],
+        "blue_xy": [
+          -2.046203631132636,
+          -0.9097317781401083
+        ],
+        "yaw_rad": 1.4669607702612146,
+        "gimbal_pan_rad": -0.04910060803192435,
+        "gimbal_tilt_rad": 0.023788800558189313,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.01811004802584648,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.524254386600914,
+        "blue_clearance_m": 0.383796368867364,
+        "red_wall_clearance_m": 0.6231049991667308,
+        "blue_wall_clearance_m": 0.383796368867364,
+        "red_obstacle_clearance_m": 0.524254386600914,
+        "blue_obstacle_clearance_m": 0.4176445637410217,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      }
+    ],
+    [
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 2.5762664190851075,
+        "red_xy": [
+          0.6819123839672403,
+          -1.3699310225014516
+        ],
+        "blue_xy": [
+          -1.0172529835619784,
+          0.5665569624586662
+        ],
+        "yaw_rad": 2.2448598793823953,
+        "gimbal_pan_rad": 0.01688077924196378,
+        "gimbal_tilt_rad": 0.017730037119076877,
+        "initial_linear_mps": 0.014499999582767487,
+        "initial_yaw_rps": -0.003195890923961997,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.34006332306554105,
+        "blue_clearance_m": 0.5265224754451203,
+        "red_wall_clearance_m": 1.0600689774985486,
+        "blue_wall_clearance_m": 1.4127470164380218,
+        "red_obstacle_clearance_m": 0.34006332306554105,
+        "blue_obstacle_clearance_m": 0.5265224754451203,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 1.6509132659380903,
+        "red_xy": [
+          -1.4678208508827513,
+          -0.07067279948447225
+        ],
+        "blue_xy": [
+          -1.5786596815158547,
+          -1.7178611206166547
+        ],
+        "yaw_rad": -1.6009708025677831,
+        "gimbal_pan_rad": -0.08250730390149724,
+        "gimbal_tilt_rad": -0.009970404348884354,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.004261187743395567,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.6106888482935358,
+        "blue_clearance_m": 0.5501180437989606,
+        "red_wall_clearance_m": 0.9621791491172489,
+        "blue_wall_clearance_m": 0.7121388793833454,
+        "red_obstacle_clearance_m": 0.6106888482935358,
+        "blue_obstacle_clearance_m": 0.5501180437989606,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 3.114350810077505,
+        "red_xy": [
+          -1.426233500434304,
+          1.365054863909271
+        ],
+        "blue_xy": [
+          1.4900134703062018,
+          0.2720385905275644
+        ],
+        "yaw_rad": -0.26924945856140003,
+        "gimbal_pan_rad": -0.06947681840710337,
+        "gimbal_tilt_rad": -0.002921649856422237,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.0053264847956597805,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.003766499565696,
+        "blue_clearance_m": 0.9399865296937984,
+        "red_wall_clearance_m": 1.003766499565696,
+        "blue_wall_clearance_m": 0.9399865296937984,
+        "red_obstacle_clearance_m": 1.4160754878563546,
+        "blue_obstacle_clearance_m": 0.9811363705568728,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 3.2806643907018107,
+        "red_xy": [
+          -0.7683293095698078,
+          -1.6526155468008128
+        ],
+        "blue_xy": [
+          -0.22750248193258282,
+          1.5831633682251718
+        ],
+        "yaw_rad": 0.4051957034262679,
+        "gimbal_pan_rad": 0.09058137279344773,
+        "gimbal_tilt_rad": -0.02159722278181405,
+        "initial_linear_mps": -0.014499999582767487,
+        "initial_yaw_rps": 0.019175345078110695,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.349966439914081,
+        "blue_clearance_m": 0.8468366317748284,
+        "red_wall_clearance_m": 0.7773844531991874,
+        "blue_wall_clearance_m": 0.8468366317748284,
+        "red_obstacle_clearance_m": 0.349966439914081,
+        "blue_obstacle_clearance_m": 1.393280013271573,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": false,
+        "initial_camera_valid": false,
+        "initial_fusion_valid": false,
+        "distance_m": 1.9705888454033325,
+        "red_xy": [
+          1.1238146774355107,
+          0.6760534591320715
+        ],
+        "blue_xy": [
+          -0.03716186814353217,
+          -0.9162259944323434
+        ],
+        "yaw_rad": -3.2007972260312014,
+        "gimbal_pan_rad": -0.039957018788435175,
+        "gimbal_tilt_rad": -0.014755213697173683,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.0010652969358488917,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.3061853225644895,
+        "blue_clearance_m": 0.6463519936952704,
+        "red_wall_clearance_m": 1.3061853225644895,
+        "blue_wall_clearance_m": 1.5137740055676567,
+        "red_obstacle_clearance_m": 1.342494990916135,
+        "blue_obstacle_clearance_m": 0.6463519936952704,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 1.467418449369065,
+        "red_xy": [
+          -0.3255692513978403,
+          1.1302919079474396
+        ],
+        "blue_xy": [
+          0.6122458121446537,
+          0.001655645841043052
+        ],
+        "yaw_rad": -0.8172655541545277,
+        "gimbal_pan_rad": -0.010704184000463815,
+        "gimbal_tilt_rad": -0.029266258817020403,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.011718266643583775,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.948929236544088,
+        "blue_clearance_m": 0.8651778141055342,
+        "red_wall_clearance_m": 1.2997080920525605,
+        "blue_wall_clearance_m": 1.8177541878553465,
+        "red_obstacle_clearance_m": 0.948929236544088,
+        "blue_obstacle_clearance_m": 0.8651778141055342,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 2.846772392521153,
+        "red_xy": [
+          1.1431164040392567,
+          1.2133743964320995
+        ],
+        "blue_xy": [
+          -1.6902944873404735,
+          1.4888662754981297
+        ],
+        "yaw_rad": 3.0931281022391843,
+        "gimbal_pan_rad": -0.0059152670537905155,
+        "gimbal_tilt_rad": -0.051484591755878356,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": -0.004261187743395567,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.2166256035679006,
+        "blue_clearance_m": 0.7397055126595267,
+        "red_wall_clearance_m": 1.2166256035679006,
+        "blue_wall_clearance_m": 0.7397055126595267,
+        "red_obstacle_clearance_m": 1.761538536231582,
+        "blue_obstacle_clearance_m": 1.692332110679237,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": true,
+        "distance_m": 2.115966420018478,
+        "red_xy": [
+          1.0439912331876209,
+          1.2214967157690704
+        ],
+        "blue_xy": [
+          1.9809147004399008,
+          -0.6757350326364269
+        ],
+        "yaw_rad": -1.1433588738626657,
+        "gimbal_pan_rad": 0.10894407277050151,
+        "gimbal_tilt_rad": -0.053616451519930865,
+        "initial_linear_mps": -0.02174999937415123,
+        "initial_yaw_rps": -0.004261187743395567,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 1.2085032842309298,
+        "blue_clearance_m": 0.44908529956009935,
+        "red_wall_clearance_m": 1.2085032842309298,
+        "blue_wall_clearance_m": 0.44908529956009935,
+        "red_obstacle_clearance_m": 1.6713445635445716,
+        "blue_obstacle_clearance_m": 0.5661475321639788,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      },
+      {
+        "worker_id": 3,
+        "lesson_stage": 6,
+        "lesson_name": "static_target_L6_training",
+        "current_stage": 6,
+        "history_stages": [],
+        "obstacle_count": 3,
+        "target_stationary": true,
+        "blue_speed_scale": 0.0,
+        "initial_visible": true,
+        "initial_camera_valid": true,
+        "initial_fusion_valid": false,
+        "distance_m": 3.296449412928074,
+        "red_xy": [
+          1.5407512948696929,
+          -0.10595367315599269
+        ],
+        "blue_xy": [
+          -1.481175555642559,
+          1.2110644900243583
+        ],
+        "yaw_rad": 2.6244216457801164,
+        "gimbal_pan_rad": -0.043051202189082385,
+        "gimbal_tilt_rad": 0.03448394381088815,
+        "initial_linear_mps": 0.0,
+        "initial_yaw_rps": 0.00745707843452692,
+        "obstacle_shape_policy": "square_prism_v2.7",
+        "obstacle_shape_policy_sha256": "16827605001fde425302cf8dbccde5f8d973444f542db183fad58920a37b8234",
+        "scene_xml_sha256": "3bd1360ef1dfe4f95aed7a76cb9b6f5d4287d54634d8dba538b26ebba31acb8d",
+        "hard_profile": "standard",
+        "hard_profile_satisfied": true,
+        "hard_profile_attempts": 1,
+        "red_clearance_m": 0.8230274186239426,
+        "blue_clearance_m": 0.9488244443574412,
+        "red_wall_clearance_m": 0.8892487051303073,
+        "blue_wall_clearance_m": 0.9488244443574412,
+        "red_obstacle_clearance_m": 0.8230274186239426,
+        "blue_obstacle_clearance_m": 1.3271596670120673,
+        "episode_seconds": 24.0,
+        "requested_distance_range_m": [
+          0.82,
+          3.4
+        ],
+        "l6_hard_profile": "standard"
+      }
+    ]
+  ],
+  "worker_hard_profile_episode_counts": [
+    {
+      "standard": 11
+    },
+    {
+      "standard": 8
+    },
+    {
+      "standard": 7
+    },
+    {
+      "standard": 9
+    }
+  ],
+  "completed_episode_rows": [
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "timeout",
+      "reward_terms": {
+        "progress": 0.014089631755670462,
+        "capture": 0.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.013526654807143216,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.03875361821745166,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01932464840757396,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "red_collision",
+      "reward_terms": {
+        "progress": 0.052674592445334234,
+        "capture": 0.0,
+        "collision": -12.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.0,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.020711074806750718,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.03262606932566635,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.04154232053630233,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.012370643352924447,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.0438294626536323,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.023201864622819923,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.03857041104672054,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.04343234484359785,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.03204033044070714,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.02992795100755771,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.03205483957292726,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.009998911533063396,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.020802926304582248,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.0071331403949110505,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "timeout",
+      "reward_terms": {
+        "progress": -0.029343800658763186,
+        "capture": 0.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.032656070784513956,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "timeout",
+      "reward_terms": {
+        "progress": 0.02943363449916192,
+        "capture": 0.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.04600520694000904,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.02349887338001344,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.015074885861078269,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "red_collision",
+      "reward_terms": {
+        "progress": 0.020582204594509212,
+        "capture": 0.0,
+        "collision": -12.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.015875915945346195,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.052280092592187355,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.008728509298263298,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.011500013089131567,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01330253723672282,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.011983855922342024,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.022458313640368058,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.035893340284951225,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01231382106901249,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "timeout",
+      "reward_terms": {
+        "progress": 0.08389454326851786,
+        "capture": 0.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.0021376175050427902,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.04107565113147249,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.026463770677373197,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "red_collision",
+      "reward_terms": {
+        "progress": 0.06132596340489738,
+        "capture": 0.0,
+        "collision": -12.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.009830198815931942,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.027690828404643986,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.004206188327192205,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "timeout",
+      "reward_terms": {
+        "progress": 0.06086987494372642,
+        "capture": 0.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01796119344591129,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.02189052471657127,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.037693775808987105,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.030149802022523542,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.017978870955888793,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.04550802383110758,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.048917928446494424,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.014862443037121364,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.03041918678628504,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.016109542939922172,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01406788699692658,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.036863792441212684,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.029934077236221924,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.019187076924865598,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.0314109069261343,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 2,
+      "active_stage": 6,
+      "outcome": "red_collision",
+      "reward_terms": {
+        "progress": 0.0030444732174572664,
+        "capture": 0.0,
+        "collision": -12.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.03081056833273937,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.02413891671706775,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.02755306626810521,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 0,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.0177054704281579,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.03928532217505297,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 1,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.051859187534211426,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.01062882387993007,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    },
+    {
+      "worker": 3,
+      "active_stage": 6,
+      "outcome": "capture",
+      "reward_terms": {
+        "progress": 0.025804703471779544,
+        "capture": 18.0,
+        "collision": -0.0,
+        "target_contact": -0.0,
+        "illegal": -0.0,
+        "time": -0.012,
+        "smooth": -0.018461204599649336,
+        "exploration_novelty": 0.0,
+        "last_seen_progress": 0.0,
+        "geometric_obstacle_repulsion": 0.0,
+        "in_place_spin_penalty": 0.0
+      }
+    }
+  ],
+  "reward_component_sums": {
+    "progress": 317.12240938091395,
+    "capture": 468.0,
+    "collision": -48.0,
+    "target_contact": 0.0,
+    "illegal": 0.0,
+    "time": -98.30400000000327,
+    "smooth": -145.1806512433897,
+    "exploration_novelty": 0.0,
+    "last_seen_progress": 0.0,
+    "geometric_obstacle_repulsion": 0.0,
+    "in_place_spin_penalty": 0.0
+  },
+  "raw_policy_action_count": 8192,
+  "raw_policy_action_clip_fraction": 0.7894287109375,
+  "raw_policy_action_mean": [
+    1.2509795831532529,
+    -0.2660856639256508
+  ],
+  "raw_policy_action_std": [
+    1.1676006328500643,
+    1.3758291768623867
+  ],
+  "deterministic_mean_saturation_fraction": 0.7532958984375,
+  "executed_linear_command_histogram": {
+    "bin_edges_mps": [
+      -0.480001,
+      -0.38400080000000003,
+      -0.2880006,
+      -0.19200039999999996,
+      -0.09600019999999998,
+      0.0,
+      0.09600020000000009,
+      0.19200040000000007,
+      0.28800060000000005,
+      0.38400080000000003,
+      0.480001
+    ],
+    "counts": [
+      221,
+      123,
+      180,
+      233,
+      308,
+      384,
+      475,
+      509,
+      585,
+      5174
+    ]
+  },
+  "mean_absolute_command_change": [
+    0.18756377406051888,
+    1.855279672391942
+  ],
+  "latent_gaussian_sample_count": 0,
+  "latent_gaussian_censor_fraction": null,
+  "latent_gaussian_mean": null,
+  "latent_gaussian_std": null
+}

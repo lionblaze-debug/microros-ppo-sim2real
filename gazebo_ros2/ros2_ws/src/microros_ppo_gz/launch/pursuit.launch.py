@@ -1,0 +1,113 @@
+"""Launch Gazebo Classic 11 + ONNX policy node for the L6 pursuit scene.
+
+Target: Ubuntu 22.04, ROS 2 Humble, Gazebo 11.10.2 (ros-humble-gazebo-ros-pkgs).
+
+Chain:
+  gazebo_ros/gazebo.launch.py
+      -> gzserver  <world>  --ros-args --params-file config/gazebo_params.yaml
+         (loads libgazebo_ros_init.so -> /clock @500 Hz + /reset_world,
+                 libgazebo_ros_factory.so, libgazebo_ros_force_system.so)
+         world includes model://microros_red and model://blue_target; their own
+         plugins publish /red/scan, /red/image, /red/ground_truth, /red/joint_state
+         and subscribe /red/ctrl/* (no ros_gz_bridge needed on Gazebo Classic)
+      -> gzclient  (skipped when headless:=true, i.e. gui:=false)
+  microros_ppo_gz_policy  (this package: 40D obs -> actor40.onnx -> wheel targets)
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def _ensure_gazebo_resource_path() -> None:
+    """Make gzserver's OGRE render engine find Gazebo's media (shaders, fonts,
+    `Gazebo/*` materials), otherwise the camera sensor cannot be created.
+
+    gazebo_ros' gzserver.launch.py builds GAZEBO_RESOURCE_PATH from
+    package exports + os.environ. A shell that only sourced ROS (not
+    /usr/share/gazebo-11/setup.sh) leaves it empty, gzserver then logs
+    `[Err] [RenderEngine.cc] Failed to initialize scene` /
+    `[Err] [CameraSensor.cc] Unable to create CameraSensor.`, /red/image never
+    appears and the policy (camera_valid=0, fusion never initialised, target
+    block all zeros) just spins in place. gzserver.launch.py reads os.environ
+    when its launch description is generated (later in this process), so
+    prepending the system media dir here reaches gzserver's environment.
+    """
+    system = Path("/usr/share/gazebo-11")
+    parts = [p for p in os.environ.get("GAZEBO_RESOURCE_PATH", "").split(os.pathsep) if p]
+    if system.is_dir() and str(system) not in parts:
+        os.environ["GAZEBO_RESOURCE_PATH"] = os.pathsep.join([str(system)] + parts)
+
+
+def generate_launch_description() -> LaunchDescription:
+    _ensure_gazebo_resource_path()
+    pkg_share = Path(get_package_share_directory("microros_ppo_gz"))
+    gz_share = Path(get_package_share_directory("gazebo_ros"))
+
+    world_default = str(pkg_share / "worlds" / "pursuit_L6.world")
+    onnx_default = str(pkg_share / "onnx" / "actor40.onnx")
+    gazebo_params = str(pkg_share / "config" / "gazebo_params.yaml")
+    policy_params = str(pkg_share / "config" / "pursuit.yaml")
+
+    if not Path(world_default).is_file():
+        raise RuntimeError(
+            f"world not found: {world_default}; did you build the workspace "
+            "(colcon build) and is gazebo_classic/build_gazebo_assets.py generated into models/ and worlds/?")
+    if not Path(onnx_default).is_file():
+        raise RuntimeError(
+            f"ONNX actor not found: {onnx_default}; run onnx/export_onnx.py or pass onnx_model:=/path/actor40.onnx")
+
+    headless = LaunchConfiguration("headless")
+    gui = PythonExpression(["'false' if '", headless, "'.strip().lower() == 'true' else 'true'"])
+
+    declared = [
+        DeclareLaunchArgument("world", default_value=world_default, description="Gazebo Classic .world file"),
+        DeclareLaunchArgument("onnx_model", default_value=onnx_default, description="actor40.onnx path"),
+        DeclareLaunchArgument("auto_reset", default_value="false",
+                              description="call /reset_world after each episode"),
+        DeclareLaunchArgument("max_episodes", default_value="1", description="episodes before stopping"),
+        DeclareLaunchArgument("headless", default_value="false",
+                              description="true -> start gzserver only (gui:=false), e.g. on a server with xvfb"),
+        DeclareLaunchArgument("verbose", default_value="false", description="gzserver/gzclient verbose output"),
+        DeclareLaunchArgument("gimbal_mode", default_value="track",
+                              description="track = 2-axis gimbal follows the target (hardware_v11 training config), "
+                                          "fixed = rigid camera / obs[38:40]=0 (old baseline for A/B)"),
+    ]
+
+    # gazebo_ros/gazebo.launch.py -> gzserver.launch.py + gzclient.launch.py.
+    # gzserver.launch.py defaults: init:=true (libgazebo_ros_init.so), factory:=true,
+    # force_system:=true; world / verbose / params_file / server_required are
+    # forwarded to it through the shared launch configuration.
+    gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(str(gz_share / "launch" / "gazebo.launch.py")),
+        launch_arguments={
+            "world": LaunchConfiguration("world"),
+            "gui": gui,
+            "verbose": LaunchConfiguration("verbose"),
+            "params_file": gazebo_params,
+            "server_required": "true",
+        }.items(),
+    )
+
+    policy = Node(
+        package="microros_ppo_gz",
+        executable="policy_node",
+        name="microros_ppo_gz_policy",
+        output="screen",
+        parameters=[policy_params, {
+            "onnx_model": LaunchConfiguration("onnx_model"),
+            "auto_reset": ParameterValue(LaunchConfiguration("auto_reset"), value_type=bool),
+            "max_episodes": ParameterValue(LaunchConfiguration("max_episodes"), value_type=int),
+            "gimbal_mode": LaunchConfiguration("gimbal_mode"),
+        }],
+    )
+
+    return LaunchDescription([*declared, gazebo, policy])
