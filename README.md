@@ -14,7 +14,6 @@
 [![CI](https://github.com/lionblaze-debug/microros-ppo-sim2real/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lionblaze-debug/microros-ppo-sim2real/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Project page](https://img.shields.io/badge/project_page-live-34d399)](https://lionblaze-debug.github.io/microros-ppo-sim2real/)
-[![GitHub stars](https://img.shields.io/github/stars/lionblaze-debug/microros-ppo-sim2real?style=social)](https://github.com/lionblaze-debug/microros-ppo-sim2real/stargazers)
 
 <img src="gazebo_ros2/docs/images/overview_sequence.png" width="100%" alt="Closed-loop Gazebo pursuit: four moments of one episode"/>
 
@@ -262,9 +261,3 @@ Double-click `01-install.cmd`, then `02-demo.cmd` (3-D pursuit) or `03-camera-de
 ## License
 
 [MIT](LICENSE) © 2026 lionblaze-debug
-
-<div align="center">
-
-**If this project helps your research or deployment, a ⭐ star and a share are appreciated — it helps more robotics folks find the Sim2Real checklist.**
-
-</div>
