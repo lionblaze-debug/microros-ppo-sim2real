@@ -375,7 +375,7 @@ def main() -> None:
           "layout.json lists the pan/tilt gimbal joints")
     for token, label in (("GimbalModel", "core.GimbalModel ported from hardware_v11"),
                          ("CameraChain", "core.CameraChain camera geometry"),
-                         ("detect_target_deviation", "normalized image deviation detector"),
+                         ("detect_target_full", "detector output: deviation + normalized bbox size"),
                          ("on_servo_tick", "50 Hz gimbal servo update timer"),
                          ("def _publish_gimbal", "gimbal joint velocity publisher"),
                          ("gimbal.at(stamp)", "bearing composed with the gimbal at capture time"),
@@ -401,6 +401,79 @@ def main() -> None:
     marker_rgb = floats(blue_link.find("visual[@name='blue_marker']/material/diffuse").text)[:3]
     check(marker_rgb[2] > 0.9 and (marker_rgb[2] - marker_rgb[0]) / marker_rgb[2] * 255.0 > float(params["hsv_low_s"]),
           "blue_marker visual stays inside the blue HSV band")
+
+    # ---------------------------------------------------------------- Stage-2: non-privileged range + moving target
+    print("[stage-2: LiDAR-cluster fusion + moving blue target]")
+    moving_world = PKG / "worlds" / "pursuit_L6_moving.world"
+    moving_sdf = PKG / "models" / "blue_target_moving" / "model.sdf"
+    check(moving_world.is_file() and moving_sdf.is_file(),
+          "moving target world and blue_target_moving model are generated")
+    check("world_moving" in layout_doc and "blue_moving" in layout_doc,
+          "layout.json records the moving world and moving target")
+    mw = ET.parse(moving_world).getroot().find("world")
+    state = mw.find("plugin[@name='gazebo_ros_state']")
+    check(state is not None and state.get("filename") == "libgazebo_ros_state.so",
+          "moving world loads libgazebo_ros_state.so (/gazebo/model_states truth)")
+    mincs = {i.findtext("name"): i for i in mw.findall("include")}
+    check(set(mincs) == {"microros_red", "blue_target"}
+          and mincs["blue_target"].findtext("uri") == "model://blue_target_moving",
+          "moving world includes the kinematic blue_target_moving model")
+    bm = ET.parse(moving_sdf).getroot().find("model")
+    check(close(floats(mincs["blue_target"].findtext("pose"))[2], 0.03)
+          and bm.findtext("link/gravity") == "false",
+          "moving blue floats at z=0.03 (gravity off) so the lidar plane still hits its marker")
+    check(bm.get("name") == "blue_target_moving" and bm.findtext("static") == "false"
+          and bm.find("link/inertial") is not None,
+          "blue_target_moving is dynamic with an inertial block")
+    pm = bm.find("plugin[@name='planar_move']")
+    check(pm is not None and pm.get("filename") == "libgazebo_ros_planar_move.so",
+          "blue_target_moving uses libgazebo_ros_planar_move.so")
+    ns, remap = ros_info(pm) if pm is not None else ("", {})
+    check(ns == "/blue" and remap.get("cmd_vel") == "cmd_vel" and remap.get("odom") == "ground_truth",
+          "planar_move: /blue/cmd_vel in, /blue/ground_truth out")
+    check(pm is not None and pm.findtext("publish_odom") == "true"
+          and pm.findtext("publish_odom_tf") == "false",
+          "planar_move publishes odometry only (truth pose comes from model_states)")
+    # geometry must stay identical to the static target (the policy was trained on it)
+    static_boxes = {e.get("name"): e.findtext("geometry/box/size")
+                    for e in blue_root.find("model/link").findall("collision")}
+    moving_boxes = {e.get("name"): e.findtext("geometry/box/size")
+                    for e in bm.find("link").findall("collision")}
+    check(static_boxes == moving_boxes, "moving target collision boxes == static target boxes")
+    check(params["fusion_mode"] == "stage2", "pursuit.yaml: fusion_mode stage2 (non-privileged range)")
+    check(params["model_states_topic"] == "/gazebo/model_states" and params["blue_model_name"] == "blue_target",
+          "pursuit.yaml: model_states truth topic + blue model name")
+    for token in ('DeclareLaunchArgument("fusion_mode"', 'DeclareLaunchArgument("target_mode"',
+                  'DeclareLaunchArgument("blue_speed_min"', 'DeclareLaunchArgument("blue_start_delay_s"',
+                  'DeclareLaunchArgument("blue_pause_s"', 'DeclareLaunchArgument("blue_seed"',
+                  'executable="blue_evader"', "pursuit_L6_moving.world", 'IfCondition('):
+        check(token in launch, f"launch: {token}")
+    for token in ("blue_target_moving/model.config", "blue_target_moving/model.sdf",
+                  "blue_evader = microros_ppo_gz.blue_evader:main"):
+        check(token in setup_py, f"setup.py: {token}")
+    for token in ("<exec_depend>gazebo_msgs</exec_depend>", "<exec_depend>geometry_msgs</exec_depend>"):
+        check(token in pkg_xml, f"package.xml: {token}")
+    for token, label in (("detect_target_full", "bbox detector output (width/height normalized)"),
+                         ("FusionTracker", "Stage-2 camera + LiDAR cluster tracker"),
+                         ("FUSION_SCAN_SLOP_S = 0.075", "scan-camera pairing window"),
+                         ("FUSION_SCORE_MARGIN = 0.12", "ambiguous cluster rejection margin"),
+                         ("FUSION_DEPTH_RATIO = (0.38, 2.0)", "apparent-size depth gate"),
+                         ("def camera_missing", "coasting when the camera misses"),
+                         ("set_blue_truth", "monitor accepts live blue truth")):
+        check(token in core_src, f"core.py: {label}")
+    for token, label in (("fusion_mode", "fusion_mode parameter"),
+                         ("on_camera_frame(", "stage2 camera frame path"),
+                         ("on_model_states", "blue truth subscription"),
+                         ("camera_pos_base", "camera optical centre passed to fusion"),
+                         ("distance_m=", "true distance in status")):
+        check(token in node_src, f"policy_node: {label}")
+    evader_src = (PKG / "microros_ppo_gz/blue_evader.py").read_text(encoding="utf-8")
+    check("pause_s" in evader_src and "pause_until" in evader_src and "def choose_goal" in evader_src
+          and "clearances" in evader_src,
+          "blue_evader: waypoint evader with clearance probes + optional waypoint pauses")
+    check("blue_target_moving" not in WORLD.read_text(encoding="utf-8")
+          and "gazebo_ros_state" not in WORLD.read_text(encoding="utf-8"),
+          "static L6 world is unchanged (Stage-1 A/B still reproducible)")
 
     print(f"\nALL {PASS} CLASSIC ASSET CHECKS PASSED")
 

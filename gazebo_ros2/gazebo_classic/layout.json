@@ -118,5 +118,18 @@
       0.07
     ]
   },
-  "world": "D:\\AI_Project\\MicroROS-PPO-L6-Windows-20261217-174816\\gazebo_ros2\\ros2_ws\\src\\microros_ppo_gz\\worlds\\pursuit_L6.world"
+  "blue_moving": {
+    "shell_size": [
+      0.174,
+      0.112,
+      0.058
+    ],
+    "marker_size": [
+      0.09,
+      0.1,
+      0.07
+    ]
+  },
+  "world": "D:\\AI_Project\\MicroROS-PPO-L6-Windows-20261217-174816\\gazebo_ros2\\ros2_ws\\src\\microros_ppo_gz\\worlds\\pursuit_L6.world",
+  "world_moving": "D:\\AI_Project\\MicroROS-PPO-L6-Windows-20261217-174816\\gazebo_ros2\\ros2_ws\\src\\microros_ppo_gz\\worlds\\pursuit_L6_moving.world"
 }

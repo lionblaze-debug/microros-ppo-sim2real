@@ -6,11 +6,13 @@ so it can be unit-tested on any machine without ROS 2 / Gazebo:
 * DriveModel        - faithful copy of envs/drive.py (saturation, 1-tick delay,
                       first-order wheel lag, accel/brake limits, wheel ceiling)
 * sectors_from_ranges / measurement_twist - LaserScan -> 24 sector features
-* TargetTracker     - fusion-like target state for the stationary blue target
-* ObservationBuilder- assembles the locked 40-dim hardware_v11 observation
+* TargetTracker     - Stage-1 tracker: stationary blue target, camera bearing + GT range
+* FusionTracker     - Stage-2 tracker: camera bearing + LiDAR point clusters
+                      (port of hardware_v11.fusion.Fusion; non-privileged range, moving target)
+* ObservationBuilder- assembles the locked 40-dim hardware_v11 observation (stage1 / stage2)
 * EpisodeMonitor    - capture / collision / timeout rules from envs/pursuit_env.py
-* detect_target_deviation / detect_target_bearing - HSV blob detector matching
-                      hardware_v11 fast vision (normalized horizontal/vertical deviation)
+* detect_target_deviation / detect_target_bearing / detect_target_full - HSV blob detector
+                      matching hardware_v11 fast vision (normalized deviation + bbox size)
 * CameraChain       - 2-axis gimbal camera geometry (hardware_v11.model.CameraChain)
 * GimbalModel       - hardware_v11.control.Gimbal("track") replica (obs[38:40])
 """
@@ -26,6 +28,22 @@ SECTOR_COUNT = 24
 SECTOR_MAX_M = 12.0
 TARGET_AGE_MAX_S = 0.55
 CAMERA_AGE_MAX_S = 0.22
+
+# --- Stage-2 fusion constants (hardware_v11/configs/sensor_timing.yaml + fusion.py) --------
+FUSION_SCAN_SLOP_S = 0.075      # Gazebo LaserScan is instantaneous: |t_scan - t_cam| pairing window
+FUSION_CLUSTER_MIN_M = 0.012    # candidate cluster width (target marker is ~0.10-0.17 m wide)
+FUSION_CLUSTER_MAX_M = 0.29
+FUSION_SEGMENT_GAP_M = 0.11     # range discontinuity that splits one scan into clusters
+FUSION_SCALE_DEPTH_M = 0.070    # marker height: apparent-size depth prior = 0.070 / bbox_h_norm
+FUSION_MIN_HEIGHT_NORM = 0.008
+FUSION_DEPTH_RATIO = (0.38, 2.0)  # cluster depth must lie in this multiple of the prior
+FUSION_AZ_MIN_RAD = 0.050       # camera/cluster azimuth gate = max(0.050, 0.6 * bbox_w_norm)
+FUSION_SCORE_SCALE_MIN = 0.06
+FUSION_SCORE_MARGIN = 0.12      # reject ambiguous scans (second-best within 0.12 of the best)
+FUSION_TARGET_RADIUS_M = 0.06   # cluster centre = surface + 0.06 m along the gated bearing
+FUSION_MAX_TARGET_SPEED = 0.60  # m/s, estimated target velocity clip
+FUSION_MIN_DEPTH_M = 0.02
+FUSION_VELOCITY_DT_S = 0.025    # minimum dt before a new match updates the target velocity
 
 # locked physical constants (configs/action_spec.json, envs/drive.py)
 V_MAX = 0.48
@@ -239,15 +257,23 @@ class CameraChain:
 
 
 class CameraPacket:
-    """One successful camera detection as seen by the gimbal controller."""
+    """One successful camera detection as seen by the gimbal controller.
 
-    __slots__ = ("sequence_id", "sample_timestamp", "horizontal", "vertical")
+    ``width`` / ``height`` are the detection bbox size normalized by the focal length
+    (pixels / f, the same units as hardware_v11.vision.ImageDetection); the Stage-2
+    fusion uses them for the apparent-size depth prior and the azimuth gate.
+    """
 
-    def __init__(self, sequence_id: int, sample_timestamp: float, horizontal: float, vertical: float):
+    __slots__ = ("sequence_id", "sample_timestamp", "horizontal", "vertical", "width", "height")
+
+    def __init__(self, sequence_id: int, sample_timestamp: float, horizontal: float, vertical: float,
+                 width: float = 0.0, height: float = 0.0):
         self.sequence_id = int(sequence_id)
         self.sample_timestamp = float(sample_timestamp)
         self.horizontal = float(horizontal)
         self.vertical = float(vertical)
+        self.width = float(width)
+        self.height = float(height)
 
 
 class GimbalModel:
@@ -395,6 +421,27 @@ def detect_target_deviation(image_bgr, vfov_deg: float = 55.0, hsv_low=(90, 75, 
             (height / 2.0 - (y + h / 2.0)) / focal)
 
 
+def detect_target_full(image_bgr, vfov_deg: float = 55.0, hsv_low=(90, 75, 40),
+                       hsv_high=(137, 255, 255), min_area_px: float = 4.0):
+    """Detector output with bbox size: ``(horizontal, vertical, width_norm, height_norm)``.
+
+    horizontal / vertical are the normalized pixel deviations of detect_target_deviation;
+    width_norm = w_px / f and height_norm = h_px / f use the same focal length
+    f = H / (2 tan(VFOV/2)), matching hardware_v11.vision.ImageDetection.width/height.
+    Returns None when no blue blob passes the HSV band / min area.
+    """
+    box = _detect_target_box(image_bgr, hsv_low=hsv_low, hsv_high=hsv_high, min_area_px=min_area_px)
+    if box is None:
+        return None
+    height, width = image_bgr.shape[:2]
+    x, y, w, h = box
+    focal = height / (2.0 * math.tan(math.radians(vfov_deg) / 2.0))
+    return ((width / 2.0 - (x + w / 2.0)) / focal,
+            (height / 2.0 - (y + h / 2.0)) / focal,
+            float(w) / focal,
+            float(h) / focal)
+
+
 def detect_target_bearing(image_bgr, hfov_rad: float, hsv_low=(90, 75, 40), hsv_high=(137, 255, 255),
                           min_area_px: float = 4.0):
     """Return target bearing in the camera frame (rad, +left), or None if not detected.
@@ -467,22 +514,208 @@ class TargetTracker:
         return np.array([rel[0], rel[1], dvx, dvy, float(self.valid), age], dtype=np.float32)
 
 
+class FusionTracker:
+    """Stage-2 non-privileged tracker: camera bearing + LiDAR point clusters.
+
+    Port of hardware_v11.fusion.Fusion (L6 static target) extended to a moving target:
+      * every camera detection is paired with the closest 360-degree scan
+        (|t_scan - t_cam| <= FUSION_SCAN_SLOP_S);
+      * scan points are rotated/translated to the world with the base pose at the scan
+        stamp, split into contiguous clusters (gap > 0.11 m), and gated by
+        - cluster width 0.012-0.29 m,
+        - camera/cluster azimuth error <= max(0.050, 0.6 * bbox_width_norm),
+        - cluster depth inside 0.38x-2x the apparent-size depth prior 0.070 / bbox_height_norm;
+      * the best unique cluster (second-best must be >= 0.12 score behind) yields the
+        target position; consecutive matches estimate the target velocity
+        (clipped to 0.60 m/s, low-pass .65/.35); ambiguous scans are rejected;
+      * with no fresh match the last estimate coasts for <= 0.55 s (valid=0, age grows).
+    """
+
+    def __init__(self, max_target_speed: float = FUSION_MAX_TARGET_SPEED) -> None:
+        self.max_target_speed = float(max_target_speed)
+        self.reset()
+
+    def reset(self) -> None:
+        self.position = None
+        self.velocity = np.zeros(2, dtype=np.float64)
+        self.timestamp = None
+        self.valid = False
+        self.pair = None
+        self.reason = "waiting"
+        self.last_debug = {}
+
+    def update(self, tc: float, bearing_world: float, origin_world, width_norm: float,
+               height_norm: float, scan, pose_at) -> None:
+        """Fuse one camera detection with the paired scan.
+
+        tc               : camera capture time (s)
+        bearing_world    : target azimuth from the captured optical ray (rad, world frame)
+        origin_world     : camera optical centre on the ground plane (world xy, m)
+        width_norm/height_norm : detection bbox size normalized by the focal length
+        scan             : ``(stamp, angles_rad, ranges_m)`` or None
+        pose_at(stamp)   : -> ``(np.array([x, y]), yaw)`` at a past timestamp (or None)
+        """
+        if scan is None:
+            self.valid = False
+            self.reason = "scan_missing_or_stale"
+            self.last_debug = {"why": "no_scan_in_window"}
+            return
+        scan_stamp, angles, ranges = scan
+        scan_stamp = float(scan_stamp)
+        if abs(scan_stamp - float(tc)) > FUSION_SCAN_SLOP_S:
+            self.valid = False
+            self.reason = "scan_missing_or_stale"
+            self.last_debug = {"why": "scan_too_far", "gap": round(scan_stamp - float(tc), 4)}
+            return
+        pair = (round(float(tc), 6), round(scan_stamp, 6))
+        if pair == self.pair:
+            return                                   # this (camera frame, scan) was already fused
+        pose_scan = pose_at(scan_stamp)
+        if pose_scan is None:
+            self.valid = False
+            self.reason = "pose_missing"
+            return
+        self.pair = pair
+        self.valid = False
+        xy_scan, yaw_scan = pose_scan
+        debug = {"tc": round(float(tc), 4), "scan": round(scan_stamp, 4)}
+        self.last_debug = debug
+        angles = np.asarray(angles, dtype=np.float64)
+        ranges = np.asarray(ranges, dtype=np.float64)
+        valid = np.isfinite(angles) & np.isfinite(ranges) & (ranges >= 0.03) & (ranges <= 12.0)
+        index = np.flatnonzero(valid)
+        debug["n_valid"] = int(index.size)
+        if index.size < 2:
+            self.reason = "point_time_or_no_range"
+            return
+        local = np.column_stack([ranges[index] * np.cos(angles[index]),
+                                 ranges[index] * np.sin(angles[index])])
+        cos_s, sin_s = math.cos(yaw_scan), math.sin(yaw_scan)
+        world = np.column_stack([xy_scan[0] + cos_s * local[:, 0] - sin_s * local[:, 1],
+                                 xy_scan[1] + sin_s * local[:, 0] + cos_s * local[:, 1]])
+        # contiguous clusters: break where consecutive scan points jump > 0.11 m
+        gaps = np.linalg.norm(np.diff(world, axis=0), axis=1) > FUSION_SEGMENT_GAP_M
+        segments = np.split(np.arange(index.size), np.flatnonzero(gaps) + 1)
+        # a 360-degree sweep wraps: merge the last and first cluster when both ends are valid
+        if (len(segments) > 1 and valid[0] and valid[-1]
+                and np.linalg.norm(world[0] - world[-1]) < FUSION_SEGMENT_GAP_M):
+            segments = [np.r_[segments[-1], segments[0]], *segments[1:-1]]
+
+        scale_depth = FUSION_SCALE_DEPTH_M / max(float(height_norm), FUSION_MIN_HEIGHT_NORM)
+        debug["scale"] = round(scale_depth, 3)
+        debug["n_seg"] = int(len(segments))
+        origin = np.asarray(origin_world, dtype=np.float64).reshape(2)
+        debug["origin"] = [round(float(origin[0]), 3), round(float(origin[1]), 3)]
+        debug["bearing"] = round(float(bearing_world), 3)
+        prior = (self.position is not None and self.timestamp is not None
+                 and 0.0 <= float(tc) - self.timestamp < TARGET_AGE_MAX_S)
+        delta = scan_stamp - float(tc)
+        candidates = []
+        notes = []
+        for member in segments:
+            if member.size < 2:
+                continue
+            points = world[member]
+            width = float(np.linalg.norm(np.ptp(points, axis=0)))
+            if not (FUSION_CLUSTER_MIN_M < width < FUSION_CLUSTER_MAX_M):
+                continue
+            note = {"w": round(width, 3)}
+            aligned = points - self.velocity * delta if prior else points
+            surface = np.median(aligned, axis=0)
+            vector = surface - origin
+            depth = float(np.linalg.norm(vector))
+            if depth < FUSION_MIN_DEPTH_M:
+                continue
+            offset = wrap(math.atan2(vector[1], vector[0]) - float(bearing_world))
+            azimuth_error = abs(offset)
+            note.update(depth=round(depth, 3), az=round(azimuth_error, 3),
+                        az_at=round(math.atan2(vector[1], vector[0]), 3))
+            notes.append(note)
+            if azimuth_error > max(FUSION_AZ_MIN_RAD, float(width_norm) * 0.6):
+                note["rej"] = "az"
+                continue
+            if not (FUSION_DEPTH_RATIO[0] * scale_depth <= depth <= FUSION_DEPTH_RATIO[1] * scale_depth):
+                note["rej"] = "depth"
+                continue
+            angle = float(bearing_world) + 0.25 * offset
+            centre = origin + (depth + FUSION_TARGET_RADIUS_M) * np.array([math.cos(angle), math.sin(angle)])
+            score = (azimuth_error / max(FUSION_SCORE_SCALE_MIN, float(width_norm))
+                     + 0.6 * abs(math.log(depth / scale_depth)))
+            if prior:
+                predicted = (self.position + self.velocity * (float(tc) - self.timestamp))
+                score += min(1.0, float(np.linalg.norm(centre - predicted))) * 0.6
+            candidates.append((score, centre))
+        candidates.sort(key=lambda item: item[0])
+        debug["notes"] = notes[:8]
+        debug["cand"] = len(candidates)
+        if not candidates or (len(candidates) > 1
+                              and candidates[1][0] - candidates[0][0] < FUSION_SCORE_MARGIN):
+            self.reason = "cluster_absent_or_ambiguous"
+            return
+        position = candidates[0][1]
+        dt = float(tc) - self.timestamp if self.timestamp is not None else 0.0
+        if prior and dt > FUSION_VELOCITY_DT_S:
+            velocity = (position - self.position) / dt
+            speed = float(np.linalg.norm(velocity))
+            if speed > 1e-9:
+                velocity = velocity * min(1.0, self.max_target_speed / speed)
+            self.velocity = 0.65 * self.velocity + 0.35 * velocity
+        elif not prior:
+            self.velocity[:] = 0.0
+        if self.position is None or dt >= 0.0:
+            self.position = np.asarray(position, dtype=np.float64)
+            self.timestamp = float(tc)
+        self.valid = True
+        self.reason = "matched"
+
+    def camera_missing(self) -> None:
+        """No usable camera detection this cycle: the track coasts (valid=0)."""
+        self.valid = False
+        self.reason = "camera_missing_or_stale"
+
+    def features(self, now: float, red_xy, red_yaw: float, v: float, omega: float) -> np.ndarray:
+        """obs[24:30]: target dx, dy, dvx, dvy in the base frame, valid bit, age."""
+        if self.position is None or self.timestamp is None or red_xy is None:
+            return np.array([0.0, 0.0, 0.0, 0.0, 0.0, TARGET_AGE_MAX_S], dtype=np.float32)
+        age = float(now - self.timestamp)
+        if age >= TARGET_AGE_MAX_S or age < 0.0:
+            return np.array([0.0, 0.0, 0.0, 0.0, 0.0, TARGET_AGE_MAX_S], dtype=np.float32)
+        inv = rotation(red_yaw).T
+        world_rel = self.position + self.velocity * age - np.asarray(red_xy, dtype=np.float64)
+        rel = inv @ world_rel
+        dv = inv @ self.velocity - np.array([v, 0.0]) - omega * np.array([-rel[1], rel[0]])
+        return np.array([rel[0], rel[1], dv[0], dv[1], float(self.valid), age], dtype=np.float32)
+
+
 # --------------------------------------------------------------------------- #
 # observation builder
 # --------------------------------------------------------------------------- #
 class ObservationBuilder:
-    """Holds the latest sensor products and builds the 40D hardware_v11 vector."""
+    """Holds the latest sensor products and builds the 40D hardware_v11 vector.
 
-    def __init__(self, hfov_rad: float = 1.3599836) -> None:
+    ``fusion_mode="stage1"`` reproduces the privileged baseline (target range from the
+    ground-truth target position); ``"stage2"`` uses :class:`FusionTracker` (camera
+    bearing + LiDAR point clusters) and never sees the true target position.
+    """
+
+    def __init__(self, hfov_rad: float = 1.3599836, fusion_mode: str = "stage1") -> None:
         self.hfov = float(hfov_rad)
+        mode = str(fusion_mode).strip().lower()
+        if mode not in ("stage1", "stage2"):
+            raise ValueError(f"unknown fusion_mode: {fusion_mode!r}")
+        self.fusion_mode = mode
         self.tracker = TargetTracker()
+        self.fusion = FusionTracker()
         self.reset()
 
     def reset(self) -> None:
         self.tracker.reset()
+        self.fusion.reset()
         self.scan_time = None
         self.sector_features = np.full(SECTOR_COUNT, SECTOR_MAX_M, dtype=np.float32)
         self.scan_stamp = None
+        self.scan_history = deque(maxlen=12)   # [(stamp, angles, ranges)] for Stage-2 pairing
+        self.pending_camera = None             # Stage-2 camera detection awaiting its scan
         self.red_xy = None            # latest ground-truth base position (world)
         self.red_yaw = 0.0
         self.red_stamp = None
@@ -495,8 +728,11 @@ class ObservationBuilder:
 
     # -- inputs ------------------------------------------------------------
     def set_scan(self, stamp: float, angles, ranges) -> None:
+        angles = np.asarray(angles, dtype=np.float64)
+        ranges = np.asarray(ranges, dtype=np.float64)
         self.sector_features = sectors_from_ranges(angles, ranges)
         self.scan_stamp = float(stamp)
+        self.scan_history.append((float(stamp), angles, ranges))
 
     def set_odom(self, stamp: float, x: float, y: float, yaw: float) -> None:
         stamp = float(stamp)
@@ -541,25 +777,46 @@ class ObservationBuilder:
     def set_joint_state(self, joint_velocities: dict) -> None:
         self.measured = np.asarray(measurement_twist(joint_velocities), dtype=np.float64)
 
-    def on_camera_frame(self, capture_time: float, bearing_or_none, range_m_or_none) -> None:
+    def on_camera_frame(self, capture_time: float, bearing_or_none, range_m_or_none,
+                        width_norm: float = 0.0, height_norm: float = 0.0,
+                        camera_pos_base=None) -> None:
         """Result of one decoded camera frame.
 
         bearing_or_none : target bearing in the base frame at capture time (rad, +left)
                           from the image detector, or None when nothing was detected.
-        range_m_or_none : distance to the target at capture time. In the Gazebo
-                          Stage-1 setup this comes from the ground-truth odometry
-                          (privileged). Stage-2 replaces it with the LiDAR cluster
-                          range, like hardware_v11.fusion does.
+        range_m_or_none : Stage-1 only: distance to the target at capture time, from the
+                          ground-truth target position (privileged). Ignored in Stage-2.
+        width_norm, height_norm : Stage-2: detection bbox size normalized by the focal
+                          length (pixels / f), as in hardware_v11.vision.ImageDetection.
+        camera_pos_base : camera optical centre in the base frame (from CameraChain), or
+                          None to use the base origin.
 
-        The measurement is expressed in the world with the base pose at the capture
-        timestamp (training-consistent: hardware_v11.fusion uses the pose at the
-        packet timestamp), then re-projected into the current base frame on every
-        build() so robot motion during the frame delay is accounted for.
+        Stage-1 expresses the measurement in the world with the base pose at the capture
+        timestamp (training-consistent); Stage-2 stores the pending detection and fuses
+        it with the closest LiDAR scan (FusionTracker.update) -- no target range is used.
         """
         pose = self.pose_at(capture_time)
         if pose is None:
             return
         red_xy, red_yaw = pose
+        if self.fusion_mode == "stage2":
+            if bearing_or_none is None:
+                self.tracker.on_camera_frame(capture_time, red_xy, red_yaw, None)
+                self.pending_camera = None
+                self.fusion.camera_missing()
+                return
+            bearing = float(bearing_or_none)
+            self.camera_bearing_world = float(red_yaw) + bearing
+            self.camera_success_time = float(capture_time)
+            camera_offset = (np.zeros(2) if camera_pos_base is None
+                             else np.asarray(camera_pos_base, dtype=np.float64).reshape(-1)[:2])
+            origin_world = np.asarray(red_xy, dtype=np.float64) + rotation(red_yaw) @ camera_offset
+            self.pending_camera = dict(capture_time=float(capture_time), bearing=bearing,
+                                       bearing_world=self.camera_bearing_world,
+                                       origin_world=origin_world,
+                                       width_norm=float(width_norm), height_norm=float(height_norm))
+            self._run_fusion()
+            return
         if bearing_or_none is None or range_m_or_none is None:
             self.tracker.on_camera_frame(capture_time, red_xy, red_yaw, None)
             return
@@ -568,6 +825,21 @@ class ObservationBuilder:
         self.camera_bearing_world = float(red_yaw) + bearing
         self.camera_success_time = float(capture_time)
         self.tracker.on_camera_frame(capture_time, red_xy, red_yaw, measured_xy)
+
+    def _run_fusion(self) -> None:
+        """Stage-2: pair the pending camera detection with the closest scan and fuse."""
+        pending = self.pending_camera
+        if self.fusion_mode != "stage2" or pending is None:
+            return
+        tc = pending["capture_time"]
+        best = None
+        best_gap = FUSION_SCAN_SLOP_S + 1e-9
+        for stamp, angles, ranges in self.scan_history:
+            gap = abs(float(stamp) - tc)
+            if gap <= best_gap:
+                best, best_gap = (float(stamp), angles, ranges), gap
+        self.fusion.update(tc, pending["bearing_world"], pending["origin_world"],
+                           pending["width_norm"], pending["height_norm"], best, self.pose_at)
 
     def set_last_command(self, v: float, omega: float) -> None:
         self.last_command[:] = [v, omega]
@@ -584,7 +856,11 @@ class ObservationBuilder:
 
     def build(self, now: float):
         v, omega = float(self.measured[0]), float(self.measured[1])
-        target = self.tracker.features(now, self.red_xy, self.red_yaw, v, omega)
+        if self.fusion_mode == "stage2":
+            self._run_fusion()                      # retry pairing if the scan arrived late
+            target = self.fusion.features(now, self.red_xy, self.red_yaw, v, omega)
+        else:
+            target = self.tracker.features(now, self.red_xy, self.red_yaw, v, omega)
 
         gimbal = self.gimbal.copy()                  # pan/tilt estimate from the gimbal model
         if self.camera_success_time is None:
@@ -602,29 +878,52 @@ class ObservationBuilder:
             self.last_command.astype(np.float32), camera, gimbal,
         ]).astype(np.float32)
         obs = np.clip(obs, LOW, HIGH)
-        return obs, dict(fusion_valid=float(target[4]), fusion_age=float(target[5]),
-                         target_dx=float(target[0]), target_dy=float(target[1]),
-                         camera_valid=float(camera[2]), camera_age=float(camera[3]),
-                         measured_v=v, measured_omega=omega,
-                         gimbal_pan=float(gimbal[0]), gimbal_tilt=float(gimbal[1]))
+        diag = dict(fusion_valid=float(target[4]), fusion_age=float(target[5]),
+                    target_dx=float(target[0]), target_dy=float(target[1]),
+                    camera_valid=float(camera[2]), camera_age=float(camera[3]),
+                    measured_v=v, measured_omega=omega,
+                    gimbal_pan=float(gimbal[0]), gimbal_tilt=float(gimbal[1]))
+        if self.fusion_mode == "stage2":
+            diag["fusion_mode"] = "stage2"
+            diag["fusion_reason"] = self.fusion.reason
+            diag["target_velocity"] = [round(float(self.fusion.velocity[0]), 3),
+                                       round(float(self.fusion.velocity[1]), 3)]
+            diag["fusion_debug"] = self.fusion.last_debug
+        return obs, diag
 
 
 # --------------------------------------------------------------------------- #
 # episode monitor (capture / collision / timeout, geometric approximation)
 # --------------------------------------------------------------------------- #
 class EpisodeMonitor:
+    """Capture / collision / timeout referee.
+
+    The blue-target pose used here is simulation *truth* (adjudication only, never fed
+    to the policy). Static Stage-1 runs use the configured ``blue_xy`` with yaw 0;
+    moving-target runs call :meth:`set_blue_truth` with the live model pose.
+    """
+
     def __init__(self, obstacles, blue_xy=(0.562651, 0.102049), blue_half=(0.087, 0.056),
                  arena_half: float = ARENA_HALF, episode_seconds: float = EPISODE_SECONDS,
                  control_dt: float = 0.05):
         self.obstacles = [(float(x), float(y), 0.23, 0.23) for x, y in obstacles]
+        self.blue_spawn = np.asarray(blue_xy, dtype=np.float64)
         self.blue_xy = np.asarray(blue_xy, dtype=np.float64)
+        self.blue_yaw = 0.0
         self.blue_half = np.asarray(blue_half, dtype=np.float64)
         self.arena_half = float(arena_half)
         self.episode_seconds = float(episode_seconds)
         self.dt = float(control_dt)
         self.reset()
 
+    def set_blue_truth(self, x: float, y: float, yaw: float = 0.0) -> None:
+        """Live blue-target pose from simulation truth (referee only)."""
+        self.blue_xy = np.array([float(x), float(y)], dtype=np.float64)
+        self.blue_yaw = float(yaw)
+
     def reset(self) -> None:
+        self.blue_xy = self.blue_spawn.copy()
+        self.blue_yaw = 0.0
         self.started = None
         self.hold = 0.0
         self.distance = None
@@ -674,7 +973,7 @@ class EpisodeMonitor:
         red_xy = np.asarray(red_xy, dtype=np.float64)
         centre = red_xy + rotation(red_yaw) @ np.asarray(RED_BOX_OFFSET, dtype=np.float64)
         for half in BLUE_BOX_HALVES:
-            if self._obb_overlap(centre, RED_BOX_HALF, red_yaw, self.blue_xy, half, 0.0):
+            if self._obb_overlap(centre, RED_BOX_HALF, red_yaw, self.blue_xy, half, self.blue_yaw):
                 return True
         return False
 

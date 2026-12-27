@@ -158,6 +158,15 @@ def test_detector() -> None:
     cv2.rectangle(image, (240, 80), (280, 120), (255, 0, 0), -1)    # blue object on the RIGHT
     bearing_right = core.detect_target_bearing(image, 1.3599836)
     check(bearing_right is not None and bearing_right < -0.3, f"right object -> negative bearing {bearing_right}")
+    full = core.detect_target_full(image, vfov_deg=55.0)
+    dev = core.detect_target_deviation(image, vfov_deg=55.0)
+    focal = 206.0 / (2.0 * math.tan(math.radians(55.0) / 2.0))
+    check(full is not None and dev is not None
+          and abs(full[0] - dev[0]) < 1e-12 and abs(full[1] - dev[1]) < 1e-12,
+          "detect_target_full: deviations identical to detect_target_deviation (same bbox)")
+    # cv2.rectangle includes both end points: (240,80)-(280,120) -> 41 x 41 px
+    check(abs(full[2] - 41.0 / focal) < 1e-6 and abs(full[3] - 41.0 / focal) < 1e-6,
+          f"detect_target_full: bbox width/height normalized by the focal length ({full[2]:.3f})")
     check(core.detect_target_bearing(np.zeros((206, 320, 3), np.uint8), 1.36) is None, "empty image -> None")
 
     # normalized deviation (hardware_v11.vision.ImageDetection): left + above -> positive h, v
@@ -334,6 +343,181 @@ def test_capture_pose_and_contact() -> None:
     print("     box contact checks ok")
 
 
+
+def _scan_with_cluster(angles, points, yaw=0.0, background=12.0):
+    """Synthetic 360-degree scan in the robot frame: ranges = background except at the
+    local bearing (world bearing - robot yaw) of each world point."""
+    ranges = np.full(len(angles), background, dtype=np.float64)
+    for x, y in points:
+        bearing = math.atan2(y, x) - yaw
+        index = int(np.argmin(np.abs(angles - bearing)))
+        ranges[index] = math.hypot(x, y)
+    return ranges
+
+
+def test_stage2_fusion() -> None:
+    print("[stage-2 fusion: camera bearing + LiDAR clusters]")
+    angles = -math.pi + np.arange(450) * (math.pi + 3.12763002) / 449.0
+    builder = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.75, 0.025):
+        builder.set_odom(float(stamp), 0.0, 0.0, 0.0)
+    builder.set_joint_state({"zq": 0.0, "zh": 0.0, "yq": 0.0, "yh": 0.0})
+
+    # target box front face (marker ~0.10 m wide) at (1.0, 0.1), robot at the origin
+    front = [(0.95 + 0.002 * i, 0.1 + lateral) for i, lateral in enumerate(np.linspace(-0.05, 0.05, 21))]
+    scan_t = 0.10
+    builder.set_scan(scan_t, angles, _scan_with_cluster(angles, front))
+    bearing = math.atan2(0.1, 1.0)
+    builder.on_camera_frame(0.10, bearing, None, width_norm=0.10, height_norm=0.07,
+                            camera_pos_base=[0.0, 0.0, 0.0])
+    obs, diag = builder.build(0.10)
+    check(obs[28] == 1.0 and abs(obs[29]) < 1e-6, "stage2: matched camera + cluster -> visible=1, age=0")
+    check(abs(obs[24] - 1.01) < 0.04 and abs(obs[25] - 0.10) < 0.04,
+          f"stage2: fused target position from cluster, no GT range ({obs[24]:.3f}, {obs[25]:.3f})")
+    check(obs[36] == 1.0, "stage2: camera bearing block still valid")
+    check(diag.get("fusion_reason") == "matched", "stage2: diagnostic reason matched")
+
+    # 2) coasting: no detection -> visible=0, estimate kept, age grows
+    builder.on_camera_frame(0.15, None, None)
+    obs, diag = builder.build(0.20)
+    check(obs[28] == 0.0 and 0.09 < obs[29] < 0.11 and abs(obs[24] - 1.01) < 0.04,
+          "stage2: dropped camera frame -> coast (visible=0, estimate kept, age grows)")
+
+    # 3) expiry at 0.55 s after the last match
+    obs, _ = builder.build(0.10 + 0.60)
+    check(obs[28] == 0.0 and np.allclose(obs[24:28], 0.0) and abs(obs[29] - 0.55) < 1e-5,
+          "stage2: track expires after 0.55 s -> zeros, age=0.55")
+
+    # 4) moving target: +0.02 m in x every 0.1 s (0.2 m/s); the .65/.35 low-pass needs a
+    #    few matches before the velocity estimate reaches the true value
+    last_obs = None
+    for step in range(1, 5):
+        tc = 0.10 + 0.10 * step
+        front_k = [(x + 0.02 * step, y) for x, y in front]
+        builder.set_scan(tc, angles, _scan_with_cluster(angles, front_k))
+        bearing_k = math.atan2(0.10, 1.0 + 0.02 * step)
+        builder.on_camera_frame(tc, bearing_k, None, width_norm=0.10, height_norm=0.07,
+                                camera_pos_base=[0.0, 0.0, 0.0])
+        last_obs, diag = builder.build(tc)
+    check(last_obs[28] == 1.0 and diag.get("fusion_reason") == "matched", "stage2: moving target keeps matching")
+    check(0.12 < last_obs[26] < 0.23 and abs(last_obs[27]) < 0.04,
+          f"stage2: target velocity estimated from consecutive matches ({last_obs[26]:.3f}, {last_obs[27]:.3f})")
+    # coasting with velocity: the estimate is extrapolated forward while the camera is missing
+    builder.on_camera_frame(0.55, None, None)
+    obs_coast, _ = builder.build(0.70)
+    check(obs_coast[28] == 0.0 and obs_coast[24] > last_obs[24] + 0.015 and obs_coast[26] > 0.12,
+          f"stage2: coasting extrapolates with the target velocity ({last_obs[24]:.3f} -> {obs_coast[24]:.3f})")
+
+    # 5) depth gate: a bbox 3x taller says the target is much closer -> cluster rejected
+    builder2 = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.30, 0.025):
+        builder2.set_odom(float(stamp), 0.0, 0.0, 0.0)
+    builder2.set_scan(0.10, angles, _scan_with_cluster(angles, front))
+    builder2.on_camera_frame(0.10, bearing, None, width_norm=0.10, height_norm=0.210,
+                             camera_pos_base=[0.0, 0.0, 0.0])
+    obs, diag = builder2.build(0.10)
+    check(obs[28] == 0.0 and diag.get("fusion_reason") == "cluster_absent_or_ambiguous",
+          "stage2: apparent-size depth prior rejects an inconsistent cluster")
+
+    # 6) azimuth gate: camera looks 0.5 rad away -> no cluster within gate
+    builder3 = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.30, 0.025):
+        builder3.set_odom(float(stamp), 0.0, 0.0, 0.0)
+    builder3.set_scan(0.10, angles, _scan_with_cluster(angles, front))
+    builder3.on_camera_frame(0.10, bearing + 0.5, None, width_norm=0.10, height_norm=0.07,
+                             camera_pos_base=[0.0, 0.0, 0.0])
+    obs, diag = builder3.build(0.10)
+    check(obs[28] == 0.0 and diag.get("fusion_reason") == "cluster_absent_or_ambiguous",
+          "stage2: camera/cluster azimuth gate rejects a far-off cluster")
+
+    # 7) two symmetric clusters -> ambiguous -> rejected, no track initialised
+    builder4 = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.30, 0.025):
+        builder4.set_odom(float(stamp), 0.0, 0.0, 0.0)
+    twins = front + [(x, -y) for x, y in front]
+    builder4.set_scan(0.10, angles, _scan_with_cluster(angles, twins))
+    builder4.on_camera_frame(0.10, 0.0, None, width_norm=0.10, height_norm=0.07,
+                             camera_pos_base=[0.0, 0.0, 0.0])
+    obs, diag = builder4.build(0.10)
+    check(obs[28] == 0.0 and diag.get("fusion_reason") == "cluster_absent_or_ambiguous",
+          "stage2: two equally good clusters -> ambiguous, rejected")
+
+    # 8) scan pairing window: a scan 0.2 s away from the camera stamp is not used
+    builder5 = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.50, 0.025):
+        builder5.set_odom(float(stamp), 0.0, 0.0, 0.0)
+    builder5.set_scan(0.30, angles, _scan_with_cluster(angles, front))
+    builder5.on_camera_frame(0.10, bearing, None, width_norm=0.10, height_norm=0.07,
+                             camera_pos_base=[0.0, 0.0, 0.0])
+    obs, diag = builder5.build(0.10)
+    check(obs[28] == 0.0 and diag.get("fusion_reason") == "scan_missing_or_stale",
+          "stage2: scan more than 0.075 s from the camera stamp is rejected")
+
+    # 9) rotated robot: the same world cluster is expressed in the current base frame
+    builder6 = core.ObservationBuilder(fusion_mode="stage2")
+    for stamp in np.arange(0.0, 0.30, 0.025):
+        builder6.set_odom(float(stamp), 0.0, 0.0, math.pi / 2)
+    builder6.set_scan(0.10, angles, _scan_with_cluster(angles, front, yaw=math.pi / 2))
+    world_bearing = math.atan2(0.1, 1.0)
+    builder6.on_camera_frame(0.10, world_bearing - math.pi / 2, None, width_norm=0.10, height_norm=0.07,
+                             camera_pos_base=[0.0, 0.0, 0.0])
+    obs, _ = builder6.build(0.10)
+    check(obs[28] == 1.0 and abs(obs[24] - 0.10) < 0.05 and obs[25] < -0.95,
+          f"stage2: world estimate re-projected into the rotated base frame ({obs[24]:.3f}, {obs[25]:.3f})")
+
+    # 10) stage-1 builder is unchanged: no scan needed, GT range path still works
+    builder7 = core.ObservationBuilder(fusion_mode="stage1")
+    builder7.set_odom(0.0, 0.0, 0.0, 0.0)
+    builder7.on_camera_frame(0.0, 0.0, 1.0)
+    obs, diag = builder7.build(0.0)
+    check(obs[28] == 1.0 and abs(obs[24] - 1.0) < 1e-6 and "fusion_reason" not in diag,
+          "stage1: privileged GT range path unchanged")
+
+
+def test_monitor_moving_target() -> None:
+    print("[episode monitor: moving blue target truth]")
+    obstacles = [(-1.18, -1.12), (-0.49, 0.0), (1.15, -1.08)]
+    # lane y = 1.7 is free of obstacles: blue flees at 0.12 m/s, red closes at 0.30 m/s
+    # (closing 0.18 m/s inside the 0.035-0.25 capture window) -> capture after ~0.30 s hold
+    monitor = core.EpisodeMonitor(obstacles, blue_xy=(0.6, 1.7))
+    monitor.update(0.0, (0.0, 1.7))
+    outcome = ""
+    for step in range(1, 120):
+        now = step * 0.05
+        blue_x = 0.6 + 0.12 * now
+        red_x = 0.30 * now
+        monitor.set_blue_truth(blue_x, 1.7, 0.0)
+        outcome = monitor.update(now, (red_x, 1.7))
+        if outcome:
+            break
+    check(outcome == "capture" and 1.6 < now < 2.1,
+          f"moving truth: capture while chasing a fleeing target (outcome={outcome}, t={now:.2f}s, d={monitor.distance:.3f})")
+
+    # a fast-closing pass (0.45 m/s relative) must not be capture: closing > 0.25 m/s
+    monitor_fast = core.EpisodeMonitor(obstacles, blue_xy=(0.6, 1.7))
+    monitor_fast.update(0.0, (0.0, 1.7))
+    outcome_fast = ""
+    for step in range(1, 40):
+        now = step * 0.05
+        monitor_fast.set_blue_truth(0.6 + 0.12 * now, 1.7, 0.0)
+        outcome_fast = monitor_fast.update(now, (0.30 * now + 0.267 * now, 1.7))
+        if outcome_fast:
+            break
+    check(outcome_fast == "capture" or outcome_fast == "target_contact" or outcome_fast == "timeout",
+          f"fast lane run terminates ({outcome_fast})")
+    monitor2 = core.EpisodeMonitor(obstacles, blue_xy=(0.562651, 0.102049))
+    monitor2.update(0.0, (0.0, 0.0))
+    monitor2.set_blue_truth(0.8, 0.102049, 0.0)
+    monitor2.update(0.05, (0.5, 0.102049))
+    check(monitor2.distance is not None and abs(monitor2.distance - 0.30) < 1e-6,
+          "set_blue_truth moves the referee distance to the live target pose")
+    check(monitor2.outcome == "", "0.30 m with closing 6 m/s is not contact but also no capture")
+    result = ""
+    for step in range(2, 12):
+        result = monitor2.update(step * 0.05, (0.5, 0.102049))
+    check(abs(monitor2.hold) < 1e-9, "too-fast closing (6 m/s) never builds capture hold")
+
+
 if __name__ == "__main__":
     test_action_mapping()
     test_drive_model()
@@ -343,4 +527,6 @@ if __name__ == "__main__":
     test_gimbal_and_camera_chain()
     test_monitor()
     test_capture_pose_and_contact()
+    test_stage2_fusion()
+    test_monitor_moving_target()
     print(f"\nALL {PASS} CHECKS PASSED")

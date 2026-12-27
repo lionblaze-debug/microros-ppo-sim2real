@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="blue_target_moving">
+    <pose>0 0 0 0 0 0</pose>
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="blue_body">
+      <pose>0 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <pose>0 0 0.06 0 0 0</pose>
+        <mass>1.2</mass>
+        <inertia>
+          <ixx>0.004</ixx>
+          <iyy>0.004</iyy>
+          <izz>0.006</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="blue_shell">
+        <pose>0 0 0.059 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.174 0.112 0.058</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.15</mu>
+              <mu2>0.15</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>10000000</kp>
+              <kd>100</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="blue_shell">
+        <pose>0 0 0.059 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.174 0.112 0.058</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.21 0.25 1</ambient>
+          <diffuse>0.2 0.21 0.25 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <collision name="blue_marker">
+        <pose>0 0 0.117 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.1 0.07</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.15</mu>
+              <mu2>0.15</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>10000000</kp>
+              <kd>100</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="blue_marker">
+        <pose>0 0 0.117 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.1 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03 0.4 1 1</ambient>
+          <diffuse>0.03 0.4 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </link>
+    <plugin name="planar_move" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <namespace>/blue</namespace>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=ground_truth</remapping>
+      </ros>
+      <update_rate>50.0</update_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>blue_body</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>

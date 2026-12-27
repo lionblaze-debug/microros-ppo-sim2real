@@ -484,9 +484,66 @@ def build_blue() -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# Moving blue target (Stage-2): same boxes, driven kinematically by
+# libgazebo_ros_planar_move.so (/blue/cmd_vel -> /blue/ground_truth)
+# --------------------------------------------------------------------------- #
+def build_blue_moving() -> dict:
+    root = ET.Element("sdf", version=SDF_VERSION)
+    model = add(root, "model", name="blue_target_moving")
+    pose(model)
+    add(model, "static", "false")
+    add(model, "self_collide", "false")
+    link = add(model, "link", name="blue_body")
+    pose(link)
+    # gravity off: keep the target at the same height as the static target (body z=0.03,
+    # shell bottom 0.06 m above the floor -> marker spans z 0.112-0.182 m). A resting
+    # dynamic body settles with its shell on the floor and its marker top at 0.122 m,
+    # 2 mm below the red lidar plane (z~0.124 m), which made the moving target invisible
+    # to /red/scan. With gravity disabled planar_move still drives the body kinematically.
+    add(link, "gravity", "false")
+    inertial = add(link, "inertial")
+    pose(inertial, "0 0 0.06")
+    add(inertial, "mass", "1.2")
+    inertia = add(inertial, "inertia")
+    for key, value in (("ixx", 0.004), ("iyy", 0.004), ("izz", 0.006),
+                       ("ixy", 0.0), ("ixz", 0.0), ("iyz", 0.0)):
+        add(inertia, key, num(value))
+
+    def box(name, center_z, size, rgba):
+        for kind in ("collision", "visual"):
+            node = add(link, kind, name=name)
+            pose(node, f"0 0 {num(center_z)}")
+            add(add(add(node, "geometry"), "box"), "size", vec(size))
+            if kind == "collision":
+                # low sliding friction: planar_move drives the body kinematically and a
+                # collision with the red car must not make the target snag on the floor
+                surface(node, 0.15)
+            else:
+                material(node, rgba)
+
+    box("blue_shell", 0.059, (0.174, 0.112, 0.058), (0.20, 0.21, 0.25, 1.0))
+    box("blue_marker", 0.117, (0.09, 0.10, 0.07), (0.03, 0.4, 1.0, 1.0))
+
+    plugin = add(model, "plugin", name="planar_move", filename="libgazebo_ros_planar_move.so")
+    ros_block(plugin, "/blue", [("cmd_vel", "cmd_vel"), ("odom", "ground_truth")])
+    add(plugin, "update_rate", "50.0")
+    add(plugin, "publish_odom", "true")
+    add(plugin, "publish_odom_tf", "false")
+    add(plugin, "publish_wheel_tf", "false")
+    add(plugin, "odometry_frame", "odom")
+    add(plugin, "robot_base_frame", "blue_body")
+
+    directory = OUT_MODELS / "blue_target_moving"
+    save(directory / "model.sdf", root)
+    save(directory / "model.config",
+         model_config("blue_target_moving", "Kinematic moving blue target (Stage-2 pursuit scene)"))
+    return dict(shell_size=[0.174, 0.112, 0.058], marker_size=[0.09, 0.10, 0.07])
+
+
+# --------------------------------------------------------------------------- #
 # World (Gazebo Classic .world, SDF 1.6)
 # --------------------------------------------------------------------------- #
-def build_world() -> dict:
+def build_world(moving: bool = False) -> dict:
     root = ET.Element("sdf", version=SDF_VERSION)
     world = add(root, "world", name="pursuit")
     add(world, "gravity", "0 0 -9.8")
@@ -571,13 +628,22 @@ def build_world() -> dict:
 
     bx, by = LAYOUT["blue_xy"]
     include = add(world, "include")
-    add(include, "uri", "model://blue_target")
+    add(include, "uri", "model://blue_target_moving" if moving else "model://blue_target")
     add(include, "name", "blue_target")
-    add(include, "pose", f"{num(bx)} {num(by)} 0 0 0 {num(LAYOUT['blue_yaw_rad'])}")
+    # moving target floats at z=0.03 (gravity off in its SDF) so its marker still
+    # intersects the red lidar plane, exactly like the static target geometry
+    add(include, "pose", f"{num(bx)} {num(by)} {0.03 if moving else 0} 0 0 {num(LAYOUT['blue_yaw_rad'])}")
 
-    path = OUT_WORLDS / "pursuit_L6.world"
+    if moving:
+        # libgazebo_ros_state.so: /gazebo/model_states (true model poses -> referee truth)
+        state = add(world, "plugin", name="gazebo_ros_state", filename="libgazebo_ros_state.so")
+        ros = add(state, "ros")
+        add(ros, "namespace", "/gazebo")
+        add(state, "update_rate", "40.0")
+
+    path = OUT_WORLDS / ("pursuit_L6_moving.world" if moving else "pursuit_L6.world")
     save(path, root)
-    return dict(world=str(path))
+    return dict(world=str(path)) if not moving else dict(world_moving=str(path))
 
 
 def main() -> None:
@@ -586,11 +652,15 @@ def main() -> None:
     args = parser.parse_args()
     red = build_red()
     blue = build_blue()
-    world = build_world()
+    blue_moving = build_blue_moving()
+    world = build_world(False)
+    world_moving = build_world(True)
     for path in (OUT_MODELS / "microros_red/model.sdf", OUT_MODELS / "blue_target/model.sdf",
-                 OUT_WORLDS / "pursuit_L6.world"):
+                 OUT_MODELS / "blue_target_moving/model.sdf",
+                 OUT_WORLDS / "pursuit_L6.world", OUT_WORLDS / "pursuit_L6_moving.world"):
         ET.parse(path)
-    info = dict(sdf_version=SDF_VERSION, layout=LAYOUT, topics=TOPICS, red=red, blue=blue, **world)
+    info = dict(sdf_version=SDF_VERSION, layout=LAYOUT, topics=TOPICS, red=red, blue=blue,
+                blue_moving=blue_moving, **world, **world_moving)
     (HERE / "layout.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     if not args.quiet:
         print(json.dumps(info, indent=2))

@@ -24,6 +24,8 @@ setup(
          glob("models/microros_red/meshes/*")),
         ("share/" + package_name + "/models/blue_target",
          ["models/blue_target/model.config", "models/blue_target/model.sdf"]),
+        ("share/" + package_name + "/models/blue_target_moving",
+         ["models/blue_target_moving/model.config", "models/blue_target_moving/model.sdf"]),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -34,6 +36,7 @@ setup(
     entry_points={
         "console_scripts": [
             "policy_node = microros_ppo_gz.policy_node:main",
+            "blue_evader = microros_ppo_gz.blue_evader:main",
         ],
     },
 )

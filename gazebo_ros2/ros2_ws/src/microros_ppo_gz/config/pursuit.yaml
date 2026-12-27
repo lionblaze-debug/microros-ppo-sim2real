@@ -1,4 +1,4 @@
-# Policy node parameters (Stage 1: Gazebo Classic 11 / ROS 2 Humble, L6 static-target scene).
+# Policy node parameters (Gazebo Classic 11 / ROS 2 Humble, L6 scene; Stage-2 fusion default).
 # Values mirror checkpoints/step_000794624 metadata and gazebo_classic/layout.json.
 # All topics below are published / consumed directly by the Gazebo Classic plugins
 # of models/microros_red/model.sdf (no ros_gz_bridge).
@@ -53,3 +53,12 @@ microros_ppo_gz_policy:
     #   fixed -> camera stays rigid, obs[38:40] = 0 (old baseline for A/B comparison)
     gimbal_mode: "track"
     servo_hz: 50.0
+    # Stage-2 target fusion (non-privileged):
+    #   stage2 -> camera bearing + detection bbox size + 360-degree LiDAR point-cluster range
+    #             (core.FusionTracker, port of hardware_v11.fusion.Fusion; moving target ok)
+    #   stage1 -> privileged baseline: target range from the known blue pose (A/B only)
+    fusion_mode: "stage2"
+    # /gazebo/model_states from libgazebo_ros_state.so (moving world): the blue pose is used
+    # by the episode monitor as referee truth only, never as policy input
+    model_states_topic: "/gazebo/model_states"
+    blue_model_name: "blue_target"

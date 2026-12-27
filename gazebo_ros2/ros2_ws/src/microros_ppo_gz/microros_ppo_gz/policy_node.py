@@ -34,11 +34,13 @@ from __future__ import annotations
 import json
 import math
 import time
+from collections import deque
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
 import rclpy
+from gazebo_msgs.msg import ModelStates
 from nav_msgs.msg import Odometry
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -83,7 +85,10 @@ class PolicyNode(Node):
         self.input_name = self.session.get_inputs()[0].name
         self.get_logger().info(f"ONNX actor loaded: {onnx_model} input={self.input_name}")
 
-        self.obs = core.ObservationBuilder(hfov_rad=self.hfov)
+        self.fusion_mode = str(p["fusion_mode"]).strip().lower()
+        if self.fusion_mode not in ("stage1", "stage2"):
+            raise ValueError(f"unknown fusion_mode: {self.fusion_mode!r}")
+        self.obs = core.ObservationBuilder(hfov_rad=self.hfov, fusion_mode=self.fusion_mode)
         self.drive = core.DriveModel()
         self.control_dt = 1.0 / float(p["control_hz"])
         self.servo_dt = 1.0 / float(p["servo_hz"])
@@ -100,6 +105,11 @@ class PolicyNode(Node):
         self.last_warn = 0.0
         self.joint_velocities = {}
         self.gimbal_pos = {name: 0.0 for name in core.GIMBAL_JOINT_NAMES}
+        # measured pan/tilt joint angles (encoders): the Stage-2 camera geometry uses the
+        # real joint angle at the capture stamp instead of the gimbal model estimate,
+        # because the physical joints lag the commanded setpoint while tracking a moving target
+        self.gimbal_pos_history = deque(maxlen=600)
+        self.camera_angle_source = "estimated"
         self.last_status = {}
         self.images_seen = 0
         self.last_image_sim = None
@@ -129,6 +139,10 @@ class PolicyNode(Node):
         self.create_subscription(Odometry, p["odom_topic"], self.on_odom, qos_profile_sensor_data)
         self.create_subscription(JointState, p["joint_state_topic"], self.on_joint_state,
                                  qos_profile_sensor_data)
+        # gazebo_ros_state (loaded from the world file) publishes true model poses; the
+        # monitor uses the blue-target pose as referee truth only (never as policy input)
+        self.blue_truth = None
+        self.create_subscription(ModelStates, p["model_states_topic"], self.on_model_states, 10)
 
         self.create_timer(1.0 / p["control_hz"], self.on_control_tick)
         self.create_timer(1.0 / p["motor_hz"], self.on_motor_tick)
@@ -137,7 +151,7 @@ class PolicyNode(Node):
         self.get_logger().info(
             f"policy node ready: obs 40D -> ONNX -> wheels @ {p['control_hz']:.0f} Hz control / "
             f"{p['motor_hz']:.0f} Hz motor, episode {p['episode_seconds']:.1f} s, auto_reset={p['auto_reset']}, "
-            f"gimbal_mode={self.gimbal_mode}")
+            f"gimbal_mode={self.gimbal_mode}, fusion_mode={self.fusion_mode}")
 
     # ------------------------------------------------------------------ params
     @staticmethod
@@ -166,7 +180,7 @@ class PolicyNode(Node):
             "obstacle0_x", "obstacle0_y", "obstacle1_x", "obstacle1_y", "obstacle2_x", "obstacle2_y",
             "hsv_low_h", "hsv_low_s", "hsv_low_v", "hsv_high_h", "hsv_high_s", "hsv_high_v",
             "min_area_px", "reset_command_timeout_s", "reset_world_service", "flip_rgb_to_bgr",
-            "gimbal_mode", "servo_hz",
+            "gimbal_mode", "servo_hz", "fusion_mode", "model_states_topic", "blue_model_name",
         )
 
     def _declare_parameters(self) -> None:
@@ -206,6 +220,11 @@ class PolicyNode(Node):
         # target, obs[38:40] = pan/tilt estimate); "fixed" = old fixed-camera baseline.
         self.declare_parameter("gimbal_mode", "track")
         self.declare_parameter("servo_hz", 50.0)
+        # "stage2" = non-privileged: camera bearing + LiDAR point-cluster range (moving target
+        # supported); "stage1" = privileged baseline: target range from the known blue pose.
+        self.declare_parameter("fusion_mode", "stage2")
+        self.declare_parameter("model_states_topic", "/gazebo/model_states")
+        self.declare_parameter("blue_model_name", "blue_target")
 
     # ------------------------------------------------------------------ helpers
     def now(self) -> float:
@@ -232,6 +251,16 @@ class PolicyNode(Node):
         return self.last_image_sim is not None and (now - self.last_image_sim) <= max_age
 
     # ------------------------------------------------------------------ callbacks
+    def on_model_states(self, msg: ModelStates) -> None:
+        try:
+            index = list(msg.name).index(self.params["blue_model_name"])
+        except ValueError:
+            return
+        pose = msg.pose[index]
+        q = pose.orientation
+        self.blue_truth = (float(pose.position.x), float(pose.position.y), yaw_from_quaternion(q))
+        self.monitor.set_blue_truth(*self.blue_truth)
+
     def on_scan(self, msg: LaserScan) -> None:
         stamp = self.stamp_seconds(msg.header.stamp)
         if stamp <= 0.0:
@@ -250,13 +279,41 @@ class PolicyNode(Node):
     def on_joint_state(self, msg: JointState) -> None:
         names = list(msg.name)
         values = list(msg.velocity)
+        gimbal_updated = False
         for index, name in enumerate(names):
             if name in JOINTS:
                 self.joint_velocities[name] = values[index] if index < len(values) else 0.0
             elif name in core.GIMBAL_JOINT_NAMES and index < len(msg.position):
                 self.gimbal_pos[name] = float(msg.position[index])
+                gimbal_updated = True
         if self.joint_velocities:
             self.obs.set_joint_state(self.joint_velocities)
+        if gimbal_updated:
+            stamp = self.stamp_seconds(msg.header.stamp)
+            if stamp <= 0.0:
+                stamp = self.now()
+            angles = (float(self.gimbal_pos["pan"]), float(self.gimbal_pos["tilt"]))
+            if self.gimbal_pos_history and stamp < self.gimbal_pos_history[-1][0] - 1e-6:
+                # non-monotonic (reset): start a fresh history
+                self.gimbal_pos_history.clear()
+            self.gimbal_pos_history.append((stamp, angles))
+
+    def camera_angles_at(self, stamp: float):
+        """Measured [pan, tilt] at a past stamp (linear interpolation), or None."""
+        history = self.gimbal_pos_history
+        if not history:
+            return None
+        if stamp <= history[0][0]:
+            return np.array(history[0][1], dtype=np.float64)
+        if stamp >= history[-1][0]:
+            return np.array(history[-1][1], dtype=np.float64)
+        for index in range(1, len(history)):
+            t0, a0 = history[index - 1]
+            t1, a1 = history[index]
+            if t0 <= stamp <= t1 and t1 > t0:
+                u = (stamp - t0) / (t1 - t0)
+                return np.array([a0[0] + u * (a1[0] - a0[0]), a0[1] + u * (a1[1] - a0[1])], dtype=np.float64)
+        return np.array(history[-1][1], dtype=np.float64)
 
     def on_image(self, msg: Image) -> None:
         if msg.encoding.lower() not in ("rgb8", "bgr8"):
@@ -273,7 +330,7 @@ class PolicyNode(Node):
         if encoding == "rgb8" and self.params["flip_rgb_to_bgr"]:
             image = image[..., ::-1]                       # RGB -> BGR for OpenCV
         image = np.ascontiguousarray(image)
-        deviation = core.detect_target_deviation(
+        detection = core.detect_target_full(
             image, vfov_deg=self.params["camera_vfov_deg"],
             hsv_low=(self.params["hsv_low_h"], self.params["hsv_low_s"], self.params["hsv_low_v"]),
             hsv_high=(self.params["hsv_high_h"], self.params["hsv_high_s"], self.params["hsv_high_v"]),
@@ -282,26 +339,48 @@ class PolicyNode(Node):
         if stamp <= 0.0:
             stamp = self.now()
         self._detection_stamp = stamp
-        if deviation is None:
+        if detection is None:
             self._detection = None
             bearing = None
+            camera_pos_base = None
         else:
-            self._detection = core.CameraPacket(self.images_seen, stamp, deviation[0], deviation[1])
+            horizontal, vertical, width_norm, height_norm = detection
+            self._detection = core.CameraPacket(self.images_seen, stamp, horizontal, vertical,
+                                                width_norm, height_norm)
             if self.gimbal_mode == "track":
                 # image deviation is relative to the camera optical axis: compose the
-                # gimbal estimate at capture time with the ray to get the base bearing
-                angles = self.gimbal.at(stamp)
-                if angles is None:
-                    angles = self.gimbal.estimated
-                ray = self.chain.ray_to_base(angles, deviation[0], deviation[1])
+                # camera pose at capture time with the ray to get the base bearing.
+                # Stage-2 uses the measured pan/tilt joint angles at the capture stamp
+                # (encoder truth, like a real robot); fall back to the gimbal model
+                # estimate when no joint state covers the stamp.
+                angles = self.camera_angles_at(stamp) if self.fusion_mode == "stage2" else None
+                if angles is not None:
+                    self.camera_angle_source = "measured"
+                else:
+                    self.camera_angle_source = "estimated"
+                    angles = self.gimbal.at(stamp)
+                    if angles is None:
+                        angles = self.gimbal.estimated
+                ray = self.chain.ray_to_base(angles, horizontal, vertical)
                 bearing = math.atan2(ray[1], ray[0])
+                camera_pos_base = self.chain.base_transform(angles)[0]
             else:
-                bearing = math.atan2(deviation[0], 1.0)
-        range_m = None
-        pose = self.obs.pose_at(stamp)          # base pose at capture time (odom history)
-        if pose is not None:
-            range_m = float(np.linalg.norm(self.blue_xy - pose[0]))
-        self.obs.on_camera_frame(stamp, bearing, range_m)
+                bearing = math.atan2(horizontal, 1.0)
+                camera_pos_base = self.chain.base_transform(np.zeros(2))[0]
+        if self.fusion_mode == "stage2":
+            # Stage-2: no target range here; the camera bearing + bbox size are fused with
+            # the LiDAR clusters inside ObservationBuilder (hardware_v11.fusion logic).
+            self.obs.on_camera_frame(
+                stamp, bearing, None,
+                width_norm=(detection[2] if detection is not None else 0.0),
+                height_norm=(detection[3] if detection is not None else 0.0),
+                camera_pos_base=camera_pos_base)
+        else:
+            range_m = None
+            pose = self.obs.pose_at(stamp)      # base pose at capture time (odom history)
+            if pose is not None:
+                range_m = float(np.linalg.norm(self.blue_xy - pose[0]))
+            self.obs.on_camera_frame(stamp, bearing, range_m)
 
     # ------------------------------------------------------------------ timers
     def on_servo_tick(self) -> None:
@@ -372,8 +451,10 @@ class PolicyNode(Node):
             applied_v=round(float(self.drive.last[0]), 4), applied_omega=round(float(self.drive.last[1]), 4),
             wheel_left=round(self.drive.physical_wheel_speeds()[0], 3),
             wheel_right=round(self.drive.physical_wheel_speeds()[1], 3),
-            obs_diag={k: round(float(v), 4) for k, v in diag.items()},
+            obs_diag={k: (round(float(v), 4) if isinstance(v, (int, float, np.floating, np.integer)) else v)
+                      for k, v in diag.items()},
             min_distance_m=round(self.monitor.min_distance, 4) if self.monitor.min_distance < 1e9 else None,
+            distance_m=round(self.monitor.distance, 4) if self.monitor.distance is not None else None,
             hold_s=round(self.monitor.hold, 3),
             gimbal=[round(float(self.gimbal.estimated[0]), 4), round(float(self.gimbal.estimated[1]), 4)],
             outcome=outcome)
@@ -528,6 +609,7 @@ class PolicyNode(Node):
         self._detection = None
         self._detection_stamp = -1e9
         self.joint_velocities = {}
+        self.gimbal_pos_history.clear()
         self.last_status = {}
         self.running = False
         self.episode_done = False

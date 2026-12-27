@@ -21,6 +21,7 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
@@ -53,6 +54,7 @@ def generate_launch_description() -> LaunchDescription:
     gz_share = Path(get_package_share_directory("gazebo_ros"))
 
     world_default = str(pkg_share / "worlds" / "pursuit_L6.world")
+    world_moving = str(pkg_share / "worlds" / "pursuit_L6_moving.world")
     onnx_default = str(pkg_share / "onnx" / "actor40.onnx")
     gazebo_params = str(pkg_share / "config" / "gazebo_params.yaml")
     policy_params = str(pkg_share / "config" / "pursuit.yaml")
@@ -67,9 +69,17 @@ def generate_launch_description() -> LaunchDescription:
 
     headless = LaunchConfiguration("headless")
     gui = PythonExpression(["'false' if '", headless, "'.strip().lower() == 'true' else 'true'"])
+    target_mode = LaunchConfiguration("target_mode")
+    # moving target (Stage-2 demo): kinematic blue target + gazebo_ros_state truth
+    world_for_mode = PythonExpression([
+        "'", world_moving, "' if '", target_mode, "'.strip().lower() == 'moving' else '", world_default, "'"])
 
     declared = [
-        DeclareLaunchArgument("world", default_value=world_default, description="Gazebo Classic .world file"),
+        DeclareLaunchArgument("target_mode", default_value="static",
+                              description="static = L6 static blue target; moving = kinematic blue target driven "
+                                          "by the blue_evader node"),
+        DeclareLaunchArgument("world", default_value=world_for_mode,
+                              description="Gazebo Classic .world file (default: pursuit_L6[_moving].world by target_mode)"),
         DeclareLaunchArgument("onnx_model", default_value=onnx_default, description="actor40.onnx path"),
         DeclareLaunchArgument("auto_reset", default_value="false",
                               description="call /reset_world after each episode"),
@@ -80,6 +90,25 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument("gimbal_mode", default_value="track",
                               description="track = 2-axis gimbal follows the target (hardware_v11 training config), "
                                           "fixed = rigid camera / obs[38:40]=0 (old baseline for A/B)"),
+        DeclareLaunchArgument("blue_speed_min", default_value="0.16",
+                              description="moving target: minimum speed (m/s)"),
+        DeclareLaunchArgument("blue_speed_max", default_value="0.24",
+                              description="moving target: maximum speed (m/s)"),
+        DeclareLaunchArgument("blue_start_delay_s", default_value="0.0",
+                              description="moving target: stay at spawn for this many simulated seconds"),
+        DeclareLaunchArgument("blue_goal_hold_min_s", default_value="2.2",
+                              description="moving target: minimum time before picking a new waypoint"),
+        DeclareLaunchArgument("blue_goal_hold_max_s", default_value="4.0",
+                              description="moving target: maximum time before picking a new waypoint"),
+        DeclareLaunchArgument("blue_escape_radius_m", default_value="1.15",
+                              description="moving target: red distance below which the target flees harder"),
+        DeclareLaunchArgument("blue_pause_s", default_value="0.0",
+                              description="moving target: pause (s, sim time) at each reached waypoint"),
+        DeclareLaunchArgument("blue_seed", default_value="20261227",
+                              description="moving target: RNG seed of the waypoint evader"),
+        DeclareLaunchArgument("fusion_mode", default_value="stage2",
+                              description="stage2 = camera bearing + LiDAR point-cluster range (non-privileged, "
+                                          "moving target); stage1 = privileged ground-truth target range"),
     ]
 
     # gazebo_ros/gazebo.launch.py -> gzserver.launch.py + gzclient.launch.py.
@@ -107,7 +136,27 @@ def generate_launch_description() -> LaunchDescription:
             "auto_reset": ParameterValue(LaunchConfiguration("auto_reset"), value_type=bool),
             "max_episodes": ParameterValue(LaunchConfiguration("max_episodes"), value_type=int),
             "gimbal_mode": LaunchConfiguration("gimbal_mode"),
+            "fusion_mode": LaunchConfiguration("fusion_mode"),
         }],
     )
 
-    return LaunchDescription([*declared, gazebo, policy])
+    evader = Node(
+        package="microros_ppo_gz",
+        executable="blue_evader",
+        name="blue_evader",
+        output="screen",
+        parameters=[{
+            "use_sim_time": True,
+            "speed_min": ParameterValue(LaunchConfiguration("blue_speed_min"), value_type=float),
+            "speed_max": ParameterValue(LaunchConfiguration("blue_speed_max"), value_type=float),
+            "start_delay_s": ParameterValue(LaunchConfiguration("blue_start_delay_s"), value_type=float),
+            "goal_hold_min_s": ParameterValue(LaunchConfiguration("blue_goal_hold_min_s"), value_type=float),
+            "goal_hold_max_s": ParameterValue(LaunchConfiguration("blue_goal_hold_max_s"), value_type=float),
+            "escape_radius_m": ParameterValue(LaunchConfiguration("blue_escape_radius_m"), value_type=float),
+            "pause_s": ParameterValue(LaunchConfiguration("blue_pause_s"), value_type=float),
+            "seed": ParameterValue(LaunchConfiguration("blue_seed"), value_type=int),
+        }],
+        condition=IfCondition(PythonExpression(["'", target_mode, "'.strip().lower() == 'moving'"])),
+    )
+
+    return LaunchDescription([*declared, gazebo, policy, evader])
